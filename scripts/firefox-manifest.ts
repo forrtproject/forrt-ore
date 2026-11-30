@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
-export const GECKO_ID = "ore@forrt.org";
+export const GECKO_ID = "forrtproject@gmail.com";
 export const GECKO_TESTING_ID = "ore-testing@forrt.org";
 export const FIREFOX_MIN_VERSION = "140.0";
 export const RELEASES_URL = "https://github.com/forrtproject/chromium-extension/releases";
