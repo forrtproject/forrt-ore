@@ -1,5 +1,5 @@
 import {afterEach, beforeEach, describe, expect, it, vi} from "vitest";
-import {extractPubPeerComments, isPubPeerCommentsRequest, isPubPeerThreadUrl, pubPeerThreadUrl} from "../../src/shared/pubpeer-comments";
+import {commentHtmlToMarkdown, extractPubPeerComments, isPubPeerCommentsRequest, isPubPeerThreadUrl, pubPeerThreadUrl} from "../../src/shared/pubpeer-comments";
 import {renderCommentMarkdown} from "../../src/content-general/pubpeer-comments-view";
 import {removeSidePanel, renderSidePanel} from "../../src/content-general/injector";
 import type {PubPeerFeedback} from "../../src/shared/pubpeer-api";
@@ -79,6 +79,20 @@ describe("extractPubPeerComments", () => {
         const rendered = renderCommentMarkdown(comments![0].markdown);
         expect(rendered.textContent).toBe("Thanks to A_B. Error bars are +/- .5 SEM *not* 1.Second & last.");
         expect(rendered.querySelector("a")?.getAttribute("href")).toBe("https://example.org/a_%28b%29");
+    });
+
+    it("keeps preformatted text from imported comments as a code block", () => {
+        const markdown = commentHtmlToMarkdown(
+            "<p>Run   this:</p><pre>if (a &lt; b) {\n    x = `y`;\n}</pre><p>Then *check*.</p>"
+        );
+        expect(markdown).toBe("Run this:\n\n```\nif (a < b) {\n    x = `y`;\n}\n```\n\nThen \\*check\\*.");
+        const pre = renderCommentMarkdown(markdown).querySelector("pre");
+        expect(pre?.textContent).toBe("if (a < b) {\n    x = `y`;\n}");
+    });
+
+    it("decodes named character references when rendering", () => {
+        expect(renderCommentMarkdown("A &mdash; B &eacute; &hellip; &amp;").textContent).toBe("A — B é … &");
+        expect(renderCommentMarkdown("&notanentity;").textContent).toBe("&notanentity;");
     });
 
     it("reads a thread whose only comments are third-party", () => {

@@ -88,7 +88,7 @@ document.getElementById("testing-banner")!.hidden = !isTestingBuild();
 let currentDomain = "";
 let blocked = false;
 let snoozedUntil: number | null = null;
-let snoozedEverywhere = false;
+let globalSnoozeUntil: number | null = null;
 let snoozeAllSites = false;
 let hidden = false;
 let debugOn = false;
@@ -124,7 +124,11 @@ function updateSnoozeUI(): void {
   resumeBtn.hidden = !paused;
   snoozeBtn.hidden = paused;
   if (paused) {
-    snoozeNote.textContent = `Paused${snoozedEverywhere ? " on all sites" : ""} until ${formatSnoozeEnd(snoozedUntil!)}`;
+    snoozeNote.textContent = globalSnoozeUntil === null
+      ? `Paused until ${formatSnoozeEnd(snoozedUntil!)}`
+      : globalSnoozeUntil >= snoozedUntil!
+      ? `Paused on all sites until ${formatSnoozeEnd(globalSnoozeUntil)}`
+      : `Paused here until ${formatSnoozeEnd(snoozedUntil!)}, on all sites until ${formatSnoozeEnd(globalSnoozeUntil)}`;
     closeSnoozeOptions();
   }
   renderFindings();
@@ -257,11 +261,23 @@ function setSnoozeScope(allSites: boolean): void {
   snoozeAllSites = allSites;
   snoozeScopeSite.setAttribute("aria-checked", String(!allSites));
   snoozeScopeAll.setAttribute("aria-checked", String(allSites));
+  snoozeScopeSite.tabIndex = allSites ? -1 : 0;
+  snoozeScopeAll.tabIndex = allSites ? 0 : -1;
+}
+
+function onSnoozeScopeKey(e: KeyboardEvent): void {
+  if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) return;
+  e.preventDefault();
+  const allSites = e.key === "Home" ? false : e.key === "End" ? true : !snoozeAllSites;
+  setSnoozeScope(allSites);
+  (allSites ? snoozeScopeAll : snoozeScopeSite).focus();
 }
 
 function buildSnoozeOptions(): void {
   snoozeScopeSite.addEventListener("click", () => setSnoozeScope(false));
   snoozeScopeAll.addEventListener("click", () => setSnoozeScope(true));
+  snoozeScopeSite.addEventListener("keydown", onSnoozeScopeKey);
+  snoozeScopeAll.addEventListener("keydown", onSnoozeScopeKey);
   for (const choice of SNOOZE_CHOICES) {
     const button = document.createElement("button");
     button.type = "button";
@@ -273,7 +289,7 @@ function buildSnoozeOptions(): void {
         ? await snoozeEverywhere(choice.durationMs())
         : await snoozeDomain(currentDomain, choice.durationMs());
       snoozedUntil = await getSnooze(currentDomain) ?? until;
-      snoozedEverywhere = (await getGlobalSnooze()) === snoozedUntil;
+      globalSnoozeUntil = await getGlobalSnooze();
       updateSnoozeUI();
       const cleared = await tearDownFloraOnPage();
       if (cleared) {
@@ -351,7 +367,7 @@ async function init(): Promise<void> {
   blocked = await isDomainBlocked(currentDomain);
   updateBlockUI();
   snoozedUntil = await getSnooze(currentDomain);
-  snoozedEverywhere = snoozedUntil !== null && (await getGlobalSnooze()) === snoozedUntil;
+  globalSnoozeUntil = await getGlobalSnooze();
   updateSnoozeUI();
   reportBtn.style.display = "";
   screenshotRow.hidden = false;
@@ -416,10 +432,10 @@ snoozeBtn.addEventListener("click", () => {
 resumeBtn.addEventListener("click", async () => {
   if (!currentDomain) return;
 
-  const wasEverywhere = snoozedEverywhere;
+  const wasEverywhere = globalSnoozeUntil !== null;
   await clearSnooze(currentDomain);
   snoozedUntil = null;
-  snoozedEverywhere = false;
+  globalSnoozeUntil = null;
   updateSnoozeUI();
   reportSnoozeState(null);
   showStatus(`Resumed on ${wasEverywhere ? "all sites" : currentDomain} — reload to apply`, "success");

@@ -73,11 +73,45 @@ const escapeMarkdown = (text: string): string =>
 
 const HTML_BLOCK_END = new Set(["p", "div", "blockquote", "ul", "ol", "li", "h1", "h2", "h3", "h4", "h5", "h6", "pre", "table", "tr"]);
 
+const PRE_ENTITIES: Record<string, string> = {amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: " "};
+
+const decodePreText = (text: string): string =>
+  text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (whole, name: string) => {
+    if (name[0] !== "#") return PRE_ENTITIES[name.toLowerCase()] ?? whole;
+    const code = name[1] === "x" || name[1] === "X" ? parseInt(name.slice(2), 16) : parseInt(name.slice(1), 10);
+    return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : whole;
+  });
+
+function codeBlock(text: string): string {
+  const body = text.replace(/^\n/, "").replace(/\s+$/, "");
+  const longest = Math.max(2, ...(body.match(/`+/g) ?? []).map((run) => run.length));
+  const fence = "`".repeat(longest + 1);
+  return `\n\n${fence}\n${body}\n${fence}\n\n`;
+}
+
+const tidyProse = (text: string): string => text.replace(/[ \t]*\n[ \t]*/g, "\n");
+
 export function commentHtmlToMarkdown(html: string): string {
+  const parts: string[] = [];
   let out = "";
   let href: string | null = null;
+  let pre: string | null = null;
   for (const token of html.split(/(<[^>]*>)/)) {
     const tag = /^<\s*(\/?)\s*([a-z0-9]+)([^>]*)>$/i.exec(token);
+    if (pre !== null) {
+      if (!tag) pre += decodePreText(token);
+      else if (tag[2].toLowerCase() === "br") pre += "\n";
+      else if (tag[2].toLowerCase() === "pre" && tag[1]) {
+        parts.push(tidyProse(out), codeBlock(pre));
+        out = "";
+        pre = null;
+      }
+      continue;
+    }
+    if (tag && tag[2].toLowerCase() === "pre" && !tag[1]) {
+      pre = "";
+      continue;
+    }
     if (!tag) {
       if (!token.startsWith("<")) out += escapeMarkdown(token.replace(/\s+/g, " "));
       continue;
@@ -99,7 +133,16 @@ export function commentHtmlToMarkdown(html: string): string {
       href = null;
     }
   }
-  return out.replace(/[ \t]*\n[ \t]*/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  if (pre !== null) parts.push(tidyProse(out), codeBlock(pre));
+  else parts.push(tidyProse(out));
+  return parts.map((part, i) => {
+    if (i % 2) return part;
+    let prose = part.replace(/\n{3,}/g, "\n\n");
+    if (i > 0) prose = prose.replace(/^\s+/, "");
+    if (i < parts.length - 1) prose = prose.replace(/\s+$/, "");
+    return prose;
+  })
+    .join("").replace(/^\n+|\s+$/g, "").replace(/^[ \t]+/, "");
 }
 
 function toThirdPartyComment(raw: unknown): PubPeerComment | null {

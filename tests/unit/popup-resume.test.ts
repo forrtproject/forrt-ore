@@ -116,6 +116,35 @@ describe("the popup's resume button", () => {
     expect(localStore[SNOOZE_KEY]).toEqual({});
   });
 
+  it("moves the snooze scope with the arrow keys and keeps one tab stop", async () => {
+    await openPopup();
+    document.getElementById("snooze-btn")!.click();
+    const site = document.getElementById("snooze-scope-site")!;
+    const all = document.getElementById("snooze-scope-all")!;
+    expect([site.tabIndex, all.tabIndex]).toEqual([0, -1]);
+
+    site.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowRight", bubbles: true}));
+
+    expect(all.getAttribute("aria-checked")).toBe("true");
+    expect([site.tabIndex, all.tabIndex]).toEqual([-1, 0]);
+    expect(document.activeElement).toBe(all);
+
+    all.dispatchEvent(new KeyboardEvent("keydown", {key: "Home", bubbles: true}));
+    expect(site.getAttribute("aria-checked")).toBe("true");
+  });
+
+  it("says every site resumes when an all-sites pause is lifted under a longer site pause", async () => {
+    localStore[SNOOZE_KEY] = {"*": Date.now() + 60_000, "paused.example": Date.now() + 120 * 60_000};
+    const resume = await openPopup();
+    await vi.waitFor(() => expect(resume.hidden).toBe(false));
+    expect(document.getElementById("snooze-note")!.textContent).toContain("on all sites until");
+
+    resume.click();
+
+    await vi.waitFor(() => expect(document.getElementById("popup-status")!.textContent).toContain("all sites"));
+    expect(localStore[SNOOZE_KEY]).toEqual({});
+  });
+
   it("keeps the findings summary below the page controls", async () => {
     await openPopup();
     const hide = document.getElementById("hide-btn")!;

@@ -52,7 +52,8 @@ chrome.storage.onChanged.addListener((changes, area) => {
 
 // ── Toolbar icon: the manifest supplies the gray default. A tab whose content
 // script reports itself active gets the maroon variant; one that reports
-// inactive mid-page (a paused search site) gets gray back. Chrome clears
+// inactive mid-page (a paused search site) gets gray back, as does a finished
+// scan with no flags: only a flag count earns colour. Chrome clears
 // tab-specific icons on navigation, so leaving a site returns to the default
 // on its own. Icons are rendered by scripts/make-icons.ts.
 const ICONS = {

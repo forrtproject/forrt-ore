@@ -1371,26 +1371,28 @@ async function checkPubPeer(refsPromise: Promise<unknown> | null): Promise<void>
     const editorDocument = isDocumentEditor();
     if (!primaryDoi && !editorDocument) return;
     beginWorkIndicator();
-    const startArticleLookup = (doi: DoiString) => lookupArticlePubPeer(doi, passUrl, signal, knownPubPeer.get(doi))
-        .then(({feedbacks, feedback, unavailable}) => {
-            if (unavailable) {
-                if (!signal?.aborted) debugWarn("Article PubPeer data unavailable");
-            } else {
-                knownPubPeer.set(doi, feedback);
-            }
-            return {feedbacks, unavailable};
-        });
-    const earlyArticle = primaryDoi && !editorDocument && !articleFeedbacksFetched ? startArticleLookup(primaryDoi) : null;
-    const pendingToken = primaryDoi && !editorDocument && !hasSidePanel() ? String(++pendingPanelPass) : null;
-    if (pendingToken) {
-        renderSidePanel(articleFeedbacksFetched ? lastArticleFeedbacks : [], [], pageState, doiContext, new Map(), redacts,
-            null, undefined, {pending: articleFeedbacksFetched && !articlePubPeerUnavailable ? undefined : pendingToken});
-        void earlyArticle?.then((article) => {
-            if (article.unavailable || signal?.aborted || navigated() || !isPendingSidePanel(pendingToken)) return;
-            renderSidePanel(article.feedbacks, [], pageState, doiContext, new Map(), redacts);
-        }).catch(() => {});
-    }
+    let pendingToken: string | null = null;
     try {
+        const startArticleLookup = (doi: DoiString) => lookupArticlePubPeer(doi, passUrl, signal, knownPubPeer.get(doi))
+            .then(({feedbacks, feedback, unavailable}) => {
+                if (unavailable) {
+                    if (!signal?.aborted) debugWarn("Article PubPeer data unavailable");
+                } else {
+                    knownPubPeer.set(doi, feedback);
+                }
+                return {feedbacks, unavailable};
+            });
+        const earlyArticle = primaryDoi && !editorDocument && !articleFeedbacksFetched ? startArticleLookup(primaryDoi) : null;
+        pendingToken = primaryDoi && !editorDocument && !hasSidePanel() ? String(++pendingPanelPass) : null;
+        const token = pendingToken;
+        if (token) {
+            renderSidePanel(articleFeedbacksFetched ? lastArticleFeedbacks : [], [], pageState, doiContext, new Map(), redacts,
+                null, undefined, {pending: articleFeedbacksFetched && !articlePubPeerUnavailable ? undefined : token});
+            void earlyArticle?.then((article) => {
+                if (article.unavailable || signal?.aborted || navigated() || !isPendingSidePanel(token)) return;
+                renderSidePanel(article.feedbacks, [], pageState, doiContext, new Map(), redacts);
+            }).catch(() => {});
+        }
         // The pass's reference resolution must settle first; the page's full
         // reference set then comes from resolvedReferences.
         if (refsPromise) await refsPromise;

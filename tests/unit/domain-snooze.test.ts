@@ -94,12 +94,14 @@ describe("domain snooze", () => {
     const {snoozeEverywhere, getGlobalSnooze, clearSnooze, isDomainSnoozed, getSnooze} = await loadDomains();
 
     const until = await snoozeEverywhere(60_000);
+    expect(localStore[SNOOZE_KEY]).toEqual({"*": until});
 
     await expect(isDomainSnoozed("example.com")).resolves.toBe(true);
     await expect(getSnooze("journals.other.org")).resolves.toBe(until);
     await expect(getGlobalSnooze()).resolves.toBe(until);
 
     await clearSnooze("other.org");
+    expect(localStore[SNOOZE_KEY]).toEqual({});
 
     await expect(isDomainSnoozed("example.com")).resolves.toBe(false);
     await expect(getGlobalSnooze()).resolves.toBeNull();
