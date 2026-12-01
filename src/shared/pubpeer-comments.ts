@@ -1,3 +1,5 @@
+import {decodeHtmlEntities} from "./html-entities";
+
 export interface PubPeerComment {
   id: number;
   number: number;
@@ -68,19 +70,17 @@ function toComment(raw: unknown): PubPeerComment | null {
 
 const URL_TOKEN = /(https?:\/\/[^\s<>]+)/;
 
-const escapeMarkdown = (text: string): string =>
-  text.split(URL_TOKEN).map((part, i) => i % 2 ? part : part.replace(/[\\`*_[\]~#]/g, "\\$&")).join("");
+function escapeText(text: string, inLabel: boolean, lineStart: boolean): string {
+  let escaped = decodeHtmlEntities(text).split(URL_TOKEN)
+    .map((part, i) => i % 2 ? part : part.replace(inLabel ? /[\\`*_~#]/g : /[\\`*_[\]~#]/g, "\\$&"))
+    .join("")
+    .replace(/&/g, "&amp;");
+  if (inLabel) escaped = escaped.replace(/\[/g, "&#91;").replace(/\]/g, "&#93;");
+  if (lineStart) escaped = escaped.replace(/^(\s*)([-+>])/, "$1\\$2").replace(/^(\s*\d{1,9})([.)])/, "$1\\$2");
+  return escaped;
+}
 
 const HTML_BLOCK_END = new Set(["p", "div", "blockquote", "ul", "ol", "li", "h1", "h2", "h3", "h4", "h5", "h6", "pre", "table", "tr"]);
-
-const PRE_ENTITIES: Record<string, string> = {amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: " "};
-
-const decodePreText = (text: string): string =>
-  text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (whole, name: string) => {
-    if (name[0] !== "#") return PRE_ENTITIES[name.toLowerCase()] ?? whole;
-    const code = name[1] === "x" || name[1] === "X" ? parseInt(name.slice(2), 16) : parseInt(name.slice(1), 10);
-    return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : whole;
-  });
 
 function codeBlock(text: string): string {
   const body = text.replace(/^\n/, "").replace(/\s+$/, "");
@@ -99,7 +99,7 @@ export function commentHtmlToMarkdown(html: string): string {
   for (const token of html.split(/(<[^>]*>)/)) {
     const tag = /^<\s*(\/?)\s*([a-z0-9]+)([^>]*)>$/i.exec(token);
     if (pre !== null) {
-      if (!tag) pre += decodePreText(token);
+      if (!tag) pre += decodeHtmlEntities(token);
       else if (tag[2].toLowerCase() === "br") pre += "\n";
       else if (tag[2].toLowerCase() === "pre" && tag[1]) {
         parts.push(tidyProse(out), codeBlock(pre));
@@ -113,7 +113,7 @@ export function commentHtmlToMarkdown(html: string): string {
       continue;
     }
     if (!tag) {
-      if (!token.startsWith("<")) out += escapeMarkdown(token.replace(/\s+/g, " "));
+      if (!token.startsWith("<")) out += escapeText(token.replace(/\s+/g, " "), href !== null, out === "" || /\n[ \t]*$/.test(out));
       continue;
     }
     const [, closing, rawName, attrs] = tag;

@@ -1389,7 +1389,8 @@ async function checkPubPeer(refsPromise: Promise<unknown> | null): Promise<void>
             renderSidePanel(articleFeedbacksFetched ? lastArticleFeedbacks : [], [], pageState, doiContext, new Map(), redacts,
                 null, undefined, {pending: articleFeedbacksFetched && !articlePubPeerUnavailable ? undefined : token});
             void earlyArticle?.then((article) => {
-                if (article.unavailable || signal?.aborted || navigated() || !isPendingSidePanel(token)) return;
+                if (article.unavailable || signal?.aborted || floraHidden || isWorkCancelled() || navigated()
+                    || !isPendingSidePanel(token)) return;
                 renderSidePanel(article.feedbacks, [], pageState, doiContext, new Map(), redacts);
             }).catch(() => {});
         }

@@ -285,7 +285,8 @@ function buildSnoozeOptions(): void {
     button.textContent = choice.label;
     button.addEventListener("click", async () => {
       if (!currentDomain) return;
-      const until = snoozeAllSites
+      const allSites = snoozeAllSites;
+      const until = allSites
         ? await snoozeEverywhere(choice.durationMs())
         : await snoozeDomain(currentDomain, choice.durationMs());
       snoozedUntil = await getSnooze(currentDomain) ?? until;
@@ -297,7 +298,7 @@ function buildSnoozeOptions(): void {
         updateHideUI();
       }
       reportSnoozeState(snoozedUntil);
-      showStatus(`Snoozed${snoozeAllSites ? " on all sites" : ""} until ${formatSnoozeEnd(until)}`, "success");
+      showStatus(`Snoozed${allSites ? " on all sites" : ""} until ${formatSnoozeEnd(until)}`, "success");
     });
     snoozeDurations.appendChild(button);
   }
@@ -438,7 +439,7 @@ resumeBtn.addEventListener("click", async () => {
   globalSnoozeUntil = null;
   updateSnoozeUI();
   reportSnoozeState(null);
-  showStatus(`Resumed on ${wasEverywhere ? "all sites" : currentDomain} — reload to apply`, "success");
+  showStatus(`Resumed on ${wasEverywhere ? `${currentDomain} and all sites` : currentDomain} — reload to apply`, "success");
 });
 
 // Toggle FLoRA UI visibility on the current page (session only)

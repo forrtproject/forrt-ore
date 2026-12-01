@@ -90,6 +90,31 @@ describe("extractPubPeerComments", () => {
         expect(pre?.textContent).toBe("if (a < b) {\n    x = `y`;\n}");
     });
 
+    it("decodes imported entities once, so literal entity text survives", () => {
+        const markdown = commentHtmlToMarkdown("<p>p &le; 0.05 for &alpha; &mdash; see &amp;lt;b&amp;gt;</p>");
+        expect(renderCommentMarkdown(markdown).textContent).toBe("p ≤ 0.05 for α — see &lt;b&gt;");
+    });
+
+    it("keeps imported text that looks like block Markdown as plain text", () => {
+        const markdown = commentHtmlToMarkdown("<p>- not a list</p><p>&gt; not a quote</p><p>1. not ordered</p><ul><li>real item</li></ul>");
+        const rendered = renderCommentMarkdown(markdown);
+        expect(rendered.querySelectorAll("li")).toHaveLength(1);
+        expect(rendered.querySelector("li")?.textContent).toBe("real item");
+        expect(rendered.querySelector("blockquote")).toBeNull();
+        expect(rendered.textContent).toContain("- not a list");
+        expect(rendered.textContent).toContain("> not a quote");
+        expect(rendered.textContent).toContain("1. not ordered");
+    });
+
+    it("links imported labels that contain brackets", () => {
+        const markdown = commentHtmlToMarkdown("<p>See <a href=\"https://example.org/ref\">[1]</a> and <a href=\"https://example.org/x\">A_B</a>.</p>");
+        const links = renderCommentMarkdown(markdown).querySelectorAll("a");
+        expect([...links].map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
+            ["[1]", "https://example.org/ref"],
+            ["A_B", "https://example.org/x"],
+        ]);
+    });
+
     it("decodes named character references when rendering", () => {
         expect(renderCommentMarkdown("A &mdash; B &eacute; &hellip; &amp;").textContent).toBe("A — B é … &");
         expect(renderCommentMarkdown("&notanentity;").textContent).toBe("&notanentity;");

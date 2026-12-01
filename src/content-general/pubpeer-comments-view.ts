@@ -1,26 +1,5 @@
 import type { PubPeerComment } from "@shared/pubpeer-comments";
-
-const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: " " };
-
-let entityDecoder: HTMLTextAreaElement | null = null;
-
-function namedEntity(ref: string): string {
-  entityDecoder ??= document.createElement("textarea");
-  entityDecoder.innerHTML = ref;
-  const value = entityDecoder.value;
-  return [...value].length <= 2 ? value : ref;
-}
-
-function decodeEntities(text: string): string {
-  return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (whole, name: string) => {
-    if (name[0] === "#") {
-      const code = name[1] === "x" || name[1] === "X" ? parseInt(name.slice(2), 16) : parseInt(name.slice(1), 10);
-      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : whole;
-    }
-    const key = name.toLowerCase();
-    return Object.hasOwn(ENTITIES, key) ? ENTITIES[key] : namedEntity(whole);
-  });
-}
+import { decodeHtmlEntities as decodeEntities } from "@shared/html-entities";
 
 const unescapeMarkdown = (text: string): string => text.replace(/\\([\\`*_{}[\]()#+\-.!>~|])/g, "$1");
 
