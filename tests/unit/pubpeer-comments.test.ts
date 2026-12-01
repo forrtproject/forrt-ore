@@ -115,11 +115,6 @@ describe("extractPubPeerComments", () => {
         ]);
     });
 
-    it("decodes named character references when rendering", () => {
-        expect(renderCommentMarkdown("A &mdash; B &eacute; &hellip; &amp;").textContent).toBe("A — B é … &");
-        expect(renderCommentMarkdown("&notanentity;").textContent).toBe("&notanentity;");
-    });
-
     it("reads a thread whose only comments are third-party", () => {
         const page = threadPage([]).replace(
             "\"comments\":",

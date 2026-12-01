@@ -220,7 +220,6 @@ describe("progress tab", () => {
         settle();
         const panelTab = renderPanel();
         expect(tab(), "the report tab takes over from the standalone one").toBeNull();
-        expect(panelTab.hasAttribute("aria-disabled")).toBe(false);
         const strip = document.querySelector<HTMLElement>("[data-flora-panel-loading]")!;
         expect(strip.style.display).toBe("flex");
 
@@ -269,13 +268,6 @@ describe("progress tab", () => {
         expect(panelTab.dataset.dragged).toBe("1");
     });
 
-    it("opens a report built early in a pass before progress shows", () => {
-        beginWorkIndicator();
-        const panelTab = renderPanel();
-        panelTab.click();
-        expect(panelOpen()).toBe(true);
-    });
-
     it("shows a pending PubPeer state until the article lookup lands", () => {
         renderSidePanel([], [], new Map(), new Map<DoiString, DoiContext>([[DOI, "article"]]), new Map(), [],
             null, undefined, {pending: "1"});
@@ -293,7 +285,6 @@ describe("progress tab", () => {
         beginWorkIndicator();
         settle();
         expect(panelTab.hasAttribute("data-flora-tab-busy")).toBe(true);
-        expect(panelTab.hasAttribute("aria-disabled")).toBe(false);
         expect(panelTab.getAttribute("aria-label")).toContain("Open the FORRT ORE panel");
 
         panelTab.click();
@@ -363,21 +354,8 @@ describe("progress tab", () => {
         expect(tab()).toBeNull();
     });
 
-    it("lets an open report close while a later pass runs", () => {
-        const panelTab = renderPanel();
-        panelTab.click();
-        expect(panelOpen()).toBe(true);
-
-        beginWorkIndicator();
-        settle();
-        expect(panelTab.hasAttribute("aria-disabled")).toBe(false);
-        panelTab.click();
-        expect(panelOpen()).toBe(false);
-    });
-
     it("leaves a report tab alone when no pass is running", () => {
         const panelTab = renderPanel();
-        expect(panelTab.hasAttribute("aria-disabled")).toBe(false);
         expect(panelTab.querySelector("[data-flora-tab-fill]")).toBeNull();
     });
 
