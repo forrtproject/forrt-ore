@@ -99,7 +99,7 @@ export function commentHtmlToMarkdown(html: string): string {
   for (const token of html.split(/(<[^>]*>)/)) {
     const tag = /^<\s*(\/?)\s*([a-z0-9]+)([^>]*)>$/i.exec(token);
     if (pre !== null) {
-      if (!tag) pre += decodeHtmlEntities(token);
+      if (!tag) pre += decodeHtmlEntities(token, true);
       else if (tag[2].toLowerCase() === "br") pre += "\n";
       else if (tag[2].toLowerCase() === "pre" && tag[1]) {
         parts.push(tidyProse(out), codeBlock(pre));

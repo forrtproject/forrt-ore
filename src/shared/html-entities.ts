@@ -32,10 +32,32 @@ for (const [first, names] of RUNS) {
   names.split(" ").forEach((name, i) => NAMED.set(name, String.fromCodePoint(first + i)));
 }
 
-export function decodeHtmlEntities(text: string): string {
+for (const name of ["AMP", "LT", "GT", "QUOT", "COPY", "REG"]) NAMED.set(name, NAMED.get(name.toLowerCase())!);
+
+// HTML parsers read C1 references as windows-1252; 0 marks the five it leaves unmapped.
+const WINDOWS_1252 = [
+  0x20ac, 0, 0x201a, 0x0192, 0x201e, 0x2026, 0x2020, 0x2021, 0x02c6, 0x2030, 0x0160, 0x2039, 0x0152, 0, 0x017d, 0,
+  0, 0x2018, 0x2019, 0x201c, 0x201d, 0x2022, 0x2013, 0x2014, 0x02dc, 0x2122, 0x0161, 0x203a, 0x0153, 0, 0x017e, 0x0178,
+];
+
+const WHITESPACE = new Set([0x09, 0x0a, 0x0c, 0x0d]);
+
+function codePoint(code: number, whole: string, preformatted: boolean): string {
+  if (WHITESPACE.has(code)) return preformatted ? (code === 0x09 ? "\t" : "\n") : " ";
+  if (code >= 0x80 && code <= 0x9f) return WINDOWS_1252[code - 0x80] ? String.fromCodePoint(WINDOWS_1252[code - 0x80]) : whole;
+  if (code < 0x20 || code === 0x7f || code > 0x10ffff || (code >= 0xd800 && code <= 0xdfff)) return whole;
+  return String.fromCodePoint(code);
+}
+
+/**
+ * Decode character references. Whitespace references become a space unless
+ * `preformatted`, and other control characters stay as written, so a reference
+ * can never start a new Markdown line.
+ */
+export function decodeHtmlEntities(text: string, preformatted = false): string {
   return text.replace(/&(#x[0-9a-f]{1,6}|#\d{1,7}|[a-z][a-z0-9]{1,31});/gi, (whole, name: string) => {
     if (name[0] !== "#") return NAMED.get(name) ?? whole;
     const code = name[1] === "x" || name[1] === "X" ? parseInt(name.slice(2), 16) : parseInt(name.slice(1), 10);
-    return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : whole;
+    return codePoint(code, whole, preformatted);
   });
 }
