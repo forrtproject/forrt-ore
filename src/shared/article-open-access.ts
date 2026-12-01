@@ -1,6 +1,7 @@
 import {fetchWithDeadline} from "@shared/work-cancellation";
 import {debugLog, debugWarn} from "./debug";
 import {fetchOpenAccess, type OpenAccessStatus} from "./openaccess";
+import {pageNamesDoi} from "./doi-extractor";
 
 const HANDLE_API = "https://doi.org/api/handles/";
 const DOI_HOSTS = new Set(["doi.org", "dx.doi.org"]);
@@ -55,18 +56,21 @@ function sameSite(a: string, b: string): boolean {
 
 /**
  * The main article's open-access status without free copies that are only a
- * doi.org link back to the page the reader is already on.
+ * doi.org link back to the page the reader is already on: the page must name
+ * the DOI itself, and doi.org must send it to this site.
  */
 export async function articleOpenAccess(
     doi: string,
     pageUrl: string = location.href,
     status: Promise<OpenAccessStatus | null> = fetchOpenAccess(doi),
+    doc: Document = document,
 ): Promise<OpenAccessStatus | null> {
     const oa = await status;
     if (!oa?.isOa) return oa;
     const page = siteOf(pageUrl);
     const locations = oa.locations ?? (oa.url ? [{url: oa.url, label: "Open-access version", version: null, isPdf: false}] : []);
     if (!page || !locations.some((loc) => doiLinkTarget(loc.url) === doi.toLowerCase())) return oa;
+    if (!pageNamesDoi(doc, doi)) return oa;
 
     const target = await doiTarget(doi);
     const targetSite = target ? siteOf(target) : null;
