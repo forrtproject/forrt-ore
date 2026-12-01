@@ -30,6 +30,8 @@ export interface OpenAccessStatus {
      * an older version, which stored only `url`.
      */
     locations?: OpenAccessLocation[];
+    /** The only free copy listed is the page the reader is on, so none is shown. */
+    onThisPage?: boolean;
 }
 
 interface UnpaywallLocation {

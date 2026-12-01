@@ -1,5 +1,5 @@
 import {afterEach, beforeEach, describe, expect, it, vi} from "vitest";
-import {extractPubPeerComments, isPubPeerCommentsRequest, isPubPeerThreadUrl, pubPeerThreadUrl} from "../../src/shared/pubpeer-comments";
+import {commentHtmlToMarkdown, extractPubPeerComments, isPubPeerCommentsRequest, isPubPeerThreadUrl, pubPeerThreadUrl} from "../../src/shared/pubpeer-comments";
 import {renderCommentMarkdown} from "../../src/content-general/pubpeer-comments-view";
 import {removeSidePanel, renderSidePanel} from "../../src/content-general/injector";
 import type {PubPeerFeedback} from "../../src/shared/pubpeer-api";
@@ -56,6 +56,71 @@ describe("extractPubPeerComments", () => {
         expect(extractPubPeerComments(threadPage([{id: "x", status: "published"}, null]))).toBeNull();
         expect(extractPubPeerComments(threadPage([rawComment({status: "pending"})]))).toEqual([]);
         expect(extractPubPeerComments(threadPage([]))).toEqual([]);
+    });
+
+    it("includes third-party comments PubPeer imports, such as PubMed Commons", () => {
+        const page = threadPage([rawComment()]).replace(
+            "\"comments\":",
+            `"thirdPartyComments":${JSON.stringify([{
+                id: 99889, source: "pmc", sourceLabel: "PubMed Central", user: "Michael Frank",
+                contentHtml: "<p>Thanks to <a href=\"https://example.org/a_(b)\">A_B</a>. Error bars are +/- .5 SEM *not* 1.</p><p>Second &amp; last.</p>",
+                date: "11 years ago", createdAt: "2015-02-09",
+            }])},"comments":`
+        );
+
+        const comments = extractPubPeerComments(page);
+
+        expect(comments?.map((c) => c.id), "oldest first, across both lists").toEqual([99889, 79578]);
+        expect(comments?.[0]).toEqual({
+            id: 99889, number: 0, user: "Michael Frank", createdAt: "2015-02-09",
+            markdown: "Thanks to [A\\_B](https://example.org/a_%28b%29). Error bars are +/- .5 SEM \\*not\\* 1.\n\nSecond &amp; last.",
+            isAuthorResponse: false, isEditorResponse: false, source: "PubMed Central",
+        });
+        const rendered = renderCommentMarkdown(comments![0].markdown);
+        expect(rendered.textContent).toBe("Thanks to A_B. Error bars are +/- .5 SEM *not* 1.Second & last.");
+        expect(rendered.querySelector("a")?.getAttribute("href")).toBe("https://example.org/a_%28b%29");
+    });
+
+    it("keeps preformatted text from imported comments as a code block", () => {
+        const markdown = commentHtmlToMarkdown(
+            "<p>Run   this:</p><pre>if (a &lt; b) {\n    x = `y`;\n}</pre><p>Then *check*.</p>"
+        );
+        expect(markdown).toBe("Run this:\n\n```\nif (a < b) {\n    x = `y`;\n}\n```\n\nThen \\*check\\*.");
+        const pre = renderCommentMarkdown(markdown).querySelector("pre");
+        expect(pre?.textContent).toBe("if (a < b) {\n    x = `y`;\n}");
+    });
+
+    it("decodes imported entities once, so literal entity text survives", () => {
+        const markdown = commentHtmlToMarkdown("<p>p &le; 0.05 for &alpha; &mdash; see &amp;lt;b&amp;gt;</p>");
+        expect(renderCommentMarkdown(markdown).textContent).toBe("p ≤ 0.05 for α — see &lt;b&gt;");
+    });
+
+    it("keeps imported text that looks like block Markdown as plain text", () => {
+        const markdown = commentHtmlToMarkdown("<p>- not a list</p><p>&gt; not a quote</p><p>1. not ordered</p><ul><li>real item</li></ul>");
+        const rendered = renderCommentMarkdown(markdown);
+        expect(rendered.querySelectorAll("li")).toHaveLength(1);
+        expect(rendered.querySelector("li")?.textContent).toBe("real item");
+        expect(rendered.querySelector("blockquote")).toBeNull();
+        expect(rendered.textContent).toContain("- not a list");
+        expect(rendered.textContent).toContain("> not a quote");
+        expect(rendered.textContent).toContain("1. not ordered");
+    });
+
+    it("links imported labels that contain brackets", () => {
+        const markdown = commentHtmlToMarkdown("<p>See <a href=\"https://example.org/ref\">[1]</a> and <a href=\"https://example.org/x\">A_B</a>.</p>");
+        const links = renderCommentMarkdown(markdown).querySelectorAll("a");
+        expect([...links].map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
+            ["[1]", "https://example.org/ref"],
+            ["A_B", "https://example.org/x"],
+        ]);
+    });
+
+    it("reads a thread whose only comments are third-party", () => {
+        const page = threadPage([]).replace(
+            "\"comments\":",
+            `"thirdPartyComments":[{"id":5,"user":"X","contentHtml":"<p>Hi</p>"}],"comments":`
+        );
+        expect(extractPubPeerComments(page)?.map((c) => c.markdown)).toEqual(["Hi"]);
     });
 
     it("returns null when the page carries no comment data", () => {

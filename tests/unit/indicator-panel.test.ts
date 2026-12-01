@@ -204,6 +204,17 @@ describe("createIndicatorPanel", () => {
     );
   });
 
+  it("shows no open-access row when the only free copy is the page the reader is on", async () => {
+    const panel = createIndicatorPanel({
+      doi: DOI,
+      oaStatus: Promise.resolve({ isOa: true, url: null, locations: [], onThisPage: true }),
+    });
+    await vi.waitFor(() =>
+      expect(panel.querySelector<HTMLElement>("[data-flora-oa-row]")?.style.display).toBe("none")
+    );
+    expect(panel.querySelector("[data-flora-oa-row]")!.textContent).toBe("");
+  });
+
   it("picks up replication counts from updateIndicatorPillBadges", () => {
     const panel = createIndicatorPanel({ doi: DOI });
     document.body.appendChild(panel);

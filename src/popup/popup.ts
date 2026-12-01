@@ -5,6 +5,8 @@ import {
   getSnooze,
   clearSnooze,
   snoozeDomain,
+  snoozeEverywhere,
+  getGlobalSnooze,
 } from "../shared/domains";
 import {SNOOZE_CHOICES, formatSnoozeEnd} from "../shared/snooze-durations";
 import { debugError, debugWarn, isDebugEnabledAsync, isTestingBuild, setDebug, type DebugLogEntry } from "../shared/debug";
@@ -49,6 +51,9 @@ const snoozeNote = document.getElementById("snooze-note")!;
 const resumeBtn = document.getElementById("resume-btn")!;
 const snoozeBtn = document.getElementById("snooze-btn")!;
 const snoozeOptions = document.getElementById("snooze-options")!;
+const snoozeDurations = document.getElementById("snooze-durations")!;
+const snoozeScopeSite = document.getElementById("snooze-scope-site")!;
+const snoozeScopeAll = document.getElementById("snooze-scope-all")!;
 const hideBtn = document.getElementById("hide-btn")!;
 const hideLabel = document.getElementById("hide-btn-label")!;
 const hideSub = document.getElementById("hide-btn-sub")!;
@@ -83,6 +88,8 @@ document.getElementById("testing-banner")!.hidden = !isTestingBuild();
 let currentDomain = "";
 let blocked = false;
 let snoozedUntil: number | null = null;
+let globalSnoozeUntil: number | null = null;
+let snoozeAllSites = false;
 let hidden = false;
 let debugOn = false;
 let activeTabId: number | undefined;
@@ -117,7 +124,11 @@ function updateSnoozeUI(): void {
   resumeBtn.hidden = !paused;
   snoozeBtn.hidden = paused;
   if (paused) {
-    snoozeNote.textContent = `Paused until ${formatSnoozeEnd(snoozedUntil!)}`;
+    snoozeNote.textContent = globalSnoozeUntil === null
+      ? `Paused until ${formatSnoozeEnd(snoozedUntil!)}`
+      : globalSnoozeUntil >= snoozedUntil!
+      ? `Paused on all sites until ${formatSnoozeEnd(globalSnoozeUntil)}`
+      : `Paused here until ${formatSnoozeEnd(snoozedUntil!)}, on all sites until ${formatSnoozeEnd(globalSnoozeUntil)}`;
     closeSnoozeOptions();
   }
   renderFindings();
@@ -246,7 +257,27 @@ function reportSnoozeState(until: number | null): void {
   } catch {}
 }
 
+function setSnoozeScope(allSites: boolean): void {
+  snoozeAllSites = allSites;
+  snoozeScopeSite.setAttribute("aria-checked", String(!allSites));
+  snoozeScopeAll.setAttribute("aria-checked", String(allSites));
+  snoozeScopeSite.tabIndex = allSites ? -1 : 0;
+  snoozeScopeAll.tabIndex = allSites ? 0 : -1;
+}
+
+function onSnoozeScopeKey(e: KeyboardEvent): void {
+  if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) return;
+  e.preventDefault();
+  const allSites = e.key === "Home" ? false : e.key === "End" ? true : !snoozeAllSites;
+  setSnoozeScope(allSites);
+  (allSites ? snoozeScopeAll : snoozeScopeSite).focus();
+}
+
 function buildSnoozeOptions(): void {
+  snoozeScopeSite.addEventListener("click", () => setSnoozeScope(false));
+  snoozeScopeAll.addEventListener("click", () => setSnoozeScope(true));
+  snoozeScopeSite.addEventListener("keydown", onSnoozeScopeKey);
+  snoozeScopeAll.addEventListener("keydown", onSnoozeScopeKey);
   for (const choice of SNOOZE_CHOICES) {
     const button = document.createElement("button");
     button.type = "button";
@@ -254,7 +285,12 @@ function buildSnoozeOptions(): void {
     button.textContent = choice.label;
     button.addEventListener("click", async () => {
       if (!currentDomain) return;
-      snoozedUntil = await snoozeDomain(currentDomain, choice.durationMs());
+      const allSites = snoozeAllSites;
+      const until = allSites
+        ? await snoozeEverywhere(choice.durationMs())
+        : await snoozeDomain(currentDomain, choice.durationMs());
+      snoozedUntil = await getSnooze(currentDomain) ?? until;
+      globalSnoozeUntil = await getGlobalSnooze();
       updateSnoozeUI();
       const cleared = await tearDownFloraOnPage();
       if (cleared) {
@@ -262,9 +298,9 @@ function buildSnoozeOptions(): void {
         updateHideUI();
       }
       reportSnoozeState(snoozedUntil);
-      showStatus(`Snoozed until ${formatSnoozeEnd(snoozedUntil)}`, "success");
+      showStatus(`Snoozed${allSites ? " on all sites" : ""} until ${formatSnoozeEnd(until)}`, "success");
     });
-    snoozeOptions.appendChild(button);
+    snoozeDurations.appendChild(button);
   }
 }
 
@@ -332,6 +368,7 @@ async function init(): Promise<void> {
   blocked = await isDomainBlocked(currentDomain);
   updateBlockUI();
   snoozedUntil = await getSnooze(currentDomain);
+  globalSnoozeUntil = await getGlobalSnooze();
   updateSnoozeUI();
   reportBtn.style.display = "";
   screenshotRow.hidden = false;
@@ -396,11 +433,13 @@ snoozeBtn.addEventListener("click", () => {
 resumeBtn.addEventListener("click", async () => {
   if (!currentDomain) return;
 
+  const wasEverywhere = globalSnoozeUntil !== null;
   await clearSnooze(currentDomain);
   snoozedUntil = null;
+  globalSnoozeUntil = null;
   updateSnoozeUI();
   reportSnoozeState(null);
-  showStatus(`Resumed on ${currentDomain} — reload to apply`, "success");
+  showStatus(`Resumed on ${wasEverywhere ? `${currentDomain} and all sites` : currentDomain} — reload to apply`, "success");
 });
 
 // Toggle FLoRA UI visibility on the current page (session only)

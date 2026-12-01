@@ -13,7 +13,6 @@ let session: Map<string, unknown>;
 
 const GRAY = {16: "/dist/icons/gray-16.png", 32: "/dist/icons/gray-32.png"};
 const MAROON = {16: "/dist/icons/maroon-16.png", 32: "/dist/icons/maroon-32.png"};
-const CLEAR = {16: "/dist/icons/clear-16.png", 32: "/dist/icons/clear-32.png"};
 const NOTE = " — some checks unavailable, results incomplete";
 
 function installSpies(): void {
@@ -84,10 +83,10 @@ describe("the toolbar reflects scan progress and results", () => {
         expect(title.at(-1)!.title).toBe("FORRT ORE — checking 3 papers…");
     });
 
-    it("shows the green icon when nothing was flagged", async () => {
+    it("shows the gray icon when nothing was flagged", async () => {
         await scan({phase: "done", papers: 4, flagged: 0, incomplete: false});
 
-        expect(icon.at(-1)!.path).toEqual(CLEAR);
+        expect(icon.at(-1)!.path).toEqual(GRAY);
         expect(title.at(-1)!.title).toBe("FORRT ORE — no flags: checked 4 papers");
         expect(badge.at(-1)!.text).toBe("");
     });
@@ -95,7 +94,7 @@ describe("the toolbar reflects scan progress and results", () => {
     it("warns when nothing was flagged but some checks failed", async () => {
         await scan({phase: "done", papers: 4, flagged: 0, incomplete: true});
 
-        expect(icon.at(-1)!.path).toEqual(CLEAR);
+        expect(icon.at(-1)!.path).toEqual(GRAY);
         expect(badge.at(-1)!.text).toBe("!");
         expect(badgeColour.at(-1)).toBe("#b45309");
         expect(title.at(-1)!.title).toBe(`FORRT ORE — no flags: checked 4 papers${NOTE}`);
