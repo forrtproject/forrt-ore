@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "FORRT ORE \u2014 Open Research Extension",
+  "name": "FORRT ORE - Open Research Extension",
   "short_name": "FORRT ORE",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Shows Replications, Retractions, Registered Reports, PubPeer comments and open-access copies for the papers you search for and read.",
   "minimum_chrome_version": "116",
   "permissions": [
