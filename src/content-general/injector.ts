@@ -1,4 +1,5 @@
 import { fetchOpenAccess } from "@shared/openaccess";
+import { articleOpenAccess } from "@shared/article-open-access";
 import { webUrl } from "@shared/web-url";
 import type { DoiString, LookupState, ReplicationResult, ReplicationEntry, OriginalEntry, DoiContext } from "../shared/types";
 import type { PubPeerFeedback } from "../shared/pubpeer-api";
@@ -1304,7 +1305,9 @@ export function renderSidePanel(
       try {
         if (host.dataset.floraPanelStale === "1") return;
         // Panel request, independent of the page scan's cancellation.
-        const status = await fetchOpenAccess(doi, null);
+        const status = placeholder === articleOaPlaceholder
+          ? await articleOpenAccess(doi, location.href, fetchOpenAccess(doi, null))
+          : await fetchOpenAccess(doi, null);
         const oaUrl = status?.isOa ? webUrl(status.url) : null;
         if (!oaUrl || host.dataset.floraPanelStale === "1") return;
         const icon = document.createElement("a");

@@ -59,7 +59,7 @@ import {applyPillStyle, applyPlacement, currentSiteAdapter} from "@shared/site-a
 import {findArticleTitle, placeTitlePill} from "@shared/article-title";
 import {isSearchHost, searchScriptOwns} from "@shared/search-sites";
 
-import {fetchOpenAccess} from "@shared/openaccess";
+import {articleOpenAccess} from "@shared/article-open-access";
 import {showUpdatedToast, watchForExtensionUpdate} from "@shared/update-notice";
 import {showToast, dismissToast} from "@shared/toast";
 import {clearOutages, onOutagesChanged, outageSources, retryOutages} from "@shared/outages";
@@ -1145,7 +1145,7 @@ function placeTitleIndicatorPill(): void {
 
     const pill = createIndicatorPill({
         doi: primaryDoi,
-        oaStatus: fetchOpenAccess(primaryDoi),
+        oaStatus: articleOpenAccess(primaryDoi),
         pubpeer: knownPubPeer.get(primaryDoi),
         retraction,
         replicationsCount: stats?.n_replications_total ?? null,
@@ -1247,7 +1247,7 @@ async function augmentFromTitle(): Promise<void> {
                     const stats = state?.status === "matched" ? state.result.record.stats : null;
                     const pill = createIndicatorPill({
                         doi: resolvedDoi,
-                        oaStatus: fetchOpenAccess(resolvedDoi),
+                        oaStatus: articleOpenAccess(resolvedDoi),
                         pubpeer: knownPubPeer.get(resolvedDoi),
                         retraction: notices[0] ?? null,
                         replicationsCount: stats?.n_replications_total ?? null,
