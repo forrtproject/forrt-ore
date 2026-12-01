@@ -158,7 +158,7 @@ describe("progress tab", () => {
         expect(panelTab.title).toContain("No flags");
         expect(panelTab.getAttribute("aria-label")).toBe("Open the FORRT ORE panel");
         expect(panelTab.querySelector("[data-flora-tab-clear-icon]")).not.toBeNull();
-        expect(panelTab.style.background).toContain("#0b7a5a");
+        expect(panelTab.style.background).toContain("#a8a2a6");
         expect(panelTab.style.cursor).not.toBe("default");
         expect(panelTab.hasAttribute("role")).toBe(false);
 
@@ -174,7 +174,7 @@ describe("progress tab", () => {
         reportNothingFound(papers(3));
         endWorkIndicator();
         vi.advanceTimersByTime(600);
-        expect(panelTab.style.background).toContain("#0b7a5a");
+        expect(panelTab.style.background).toContain("#a8a2a6");
 
         beginWorkIndicator();
         settle();
@@ -215,19 +215,23 @@ describe("progress tab", () => {
         expect(tab()!.title).toContain("Checked 1 paper: no retractions");
     });
 
-    it("keeps the report tab disabled until the pass ends, then pulses it", () => {
+    it("opens the report while the pass runs, then pulses it when the pass ends", () => {
         beginWorkIndicator();
         settle();
         const panelTab = renderPanel();
         expect(tab(), "the report tab takes over from the standalone one").toBeNull();
-        expect(panelTab.getAttribute("aria-disabled")).toBe("true");
+        expect(panelTab.hasAttribute("aria-disabled")).toBe(false);
+        const strip = document.querySelector<HTMLElement>("[data-flora-panel-loading]")!;
+        expect(strip.style.display).toBe("flex");
 
+        expect(panelTab.style.cursor).toBe("pointer");
         panelTab.click();
-        expect(panelOpen()).toBe(false);
+        expect(panelOpen()).toBe(true);
+        panelTab.click();
 
         endWorkIndicator();
         vi.advanceTimersByTime(600);
-        expect(panelTab.hasAttribute("aria-disabled")).toBe(false);
+        expect(strip.style.display).toBe("none");
         expect(panelTab.querySelector("[data-flora-tab-fill]")).toBeNull();
         expect(panelTab.style.animation).toContain("flora-tab-pulse");
         expect(panelTab.getAttribute("aria-label")).toBe("Open the FORRT ORE panel");
@@ -242,18 +246,46 @@ describe("progress tab", () => {
         expect(panelTab.style.animation).not.toContain("flora-tab-pulse");
 
         settle();
-        expect(panelTab.getAttribute("aria-disabled")).toBe("true");
+        expect(panelTab.hasAttribute("data-flora-tab-busy")).toBe(true);
         endWorkIndicator();
         vi.advanceTimersByTime(600);
         expect(panelTab.style.animation).toContain("flora-tab-pulse");
     });
 
-    it("keeps a report built early in a pass from opening before progress shows", () => {
+    it("drags the report tab only from its grip", () => {
+        const panelTab = renderPanel();
+        const drag = (el: Element): void => {
+            el.dispatchEvent(new MouseEvent("mousedown", {button: 0, clientY: 100, bubbles: true}));
+            document.dispatchEvent(new MouseEvent("mousemove", {clientY: 160, bubbles: true}));
+            document.dispatchEvent(new MouseEvent("mouseup", {bubbles: true}));
+        };
+        const startTop = panelTab.style.top;
+
+        drag(panelTab.querySelector("[data-flora-tab-arrow]")!);
+        expect(panelTab.style.top).toBe(startTop);
+
+        drag(panelTab.querySelector("[data-flora-tab-grip]")!);
+        expect(panelTab.style.top).not.toBe(startTop);
+        expect(panelTab.dataset.dragged).toBe("1");
+    });
+
+    it("opens a report built early in a pass before progress shows", () => {
         beginWorkIndicator();
         const panelTab = renderPanel();
         panelTab.click();
-        expect(panelOpen()).toBe(false);
-        expect(panelTab.getAttribute("aria-disabled")).toBe("true");
+        expect(panelOpen()).toBe(true);
+    });
+
+    it("shows a pending PubPeer state until the article lookup lands", () => {
+        renderSidePanel([], [], new Map(), new Map<DoiString, DoiContext>([[DOI, "article"]]), new Map(), [],
+            null, undefined, {pending: "1"});
+        const host = document.getElementById("flora-pubpeer-panel")!;
+        expect(host.textContent).toContain("Checking PubPeer…");
+        expect(host.textContent).not.toContain("No PubPeer comments yet");
+        expect(host.querySelector<HTMLElement>("[data-flora-panel-loading]")!.style.display).toBe("flex");
+
+        renderPanel();
+        expect(document.getElementById("flora-pubpeer-panel")!.textContent).not.toContain("Checking PubPeer…");
     });
 
     it("opens a settled report while a later rescan runs", () => {

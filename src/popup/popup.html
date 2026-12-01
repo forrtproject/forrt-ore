@@ -24,11 +24,6 @@
 
       <div id="snooze-note" class="popup-snooze-note" hidden></div>
 
-      <section id="page-findings" class="popup-findings" aria-label="Findings on this page" hidden>
-        <div id="page-findings-list" aria-live="polite"></div>
-        <button id="open-report-btn" class="popup-open-report" type="button" hidden>Open report</button>
-      </section>
-
       <button id="resume-btn" class="popup-btn popup-btn--resume" type="button" hidden>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="10" />
@@ -42,10 +37,17 @@
           <circle cx="12" cy="12" r="9" />
           <path d="M12 7v5l3 2" />
         </svg>
-        <span>Snooze on this site</span>
+        <span>Snooze</span>
       </button>
 
-      <div id="snooze-options" class="popup-snooze-options" role="group" aria-label="Snooze for how long" hidden></div>
+      <div id="snooze-options" class="popup-snooze-options" hidden>
+        <div class="popup-snooze-scopes" role="radiogroup" aria-label="Snooze where">
+          <button id="snooze-scope-site" class="popup-snooze-scope" type="button" role="radio" aria-checked="true">This site</button>
+          <button id="snooze-scope-all" class="popup-snooze-scope" type="button" role="radio" aria-checked="false">All sites</button>
+        </div>
+        <span class="popup-snooze-caption" id="snooze-durations-label">Pause for</span>
+        <div id="snooze-durations" class="popup-snooze-durations" role="group" aria-labelledby="snooze-durations-label"></div>
+      </div>
 
       <button id="block-btn" class="popup-btn popup-btn--block" type="button">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -69,6 +71,11 @@
           <span class="popup-btn-sub" id="hide-btn-sub">Until you reload it</span>
         </span>
       </button>
+
+      <section id="page-findings" class="popup-findings" aria-label="Findings on this page" hidden>
+        <div id="page-findings-list" aria-live="polite"></div>
+        <button id="open-report-btn" class="popup-open-report" type="button" hidden>Open report</button>
+      </section>
 
       <div class="popup-divider"></div>
 

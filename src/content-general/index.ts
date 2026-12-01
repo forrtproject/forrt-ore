@@ -30,6 +30,9 @@ import {
     isWorkCancelled,
     reportWorkStage,
     hideAllFloraUI,
+    dropPendingSidePanel,
+    hasSidePanel,
+    isPendingSidePanel,
     removeSidePanel,
     removeSheetsModal,
     renderSidePanel,
@@ -1354,6 +1357,8 @@ function extractPageAugmentationMetadata(doc: Document): Omit<DoiAugmentRequest,
     };
 }
 
+let pendingPanelPass = 0;
+
 async function checkPubPeer(refsPromise: Promise<unknown> | null): Promise<void> {
     const signal = activeWorkSignal() ?? null;
     if (isSheets || floraHidden || isWorkCancelled()) return;
@@ -1366,6 +1371,25 @@ async function checkPubPeer(refsPromise: Promise<unknown> | null): Promise<void>
     const editorDocument = isDocumentEditor();
     if (!primaryDoi && !editorDocument) return;
     beginWorkIndicator();
+    const startArticleLookup = (doi: DoiString) => lookupArticlePubPeer(doi, passUrl, signal, knownPubPeer.get(doi))
+        .then(({feedbacks, feedback, unavailable}) => {
+            if (unavailable) {
+                if (!signal?.aborted) debugWarn("Article PubPeer data unavailable");
+            } else {
+                knownPubPeer.set(doi, feedback);
+            }
+            return {feedbacks, unavailable};
+        });
+    const earlyArticle = primaryDoi && !editorDocument && !articleFeedbacksFetched ? startArticleLookup(primaryDoi) : null;
+    const pendingToken = primaryDoi && !editorDocument && !hasSidePanel() ? String(++pendingPanelPass) : null;
+    if (pendingToken) {
+        renderSidePanel(articleFeedbacksFetched ? lastArticleFeedbacks : [], [], pageState, doiContext, new Map(), redacts,
+            null, undefined, {pending: articleFeedbacksFetched && !articlePubPeerUnavailable ? undefined : pendingToken});
+        void earlyArticle?.then((article) => {
+            if (article.unavailable || signal?.aborted || navigated() || !isPendingSidePanel(pendingToken)) return;
+            renderSidePanel(article.feedbacks, [], pageState, doiContext, new Map(), redacts);
+        }).catch(() => {});
+    }
     try {
         // The pass's reference resolution must settle first; the page's full
         // reference set then comes from resolvedReferences.
@@ -1402,15 +1426,7 @@ async function checkPubPeer(refsPromise: Promise<unknown> | null): Promise<void>
             ? Promise.resolve({feedbacks: [] as PubPeerFeedback[], unavailable: false})
             : articleFeedbacksFetched
             ? Promise.resolve({feedbacks: lastArticleFeedbacks, unavailable: articlePubPeerUnavailable})
-            : lookupArticlePubPeer(primaryDoi, passUrl, signal, knownPubPeer.get(primaryDoi))
-                .then(({feedbacks, feedback, unavailable}) => {
-                    if (unavailable) {
-                        if (!signal?.aborted) debugWarn("Article PubPeer data unavailable");
-                    } else {
-                        knownPubPeer.set(primaryDoi, feedback);
-                    }
-                    return {feedbacks, unavailable};
-                });
+            : earlyArticle ?? startArticleLookup(primaryDoi);
         const unavailableReferences = new Set<string>();
         reportWorkStage("lookup", `Checking PubPeer for ${count(referenceDois.length + (primaryDoi ? 1 : 0), "paper")}…`);
         const [article, refFeedbackByDoi, articleTitle] = await Promise.all([
@@ -1437,6 +1453,12 @@ async function checkPubPeer(refsPromise: Promise<unknown> | null): Promise<void>
                 || noticeDois.has(doi)
                 || hasReplication(pageState.get(doi));
         });
+        if (pendingToken && hasSidePanel()) {
+            renderSidePanel(article.feedbacks,
+                flagged.map((doi) => ({doi, title: refFeedbackByDoi.get(doi)?.title ?? ""})),
+                pageState, doiContext, refFeedbackByDoi, redacts, articleTitle, undefined,
+                {pending: articlePubPeerUnavailable ? pendingToken : undefined});
+        }
         const panelRefs = await Promise.all((editorDocument ? referenceDois : flagged).map(async (doi) => {
             const title = refFeedbackByDoi.get(doi)?.title
                 ?? (await fetchTitleByDoi(doi, signal))
@@ -1460,6 +1482,7 @@ async function checkPubPeer(refsPromise: Promise<unknown> | null): Promise<void>
     } catch (err) {
         if (!signal?.aborted) debugWarn("PubPeer panel: lookup or render failed —", err);
     } finally {
+        if (pendingToken) dropPendingSidePanel(pendingToken);
         endWorkIndicator();
     }
 }

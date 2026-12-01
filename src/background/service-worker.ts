@@ -59,7 +59,6 @@ const ICONS = {
     active: { 16: "/dist/icons/maroon-16.png", 32: "/dist/icons/maroon-32.png" },
     inactive: { 16: "/dist/icons/gray-16.png", 32: "/dist/icons/gray-32.png" },
     blocked: { 16: "/dist/icons/blocked-16.png", 32: "/dist/icons/blocked-32.png" },
-    clear: { 16: "/dist/icons/clear-16.png", 32: "/dist/icons/clear-32.png" },
 };
 const BADGE_COLOURS = { snoozed: "#853953", scanning: "#5f6368", flagged: "#853953", incomplete: "#b45309", error: "#b91c1c" };
 const INCOMPLETE_NOTE = " — some checks unavailable, results incomplete";
@@ -154,7 +153,7 @@ function setTabScanState(tabId: number, state: ScanState): void {
             state.flagged > 99 ? "99+" : String(state.flagged),
             state.incomplete ? BADGE_COLOURS.incomplete : BADGE_COLOURS.flagged);
     } else {
-        paintTab(tabId, ICONS.clear, `FORRT ORE — no flags: checked ${papersText(state.papers)}${note}`,
+        paintTab(tabId, ICONS.inactive, `FORRT ORE — no flags: checked ${papersText(state.papers)}${note}`,
             state.incomplete ? "!" : "", BADGE_COLOURS.incomplete);
     }
 }

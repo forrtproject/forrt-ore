@@ -58,6 +58,37 @@ describe("extractPubPeerComments", () => {
         expect(extractPubPeerComments(threadPage([]))).toEqual([]);
     });
 
+    it("includes third-party comments PubPeer imports, such as PubMed Commons", () => {
+        const page = threadPage([rawComment()]).replace(
+            "\"comments\":",
+            `"thirdPartyComments":${JSON.stringify([{
+                id: 99889, source: "pmc", sourceLabel: "PubMed Central", user: "Michael Frank",
+                contentHtml: "<p>Thanks to <a href=\"https://example.org/a_(b)\">A_B</a>. Error bars are +/- .5 SEM *not* 1.</p><p>Second &amp; last.</p>",
+                date: "11 years ago", createdAt: "2015-02-09",
+            }])},"comments":`
+        );
+
+        const comments = extractPubPeerComments(page);
+
+        expect(comments?.map((c) => c.id), "oldest first, across both lists").toEqual([99889, 79578]);
+        expect(comments?.[0]).toEqual({
+            id: 99889, number: 0, user: "Michael Frank", createdAt: "2015-02-09",
+            markdown: "Thanks to [A\\_B](https://example.org/a_%28b%29). Error bars are +/- .5 SEM \\*not\\* 1.\n\nSecond &amp; last.",
+            isAuthorResponse: false, isEditorResponse: false, source: "PubMed Central",
+        });
+        const rendered = renderCommentMarkdown(comments![0].markdown);
+        expect(rendered.textContent).toBe("Thanks to A_B. Error bars are +/- .5 SEM *not* 1.Second & last.");
+        expect(rendered.querySelector("a")?.getAttribute("href")).toBe("https://example.org/a_%28b%29");
+    });
+
+    it("reads a thread whose only comments are third-party", () => {
+        const page = threadPage([]).replace(
+            "\"comments\":",
+            `"thirdPartyComments":[{"id":5,"user":"X","contentHtml":"<p>Hi</p>"}],"comments":`
+        );
+        expect(extractPubPeerComments(page)?.map((c) => c.markdown)).toEqual(["Hi"]);
+    });
+
     it("returns null when the page carries no comment data", () => {
         expect(extractPubPeerComments("<html><body>Just a moment…</body></html>")).toBeNull();
         expect(extractPubPeerComments(`<script data-page="app" type="application/json">{not json</script>`)).toBeNull();

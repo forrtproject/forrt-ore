@@ -90,6 +90,21 @@ describe("domain snooze", () => {
     await expect(isDomainSnoozed("example.com")).resolves.toBe(false);
   });
 
+  it("pauses every site at once and lifts it from any of them", async () => {
+    const {snoozeEverywhere, getGlobalSnooze, clearSnooze, isDomainSnoozed, getSnooze} = await loadDomains();
+
+    const until = await snoozeEverywhere(60_000);
+
+    await expect(isDomainSnoozed("example.com")).resolves.toBe(true);
+    await expect(getSnooze("journals.other.org")).resolves.toBe(until);
+    await expect(getGlobalSnooze()).resolves.toBe(until);
+
+    await clearSnooze("other.org");
+
+    await expect(isDomainSnoozed("example.com")).resolves.toBe(false);
+    await expect(getGlobalSnooze()).resolves.toBeNull();
+  });
+
   it("adds a blocked domain once", async () => {
     const {blockDomain, getBlockedDomains} = await loadDomains();
 

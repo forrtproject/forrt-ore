@@ -193,7 +193,7 @@ export function renderCommentMarkdown(markdown: string): DocumentFragment {
 }
 
 function responseBadge(comment: PubPeerComment): HTMLSpanElement | null {
-  const label = comment.isAuthorResponse ? "Author response" : comment.isEditorResponse ? "Editor response" : null;
+  const label = comment.isAuthorResponse ? "Author response" : comment.isEditorResponse ? "Editor response" : comment.source ? `via ${comment.source}` : null;
   if (!label) return null;
   const badge = document.createElement("span");
   badge.textContent = label;

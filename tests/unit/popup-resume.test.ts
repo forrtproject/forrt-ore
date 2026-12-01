@@ -83,6 +83,7 @@ describe("the popup's resume button", () => {
     await openPopup();
     const snooze = document.getElementById("snooze-btn")!;
     const options = document.getElementById("snooze-options")!;
+    const durations = document.getElementById("snooze-durations")!;
 
     expect(options.hidden, "the durations stay out of the way until asked for").toBe(true);
     expect(snooze.getAttribute("aria-expanded")).toBe("false");
@@ -91,8 +92,35 @@ describe("the popup's resume button", () => {
 
     expect(options.hidden).toBe(false);
     expect(snooze.getAttribute("aria-expanded")).toBe("true");
-    expect([...options.querySelectorAll("button")].map((b) => b.textContent))
+    expect([...durations.querySelectorAll("button")].map((b) => b.textContent))
       .toEqual(["15 minutes", "1 hour", "Until tomorrow"]);
+    expect(document.getElementById("snooze-scope-site")!.getAttribute("aria-checked")).toBe("true");
+  });
+
+  it("snoozes every site when All sites is picked", async () => {
+    const resume = await openPopup();
+    document.getElementById("snooze-btn")!.click();
+    document.getElementById("snooze-scope-all")!.click();
+    expect(document.getElementById("snooze-scope-all")!.getAttribute("aria-checked")).toBe("true");
+
+    [...document.querySelectorAll<HTMLButtonElement>(".popup-snooze-choice")]
+      .find((b) => b.textContent === "1 hour")!.click();
+
+    await vi.waitFor(() => expect(resume.hidden).toBe(false));
+    const stored = localStore[SNOOZE_KEY] as Record<string, number>;
+    expect(Object.keys(stored)).toEqual(["*"]);
+    expect(document.getElementById("snooze-note")!.textContent).toContain("on all sites");
+
+    resume.click();
+    await vi.waitFor(() => expect(resume.hidden).toBe(true));
+    expect(localStore[SNOOZE_KEY]).toEqual({});
+  });
+
+  it("keeps the findings summary below the page controls", async () => {
+    await openPopup();
+    const hide = document.getElementById("hide-btn")!;
+    const findings = document.getElementById("page-findings")!;
+    expect(hide.compareDocumentPosition(findings) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("snoozes the domain for the duration picked", async () => {

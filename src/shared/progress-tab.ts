@@ -6,7 +6,6 @@ export const PROGRESS_TAB_ID = "flora-progress-tab";
 const FADE_MS = 300;
 
 const PURPLE = "linear-gradient(180deg,#853953,#612D53)";
-const CLEAR = "linear-gradient(180deg,#0b7a5a,#065f46)";
 const GREY = "linear-gradient(180deg,#a8a2a6,#8f898d)";
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif";
 
@@ -46,8 +45,8 @@ const CHECK_SVG =
     `<path d="M3.5 8.5l3 3 6-7"/></svg>`;
 
 let busy = false;
+const busyListeners = new Set<(busy: boolean) => void>();
 let workStarted = false;
-let reportSettled = false;
 let lastFraction = 0;
 let lastLabel = "";
 let panelTab: HTMLElement | null = null;
@@ -125,10 +124,21 @@ function removeStandalone(): void {
     standalone()?.remove();
 }
 
+function setBusy(next: boolean): void {
+    if (busy === next) return;
+    busy = next;
+    for (const listener of busyListeners) listener(next);
+}
+
+export function onTabBusyChange(listener: (busy: boolean) => void): () => void {
+    busyListeners.add(listener);
+    return () => busyListeners.delete(listener);
+}
+
 function busyName(tab: HTMLElement): string {
     const spoken = tab.dataset.floraTabSpoken ?? "";
     const action = tab.dataset.floraTabLabel;
-    return reportSettled && tab !== standalone() && action ? `${spoken}. ${action}` : spoken;
+    return tab !== standalone() && action ? `${spoken}. ${action}` : spoken;
 }
 
 function paintBusy(tab: HTMLElement, fraction: number, label: string): void {
@@ -136,10 +146,8 @@ function paintBusy(tab: HTMLElement, fraction: number, label: string): void {
         unmarkClear(tab);
         tab.setAttribute("data-flora-tab-busy", "");
         tab.dataset.floraTabBackground = tab.style.background;
-        tab.dataset.floraTabCursor = tab.style.cursor;
         tab.dataset.floraTabLabel = tab.getAttribute("aria-label") ?? "";
         tab.style.background = GREY;
-        tab.style.cursor = "progress";
         tab.style.overflow = "hidden";
         tab.style.isolation = "isolate";
 
@@ -178,10 +186,6 @@ function paintBusy(tab: HTMLElement, fraction: number, label: string): void {
         tab.setAttribute("aria-valuemax", "100");
         if (percent > 0) tab.setAttribute("aria-valuenow", String(percent));
         else tab.removeAttribute("aria-valuenow");
-    } else if (reportSettled) {
-        tab.removeAttribute("aria-disabled");
-    } else {
-        tab.setAttribute("aria-disabled", "true");
     }
 }
 
@@ -192,16 +196,13 @@ function clearBusy(tab: HTMLElement): void {
     const arrow = tab.querySelector<HTMLElement>("[data-flora-tab-arrow]");
     if (arrow) arrow.style.display = "";
     tab.style.background = tab.dataset.floraTabBackground ?? "";
-    tab.style.cursor = tab.dataset.floraTabCursor ?? "";
     const label = tab.dataset.floraTabLabel;
     if (label) tab.setAttribute("aria-label", label);
     else tab.removeAttribute("aria-label");
     delete tab.dataset.floraTabBackground;
-    delete tab.dataset.floraTabCursor;
     delete tab.dataset.floraTabLabel;
     delete tab.dataset.floraTabSpoken;
     tab.removeAttribute("title");
-    tab.removeAttribute("aria-disabled");
     for (const attr of ["aria-valuemin", "aria-valuemax", "aria-valuenow"]) tab.removeAttribute(attr);
 }
 
@@ -225,7 +226,7 @@ function markClear(tab: HTMLElement, dois: string[], standaloneTab: boolean): vo
         tab.dataset.floraTabClearBackground = tab.style.background;
     }
     tab.title = summary;
-    tab.style.background = CLEAR;
+    tab.style.background = GREY;
     if (standaloneTab) {
         tab.style.cursor = "default";
         tab.setAttribute("role", "img");
@@ -277,7 +278,7 @@ export function showTabProgress(fraction: number, label: string): void {
     const leftover = standalone();
     if (leftover?.hasAttribute("data-flora-tab-done")) leftover.remove();
     fraction = busy ? Math.max(fraction, lastFraction) : fraction;
-    busy = true;
+    setBusy(true);
     lastFraction = fraction;
     lastLabel = label;
     if (panelTab?.isConnected) {
@@ -301,14 +302,13 @@ export function withdrawNothingFound(): void {
 }
 
 export function finishTabProgress(): void {
-    busy = false;
+    setBusy(false);
     workStarted = false;
     if (nothingFoundDois !== null) clearDois = nothingFoundDois;
     nothingFoundDois = null;
     const papers = clearDois;
 
     if (panelTab?.isConnected) {
-        reportSettled = true;
         removeStandalone();
         clearBusy(panelTab);
         pulse(panelTab);
@@ -331,9 +331,8 @@ export function finishTabProgress(): void {
 }
 
 export function resetTabProgress(): void {
-    busy = false;
+    setBusy(false);
     workStarted = false;
-    reportSettled = false;
     nothingFoundDois = null;
     clearDois = null;
     removeStandalone();
@@ -348,7 +347,6 @@ export function adoptPanelTab(tab: HTMLElement): void {
     tab.setAttribute("data-flora-tab", "");
     if (clearDois && !busy) markClear(tab, clearDois, false);
     if (!busy && !workStarted) {
-        reportSettled = true;
         tab.dataset.floraTabPulsed = "1";
         return;
     }
@@ -359,16 +357,11 @@ export function adoptPanelTab(tab: HTMLElement): void {
 
 export function releasePanelTab(): void {
     panelTab = null;
-    reportSettled = false;
     if (busy) paintBusy(ensureStandalone(), lastFraction, lastLabel);
 }
 
 export function isTabBusy(tab: HTMLElement): boolean {
     return tab.hasAttribute("data-flora-tab-busy");
-}
-
-export function canOpenPanel(tab: HTMLElement): boolean {
-    return !isTabBusy(tab) || reportSettled;
 }
 
 export function setTabLabel(tab: HTMLElement, label: string): void {
@@ -386,6 +379,5 @@ export function _resetProgressTabForTesting(): void {
     lastFraction = 0;
     lastLabel = "";
     workStarted = false;
-    reportSettled = false;
     clearDois = null;
 }
