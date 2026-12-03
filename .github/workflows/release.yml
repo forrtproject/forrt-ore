@@ -107,7 +107,7 @@ jobs:
             exit 0
           fi
           git archive --format=zip -o firefox-source.zip HEAD
-          npx --yes web-ext@8 sign --source-dir flora-extension-firefox --channel unlisted \
+          npx --no-install web-ext sign --source-dir flora-extension-firefox --channel unlisted \
             --upload-source-code firefox-source.zip --artifacts-dir web-ext-artifacts \
             --api-key "$AMO_JWT_ISSUER" --api-secret "$AMO_JWT_SECRET"
           mv web-ext-artifacts/*.xpi flora-extension-firefox.xpi
@@ -133,8 +133,8 @@ jobs:
           files: |
             ${{ steps.channel.outputs.zip }}
             ${{ steps.channel.outputs.firefox_zip }}
-            flora-extension-firefox.xpi
-            updates.json
+            ${{ steps.channel.outputs.name == 'stable' && 'flora-extension-firefox.xpi' || '' }}
+            ${{ steps.channel.outputs.name == 'stable' && 'updates.json' || '' }}
           generate_release_notes: true
           prerelease: ${{ steps.channel.outputs.name == 'testing' }}
           make_latest: ${{ steps.channel.outputs.name == 'stable' }}

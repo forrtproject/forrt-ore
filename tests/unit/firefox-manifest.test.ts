@@ -19,7 +19,9 @@ describe("toFirefoxManifest", () => {
     expect(gecko.id).toBe(GECKO_ID);
     expect(gecko.strict_min_version).toBe(FIREFOX_MIN_VERSION);
     expect(gecko.update_url).toBe(UPDATE_URL);
-    expect((gecko.data_collection_permissions as {required: string[]}).required.length).toBeGreaterThan(0);
+    expect(gecko.data_collection_permissions).toEqual({
+      required: ["websiteContent", "browsingActivity", "personallyIdentifyingInfo"],
+    });
   });
 
   it("drops Chrome-only keys and keeps everything else", () => {
@@ -41,6 +43,6 @@ describe("firefoxUpdateManifest", () => {
     const [update] = firefoxUpdateManifest("1.2.3", Buffer.from("xpi"), "flora-extension-firefox.xpi").addons[GECKO_ID].updates;
     expect(update.version).toBe("1.2.3");
     expect(update.update_link).toBe("https://github.com/forrtproject/chromium-extension/releases/download/v1.2.3/flora-extension-firefox.xpi");
-    expect(update.update_hash).toMatch(/^sha256:[0-9a-f]{64}$/);
+    expect(update.update_hash).toBe("sha256:d70214a04a2d194e4039403f1018689e7d3951ecc6fd2fdc39c9cc65907464b5");
   });
 });
