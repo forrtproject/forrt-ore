@@ -130,7 +130,7 @@ describe("Registered Report row", () => {
     answerRrChecks({});
     const panel = createIndicatorPanel({ doi });
     document.body.appendChild(panel);
-    await vi.waitFor(() => expect(panel.querySelector("[data-flora-rr-row]")!.textContent).toContain("None"));
+    await vi.waitFor(() => expect(panel.querySelector("[data-flora-rr-row]")!.textContent).toContain("—"));
     const notice: RetractionResponse = { originDoi: doi, doi: "10.5555/notice" as DoiString, kind: "retraction" };
     updateIndicatorPillBadges(document, new Map<DoiString, LookupState>(), () => [notice], "panels", undefined, { generation: () => 1 });
     expect(panel.querySelector("[data-flora-rr-row]")!.nextElementSibling?.hasAttribute("data-flora-notice-row")).toBe(true);
