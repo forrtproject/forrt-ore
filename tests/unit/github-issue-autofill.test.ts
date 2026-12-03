@@ -1,6 +1,6 @@
 /**
  * @vitest-environment jsdom
- * @vitest-environment-options { "url": "https://github.com/forrtproject/chromium-extension/issues/new?title=Issue" }
+ * @vitest-environment-options { "url": "https://github.com/forrtproject/forrt-ore/issues/new?title=Issue" }
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

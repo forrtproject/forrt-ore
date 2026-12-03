@@ -1,6 +1,6 @@
 name: Deploy to staging
 
-# Publishes this repository's site to https://staging.forrt.org/chromium-extension/ through the
+# Publishes this repository's site to https://staging.forrt.org/forrt-ore/ through the
 # shared FORRT workflow (forrtproject/.github), which documents the details.
 #   - Push to `staging` or `staging/<name>`, or push a tag starting with `staging`.
 #   - Or Actions -> "Deploy to staging" -> Run workflow, entering any branch, tag or commit.

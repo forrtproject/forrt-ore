@@ -4,7 +4,7 @@ We welcome bug reports, documentation improvements, accessibility fixes, tests, 
 
 ## Start with an issue
 
-Check [existing issues](https://github.com/forrtproject/chromium-extension/issues) and pull requests before starting. For a new feature, provider, permission, or substantial change to DOI matching or evidence labels, discuss the proposal in an issue first. Small fixes can go straight to a pull request.
+Check [existing issues](https://github.com/forrtproject/forrt-ore/issues) and pull requests before starting. For a new feature, provider, permission, or substantial change to DOI matching or evidence labels, discuss the proposal in an issue first. Small fixes can go straight to a pull request.
 
 For a bug, include the extension version, browser and operating system, a public example URL, steps to reproduce, and expected and actual behaviour. Screenshots help with placement problems. The popup's **Debug mode** and **Report an issue** can prepare a diagnostic report; review it and remove private page titles, URLs, or other sensitive details before submitting. Never include API keys or private browsing data.
 
@@ -13,9 +13,9 @@ For a bug, include the extension version, browser and operating system, a public
 Install Node.js 24, matching CI. Fork the repository, then replace `YOUR-USERNAME` below with your GitHub username:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/chromium-extension.git
-cd chromium-extension
-git remote add upstream https://github.com/forrtproject/chromium-extension.git
+git clone https://github.com/YOUR-USERNAME/forrt-ore.git
+cd forrt-ore
+git remote add upstream https://github.com/forrtproject/forrt-ore.git
 git switch -c fix/describe-your-change
 npm ci
 npm run build

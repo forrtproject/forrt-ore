@@ -17,7 +17,7 @@ export function retractionEntryCount(map: RetractionMaps | undefined): number {
  * it pulls this committed JSON and caches it in `chrome.storage`.
  */
 const PREBUILT_JSON_URL =
-    'https://raw.githubusercontent.com/forrtproject/chromium-extension/main/src/retractions.json'
+    'https://raw.githubusercontent.com/forrtproject/forrt-ore/main/src/retractions.json'
 
 /**
  * Maps from an original paper's DOI to the DOI of the notice about it.
@@ -61,7 +61,7 @@ export const RR_MAP_KEY = "flora_rr_map";
 export const RR_SYNC_TIME_KEY = "flora_rr_synctime";
 
 const REGISTERED_REPORTS_JSON_URL =
-    'https://raw.githubusercontent.com/forrtproject/chromium-extension/main/src/registered-reports.json'
+    'https://raw.githubusercontent.com/forrtproject/forrt-ore/main/src/registered-reports.json'
 
 const isPlainObject = (value: unknown): value is Record<string, unknown> =>
     typeof value === 'object' && value !== null && !Array.isArray(value);

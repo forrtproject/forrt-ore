@@ -6,9 +6,9 @@
     <title>FORRT ORE: Check Replications, Retractions &amp; PubPeer for Any Paper — Free Browser Extension</title>
     <meta
       name="description"
-      content="Free Chrome and Edge extension from FORRT. See whether a paper has been replicated or retracted, read its PubPeer comments and find a free full text — on Google Scholar, PubMed, publisher sites and Google Sheets."
+      content="Free Chrome, Edge and Firefox extension from FORRT. See whether a paper has been replicated or retracted, read its PubPeer comments and find a free full text — on Google Scholar, PubMed, publisher sites and Google Sheets."
     />
-    <link rel="canonical" href="https://forrt.org/chromium-extension/" />
+    <link rel="canonical" href="https://forrt.org/forrt-ore/" />
     <link rel="icon" href="img/forrt-logo.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FORRT" />
@@ -17,8 +17,8 @@
       property="og:description"
       content="A free browser extension that shows replications, retractions, PubPeer discussion and open-access copies for every paper you read."
     />
-    <meta property="og:url" content="https://forrt.org/chromium-extension/" />
-    <meta property="og:image" content="https://forrt.org/chromium-extension/img/og-card.png" />
+    <meta property="og:url" content="https://forrt.org/forrt-ore/" />
+    <meta property="og:image" content="https://forrt.org/forrt-ore/img/og-card.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -32,33 +32,36 @@
       name="twitter:description"
       content="A free browser extension that shows replications, retractions, PubPeer discussion and open-access copies for every paper you read."
     />
-    <meta name="twitter:image" content="https://forrt.org/chromium-extension/img/og-card.png" />
+    <meta name="twitter:image" content="https://forrt.org/forrt-ore/img/og-card.png" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "FORRT ORE — Open Research Extension",
         "alternateName": ["FORRT ORE", "Open Research Extension"],
-        "url": "https://forrt.org/chromium-extension/",
+        "url": "https://forrt.org/forrt-ore/",
         "description": "A free browser extension that shows replications and reproductions, retractions and expressions of concern, Registered Reports, PubPeer comments and open-access copies for the papers you search for and read.",
         "applicationCategory": "BrowserApplication",
         "applicationSubCategory": "Research tool",
-        "operatingSystem": "Chrome, Microsoft Edge",
-        "browserRequirements": "Chrome or Edge 116 or later",
-        "image": "https://forrt.org/chromium-extension/img/og-card.png",
-        "screenshot": "https://forrt.org/chromium-extension/img/pills-and-side-tab.webp",
-        "downloadUrl": "https://chromewebstore.google.com/detail/ffncppfcjjciahcjbpefhokklfcagodc",
-        "installUrl": "https://chromewebstore.google.com/detail/ffncppfcjjciahcjbpefhokklfcagodc",
+        "operatingSystem": "Chrome, Microsoft Edge, Firefox",
+        "browserRequirements": "Chrome or Edge 116 or later, or Firefox 140 or later",
+        "image": "https://forrt.org/forrt-ore/img/og-card.png",
+        "screenshot": "https://forrt.org/forrt-ore/img/pills-and-side-tab.webp",
+        "downloadUrl": [
+          "https://chromewebstore.google.com/detail/ffncppfcjjciahcjbpefhokklfcagodc",
+          "https://github.com/forrtproject/forrt-ore/releases/latest/download/flora-extension-firefox.xpi"
+        ],
+        "installUrl": "https://forrt.org/forrt-ore/#install",
         "isAccessibleForFree": true,
-        "license": "https://github.com/forrtproject/chromium-extension/blob/main/license",
-        "codeRepository": "https://github.com/forrtproject/chromium-extension",
+        "license": "https://github.com/forrtproject/forrt-ore/blob/main/license",
+        "codeRepository": "https://github.com/forrtproject/forrt-ore",
         "keywords": "replication, reproducibility, retractions, Retraction Watch, PubPeer, open access, Unpaywall, Google Scholar, PubMed, Registered Reports, open science",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "publisher": {
           "@type": "Organization",
           "name": "FORRT — Framework for Open and Reproducible Research Training",
           "url": "https://forrt.org/",
-          "logo": "https://forrt.org/chromium-extension/img/forrt-logo.svg"
+          "logo": "https://forrt.org/forrt-ore/img/forrt-logo.svg"
         },
         "funder": { "@type": "Organization", "name": "UK Research and Innovation", "url": "https://www.ukri.org/" }
       }
@@ -85,14 +88,14 @@
         <a href="#where">Where it works</a>
         <a href="#install">Install</a>
         <a href="privacy.html">Privacy</a>
-        <a href="https://github.com/forrtproject/chromium-extension">GitHub</a>
+        <a href="https://github.com/forrtproject/forrt-ore">GitHub</a>
       </div>
     </nav>
 
     <header class="hero">
       <div class="wrap hero-grid">
         <div>
-          <div class="eyebrow">Free, open-source browser extension for Chrome and Edge · a FORRT project</div>
+          <div class="eyebrow">Free, open-source browser extension for Chrome, Edge and Firefox · a FORRT project</div>
           <h1>What's known about the paper you're reading.</h1>
           <p class="lede">
             FORRT ORE — the Open Research Extension — is a free browser
@@ -103,6 +106,7 @@
           </p>
           <div class="btn-row">
             <a class="btn" href="https://chromewebstore.google.com/detail/forrt-ore-%E2%80%94-open-research/ffncppfcjjciahcjbpefhokklfcagodc?utm_source=item-share-cb">Add to Chrome</a>
+            <a class="btn" href="https://github.com/forrtproject/forrt-ore/releases/latest/download/flora-extension-firefox.xpi">Add to Firefox</a>
             <a class="btn btn-ghost" href="#install">Installation guide</a>
           </div>
         </div>
@@ -327,7 +331,7 @@
         <div class="wrap">
           <h2>Install</h2>
           <p>
-            ORE works in Chrome and Edge (version 116 or later).
+            ORE works in Chrome and Edge (version 116 or later) and Firefox (version 140 or later).
           </p>
           <ol class="steps">
             <li>
@@ -335,6 +339,10 @@
               <a href="https://chromewebstore.google.com/detail/forrt-ore-%E2%80%94-open-research/ffncppfcjjciahcjbpefhokklfcagodc?utm_source=item-share-cb">FORRT ORE in the Chrome Web Store</a>
               and click <strong>Add to Chrome</strong>. In Edge, first click
               <strong>Allow extensions from other stores</strong> when Edge asks.
+              In Firefox, open
+              <a href="https://github.com/forrtproject/forrt-ore/releases/latest/download/flora-extension-firefox.xpi">the latest ORE add-on for Firefox</a>
+              and click <strong>Add</strong> when Firefox asks. Firefox keeps it
+              up to date automatically.
             </li>
             <li>
               The welcome tour opens after installation. Near the end it asks
@@ -348,13 +356,13 @@
           </ol>
           <h3>Manual install</h3>
           <p>
-            To run the latest build before it reaches the store, load it as an
-            unpacked extension:
+            To run the latest build in Chrome or Edge before it reaches the
+            store, load it as an unpacked extension:
           </p>
           <ol class="steps">
             <li>
               <a
-                href="https://github.com/forrtproject/chromium-extension/releases"
+                href="https://github.com/forrtproject/forrt-ore/releases"
                 >Download <code>flora-extension.zip</code></a
               >
               from the releases page — it is built automatically from the latest
@@ -369,7 +377,7 @@
             <p>
               Building from source instead? See the
               <a
-                href="https://github.com/forrtproject/chromium-extension#building-from-source"
+                href="https://github.com/forrtproject/forrt-ore#building-from-source"
                 >README</a
               >
               — <code>npm install &amp;&amp; npm run build</code>, then load the
@@ -466,7 +474,7 @@
               <p>
                 Use “Report an issue on this domain” in the toolbar popup, or
                 <a
-                  href="https://github.com/forrtproject/chromium-extension/issues/new"
+                  href="https://github.com/forrtproject/forrt-ore/issues/new"
                   >open an issue</a
                 >
                 with the URL. Publisher layouts change often and each site is
@@ -524,7 +532,7 @@
         </div>
         <div>
           <a href="privacy.html">Privacy</a> ·
-          <a href="https://github.com/forrtproject/chromium-extension">Source</a> ·
+          <a href="https://github.com/forrtproject/forrt-ore">Source</a> ·
           <a href="mailto:info@forrt.org">Contact</a>
         </div>
       </div>

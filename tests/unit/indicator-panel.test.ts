@@ -223,7 +223,7 @@ describe("createIndicatorPanel", () => {
     expect(panel.querySelector("[data-flora-badge-row]")!.textContent)
       .toContain("Replication / Reproduction data");
     expect(panel.querySelector("[data-flora-badge-row] [data-flora-row-sub]")!.textContent)
-      .toBe("None");
+      .toBe("—");
 
     updateIndicatorPillBadges(document, matchedState(3), () => [], "panels", undefined, SAME_PAGE);
 

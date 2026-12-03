@@ -33,6 +33,8 @@ import {showToast} from "@shared/toast";
 import {PILL_ROW_CLASS} from "@shared/pill-row";
 import {backdropColor, blend, contrastRatio, followPageTheme, isDark, type Rgb} from "@shared/backdrop";
 
+const NO_DATA_SHORT = "—";
+
 export const INDICATOR_PILL_CLASS = "flora-indicator-pill";
 
 // Two scripts can share a page: content-general owns the title pills, the
@@ -505,7 +507,7 @@ function resolveBadgeSignal(
         accent: "#8b949e",
         rowTitle: "Replication / Reproduction data",
         rowSubtitle: "No replication or reproduction data found",
-        rowSubtitleShort: "None",
+        rowSubtitleShort: NO_DATA_SHORT,
     };
 }
 
@@ -704,7 +706,7 @@ function buildOaRow(state: OaState, compact = false, retry?: () => void): HTMLEl
             title: "Open Access",
             subtitle: oaSubtitle(state, available),
             onAction: state === "no-email" ? openFloraOptions : state === null || state === "cancelled" ? retry : undefined,
-            subtitleShort: state === null ? "Unavailable" : state === "cancelled" ? "Not checked" : state === "pending" ? "…" : oa?.notIndexed ? "Not indexed" : available ? "Free" : "—",
+            subtitleShort: state === null ? "Unavailable" : state === "cancelled" ? "Not checked" : state === "pending" ? "…" : oa?.notIndexed ? "Not indexed" : available ? "Free" : NO_DATA_SHORT,
             href: locations[0]?.url,
             actionLabel: state === "no-email" ? "Settings" : state === null || state === "cancelled" ? "Retry" : "View PDF",
             attr: "data-flora-oa-row",
@@ -801,7 +803,7 @@ function buildPubPeerRow(state: PubPeerState, compact = false, retry?: () => voi
         available,
         title: "PubPeer",
         subtitle,
-        subtitleShort: state === "pending" ? "…" : state === "cancelled" ? "Not checked" : state === "unavailable" ? "Unavailable" : available && feedback ? `${feedback.total_comments}` : "—",
+        subtitleShort: state === "pending" ? "…" : state === "cancelled" ? "Not checked" : state === "unavailable" ? "Unavailable" : available && feedback ? `${feedback.total_comments}` : NO_DATA_SHORT,
         href: feedback?.url,
         onAction: retryable ? retry : undefined,
         actionLabel: retryable ? "Retry" : "View thread",
@@ -837,7 +839,7 @@ function buildRegisteredReportRow(state: RegisteredReportState, compact = false,
         available: !!report,
         title: "Registered Report",
         subtitle: detail?.subtitle ?? (state === "pending" ? "Checking…" : state === "unavailable" ? "Unavailable" : "Not in the Registered Reports database"),
-        subtitleShort: detail?.subtitleShort ?? (state === "pending" ? "…" : state === "unavailable" ? "Unavailable" : "None"),
+        subtitleShort: detail?.subtitleShort ?? (state === "pending" ? "…" : state === "unavailable" ? "Unavailable" : NO_DATA_SHORT),
         href: detail?.href,
         onAction: state === "unavailable" ? retry : undefined,
         actionLabel: detail?.actionLabel ?? (state === "unavailable" ? "Retry" : undefined),
