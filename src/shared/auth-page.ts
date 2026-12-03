@@ -25,7 +25,9 @@ const REDIRECT_PARAMS = [
 const OAUTH_PARAMS = ["response_type", "client_id", "code_challenge"];
 
 function paramNames(url: URL): Set<string> {
-    return new Set([...url.searchParams.keys()].map((key) => key.toLowerCase()));
+    const names = new Set<string>();
+    url.searchParams.forEach((_value, key) => names.add(key.toLowerCase()));
+    return names;
 }
 
 export function isAuthGatewayUrl(href: string): boolean {
