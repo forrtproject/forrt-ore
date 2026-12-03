@@ -1,3 +1,5 @@
+import {decodeHtmlEntities} from "./html-entities";
+
 export interface PubPeerComment {
   id: number;
   number: number;
@@ -6,6 +8,7 @@ export interface PubPeerComment {
   markdown: string;
   isAuthorResponse: boolean;
   isEditorResponse: boolean;
+  source?: string;
 }
 
 export interface PubPeerCommentsRequest {
@@ -65,6 +68,109 @@ function toComment(raw: unknown): PubPeerComment | null {
   };
 }
 
+const URL_TOKEN = /(https?:\/\/[^\s<>]+)/;
+
+function escapeText(text: string, inLabel: boolean, lineStart: boolean): string {
+  let escaped = decodeHtmlEntities(text).split(URL_TOKEN)
+    .map((part, i) => i % 2 ? part : part.replace(inLabel ? /[\\`*_~#]/g : /[\\`*_[\]~#]/g, "\\$&"))
+    .join("")
+    .replace(/&/g, "&amp;");
+  if (inLabel) escaped = escaped.replace(/\[/g, "&#91;").replace(/\]/g, "&#93;");
+  if (lineStart) escaped = escaped.replace(/^(\s*)([-+>])/, "$1\\$2").replace(/^(\s*\d{1,9})([.)])/, "$1\\$2");
+  return escaped;
+}
+
+const HTML_BLOCK_END = new Set(["p", "div", "blockquote", "ul", "ol", "li", "h1", "h2", "h3", "h4", "h5", "h6", "pre", "table", "tr"]);
+
+function codeBlock(text: string): string {
+  const body = text.replace(/^\n/, "").replace(/\s+$/, "");
+  const longest = Math.max(2, ...(body.match(/`+/g) ?? []).map((run) => run.length));
+  const fence = "`".repeat(longest + 1);
+  return `\n\n${fence}\n${body}\n${fence}\n\n`;
+}
+
+const tidyProse = (text: string): string => text.replace(/[ \t]*\n[ \t]*/g, "\n");
+
+export function commentHtmlToMarkdown(html: string): string {
+  const parts: string[] = [];
+  let out = "";
+  let href: string | null = null;
+  let pre: string | null = null;
+  for (const token of html.split(/(<[^>]*>)/)) {
+    const tag = /^<\s*(\/?)\s*([a-z0-9]+)([^>]*)>$/i.exec(token);
+    if (pre !== null) {
+      if (!tag) pre += decodeHtmlEntities(token, true);
+      else if (tag[2].toLowerCase() === "br") pre += "\n";
+      else if (tag[2].toLowerCase() === "pre" && tag[1]) {
+        parts.push(tidyProse(out), codeBlock(pre));
+        out = "";
+        pre = null;
+      }
+      continue;
+    }
+    if (tag && tag[2].toLowerCase() === "pre" && !tag[1]) {
+      pre = "";
+      continue;
+    }
+    if (!tag) {
+      if (!token.startsWith("<")) out += escapeText(token.replace(/\s+/g, " "), href !== null, out === "" || /\n[ \t]*$/.test(out));
+      continue;
+    }
+    const [, closing, rawName, attrs] = tag;
+    const name = rawName.toLowerCase();
+    if (name === "br") out += "\n";
+    else if (name === "li" && !closing) out += "\n- ";
+    else if (HTML_BLOCK_END.has(name)) out += "\n\n";
+    else if (name === "strong" || name === "b") out += "**";
+    else if (name === "em" || name === "i") out += "*";
+    else if (name === "a" && !closing) {
+      const target = /\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(attrs);
+      const value = target ? (target[1] ?? target[2]).trim() : "";
+      href = /^https?:\/\//i.test(value) ? value.replace(/[()\s<>]/g, (ch) => `%${ch.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0")}`) : null;
+      if (href) out += "[";
+    } else if (name === "a" && closing && href) {
+      out += `](${href})`;
+      href = null;
+    }
+  }
+  if (pre !== null) parts.push(tidyProse(out), codeBlock(pre));
+  else parts.push(tidyProse(out));
+  return parts.map((part, i) => {
+    if (i % 2) return part;
+    let prose = part.replace(/\n{3,}/g, "\n\n");
+    if (i > 0) prose = prose.replace(/^\s+/, "");
+    if (i < parts.length - 1) prose = prose.replace(/\s+$/, "");
+    return prose;
+  })
+    .join("").replace(/^\n+|\s+$/g, "").replace(/^[ \t]+/, "");
+}
+
+function toThirdPartyComment(raw: unknown): PubPeerComment | null {
+  if (typeof raw !== "object" || raw === null) return null;
+  const c = raw as Record<string, unknown>;
+  if (typeof c.id !== "number" || typeof c.contentHtml !== "string") return null;
+  return {
+    id: c.id,
+    number: 0,
+    user: typeof c.user === "string" ? c.user : "",
+    createdAt: typeof c.createdAt === "string" ? c.createdAt : "",
+    markdown: commentHtmlToMarkdown(c.contentHtml),
+    isAuthorResponse: false,
+    isEditorResponse: false,
+    ...(typeof c.sourceLabel === "string" && c.sourceLabel ? {source: c.sourceLabel} : {}),
+  };
+}
+
+function oldestFirst(comments: PubPeerComment[]): PubPeerComment[] {
+  let last = -Infinity;
+  const keyed = comments.map((comment) => {
+    const time = Date.parse(comment.createdAt);
+    if (!Number.isNaN(time)) last = time;
+    return {comment, time: last};
+  });
+  return keyed.sort((a, b) => a.time - b.time).map(({comment}) => comment);
+}
+
 export function extractPubPeerComments(html: string): PubPeerComment[] | null {
   const match = PAGE_DATA.exec(html);
   if (!match) return null;
@@ -74,9 +180,12 @@ export function extractPubPeerComments(html: string): PubPeerComment[] | null {
   } catch {
     return null;
   }
-  const comments = (page as {props?: {comments?: unknown}} | null)?.props?.comments;
+  const props = (page as {props?: {comments?: unknown; thirdPartyComments?: unknown}} | null)?.props;
+  const comments = props?.comments;
   if (!Array.isArray(comments)) return null;
+  const thirdParty = Array.isArray(props?.thirdPartyComments) ? props.thirdPartyComments : [];
   const published = comments.filter(isPublished);
-  const parsed = published.map(toComment).filter((c): c is PubPeerComment => c !== null);
-  return published.length > 0 && parsed.length === 0 ? null : parsed;
+  const parsed = oldestFirst([...published.map(toComment), ...thirdParty.map(toThirdPartyComment)]
+    .filter((c): c is PubPeerComment => c !== null));
+  return published.length + thirdParty.length > 0 && parsed.length === 0 ? null : parsed;
 }

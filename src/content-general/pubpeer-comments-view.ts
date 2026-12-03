@@ -1,17 +1,5 @@
 import type { PubPeerComment } from "@shared/pubpeer-comments";
-
-const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: " " };
-
-function decodeEntities(text: string): string {
-  return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (whole, name: string) => {
-    if (name[0] === "#") {
-      const code = name[1] === "x" || name[1] === "X" ? parseInt(name.slice(2), 16) : parseInt(name.slice(1), 10);
-      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : whole;
-    }
-    const key = name.toLowerCase();
-    return Object.hasOwn(ENTITIES, key) ? ENTITIES[key] : whole;
-  });
-}
+import { decodeHtmlEntities as decodeEntities } from "@shared/html-entities";
 
 const unescapeMarkdown = (text: string): string => text.replace(/\\([\\`*_{}[\]()#+\-.!>~|])/g, "$1");
 
@@ -193,7 +181,7 @@ export function renderCommentMarkdown(markdown: string): DocumentFragment {
 }
 
 function responseBadge(comment: PubPeerComment): HTMLSpanElement | null {
-  const label = comment.isAuthorResponse ? "Author response" : comment.isEditorResponse ? "Editor response" : null;
+  const label = comment.isAuthorResponse ? "Author response" : comment.isEditorResponse ? "Editor response" : comment.source ? `via ${comment.source}` : null;
   if (!label) return null;
   const badge = document.createElement("span");
   badge.textContent = label;

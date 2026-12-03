@@ -83,6 +83,21 @@ describe("indicator pill provenance", () => {
     ]);
   });
 
+  it("greys out the OA segment when the only free copy is the page the reader is on", async () => {
+    const pill = createIndicatorPill({
+      doi: "10.1234/x" as DoiString,
+      oaStatus: Promise.resolve({ isOa: true, url: null, locations: [], onThisPage: true }),
+    });
+
+    await vi.waitFor(() =>
+      expect(deep(pill).querySelector("[data-flora-oa-segment]")!.hasAttribute("data-flora-pending")).toBe(false)
+    );
+    const segment = deep(pill).querySelector<HTMLElement>("[data-flora-oa-segment]")!;
+    expect(segment.style.display).not.toBe("none");
+    expect(segment.hasAttribute("data-flora-present")).toBe(false);
+    expect(segment.title).toBe("Open Access — no other open-access version");
+  });
+
   it("keeps the chevron from navigating the row it sits in", async () => {
     // The toggle is a sibling of the <a>, not a child — nested, one click would
     // both open the tab and expand the list.

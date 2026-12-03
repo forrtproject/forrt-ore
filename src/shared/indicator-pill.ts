@@ -388,13 +388,23 @@ function buildDoiSegment(isAugmented: boolean, provenanceLabel?: string, color =
     }, color);
 }
 
+function hiddenOaPart(attr: string): HTMLElement {
+    const el = document.createElement("span");
+    el.setAttribute(attr, "");
+    el.style.display = "none";
+    return el;
+}
+
+const onThisPage = (state: OaState): boolean => typeof state === "object" && !!state?.onThisPage;
+
 function buildOaSegment(state: OaState, color = "#853953"): HTMLElement {
-    const available = typeof state === "object" && !!state?.isOa;
+    const available = typeof state === "object" && !!state?.isOa && !onThisPage(state);
     return buildSegment({
         attr: "data-flora-oa-segment",
         iconHtml: OA_UNLOCK_SVG.replace('width="12" height="12"', 'width="11" height="11"'),
         label: "OA",
-        title: state === "pending" ? "Checking for an open-access version…" : `Open Access — ${oaSubtitle(state, available)}`,
+        title: state === "pending" ? "Checking for an open-access version…"
+            : onThisPage(state) ? "Open Access — no other open-access version" : `Open Access — ${oaSubtitle(state, available)}`,
         exists: available,
         pending: state === "pending",
     }, color);
@@ -681,6 +691,7 @@ function oaSubtitle(state: OaState, available: boolean): string {
 }
 
 function buildOaRow(state: OaState, compact = false, retry?: () => void): HTMLElement {
+    if (onThisPage(state)) return hiddenOaPart("data-flora-oa-row");
     const oa = typeof state === "string" ? null : state;
     const available = !!oa?.isOa;
     const locations = oaLocations(oa);

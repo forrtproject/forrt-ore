@@ -414,6 +414,16 @@ function mostSpecificDoi(dois: DoiString[]): DoiString {
   return deepest ?? dois.find((d) => !dois.some((b) => extendsAt(d, b))) ?? dois[0];
 }
 
+/** The page's own metadata, JSON-LD or URL names `doi`, not just a DOI ORE adopted for it. */
+export function pageNamesDoi(doc: Document, doi: string): boolean {
+  const found = new Set<DoiString>();
+  extractFromMeta(doc, found);
+  extractFromJsonLd(doc, found);
+  extractFromUrl(doc, found);
+  const wanted = doi.toLowerCase();
+  return [...found].some((d) => d.toLowerCase() === wanted);
+}
+
 export function extractPrimaryDOI(doc: Document): DoiString | null {
   if (
     _primaryDoiCache &&

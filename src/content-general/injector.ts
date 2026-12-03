@@ -1,4 +1,5 @@
 import { fetchOpenAccess } from "@shared/openaccess";
+import { articleOpenAccess } from "@shared/article-open-access";
 import { webUrl } from "@shared/web-url";
 import type { DoiString, LookupState, ReplicationResult, ReplicationEntry, OriginalEntry, DoiContext } from "../shared/types";
 import type { PubPeerFeedback } from "../shared/pubpeer-api";
@@ -15,7 +16,7 @@ import { hideWorkIndicator, showWorkIndicator } from "@shared/progress-toast";
 import { ensureFocusStyle, FLORA_OWNED_SELECTOR, FLORA_UI_SELECTOR } from "@shared/flora-ui";
 import { atlasDoiUrl, bindAtlasLink } from "@shared/flora-atlas";
 import { hasCustomTabTop, positionTabOnRightEdge, saveCustomTabTop } from "@shared/tab-position";
-import { adoptPanelTab, canOpenPanel, releasePanelTab, setTabLabel } from "@shared/progress-tab";
+import { adoptPanelTab, isTabProgressShown, onTabBusyChange, releasePanelTab, setTabLabel } from "@shared/progress-tab";
 import { plainTitle } from "@shared/plain-title";
 import { isPageTourOpen, onPageTourOpenChange } from "@shared/page-tour";
 import { lookupRegisteredReports, registeredReportDetail, RR_ACCENT, type RegisteredReport } from "@shared/registered-reports";
@@ -539,7 +540,7 @@ function cleanupTabPositioning(): void {
   }
 }
 
-function attachTabDrag(tab: HTMLElement): void {
+function attachTabDrag(tab: HTMLElement, handle: HTMLElement): void {
   let isDragging = false;
   let didDrag = false;
   let startY = 0;
@@ -554,7 +555,7 @@ function attachTabDrag(tab: HTMLElement): void {
     // Stop animation so it no longer controls 'right' or interferes
     tab.style.animation = "none";
     tab.style.transition = "filter 0.15s";
-    tab.style.cursor = "grabbing";
+    handle.style.cursor = "grabbing";
     e.preventDefault();
   };
 
@@ -571,7 +572,7 @@ function attachTabDrag(tab: HTMLElement): void {
   const onMouseUp = (): void => {
     if (!isDragging) return;
     isDragging = false;
-    tab.style.cursor = "grab";
+    handle.style.cursor = "grab";
     tab.style.transition = "right 0.3s cubic-bezier(0.4,0,0.2,1),filter 0.15s";
     if (didDrag) {
       tab.dataset.dragged = "1"; // click handler reads this to ignore the synthetic click after mouseup
@@ -583,21 +584,21 @@ function attachTabDrag(tab: HTMLElement): void {
     }
   };
 
-  tab.addEventListener("mousedown", onMouseDown);
+  handle.addEventListener("mousedown", onMouseDown);
   document.addEventListener("mousemove", onMouseMove);
   document.addEventListener("mouseup", onMouseUp);
 
   _tabDragCleanup = (): void => {
-    tab.removeEventListener("mousedown", onMouseDown);
+    handle.removeEventListener("mousedown", onMouseDown);
     document.removeEventListener("mousemove", onMouseMove);
     document.removeEventListener("mouseup", onMouseUp);
   };
 }
 
-function setupTabPositioning(tab: HTMLElement): void {
+function setupTabPositioning(tab: HTMLElement, handle: HTMLElement): void {
   cleanupTabPositioning();
   positionTabOnRightEdge(tab);
-  attachTabDrag(tab);
+  attachTabDrag(tab, handle);
 
   const reposition = (): void => {
     if (hasCustomTabTop()) return; // user has a preferred spot
@@ -642,6 +643,11 @@ function panelSignature(
   ];
   return parts.join(";;");
 }
+
+const PANEL_SPINNER =
+  `<span aria-hidden="true" style="display:block;box-sizing:border-box;width:12px;height:12px;flex-shrink:0;` +
+  `border-radius:50%;border:2px solid #e3c9d3;border-top-color:#853953;` +
+  `animation:flora-panel-spin 0.8s linear infinite;"></span>`;
 
 const HEADER_ACTION_STYLE =
   "all:unset;cursor:pointer;color:rgba(255,255,255,0.8);line-height:1;" +
@@ -796,7 +802,7 @@ export function renderSidePanel(
   retractions: RetractionResponse[] = [],
   articleTitle: string | null = null,
   onRetryPubPeer?: () => Promise<void>,
-  options: {documentMode?: boolean} = {},
+  options: {documentMode?: boolean; pending?: string} = {},
 ): void {
   ensureFocusStyle();
   const references = rawReferences.map((ref) => ({ ...ref, title: plainTitle(ref.title) }));
@@ -814,7 +820,7 @@ export function renderSidePanel(
     .filter(([, ctx]) => ctx === "article")
     .map(([doi]) => doi);
 
-  if (options.documentMode && !onRetryPubPeer && references.length === 0
+  if (options.documentMode && !options.pending && !onRetryPubPeer && references.length === 0
       && articleDois.length === 0 && withComments.length === 0) {
     debugLog("renderSidePanel: document has nothing to report — no panel");
     removeSidePanel();
@@ -882,8 +888,10 @@ export function renderSidePanel(
 
   const signature = panelSignature(
     primary, references, articleDois, pageState, refFeedbackByDoi, retractionByDoi, articleTitleText
-  ) + `;pubpeer:${onRetryPubPeer ? "unavailable" : "available"}`;
+  ) + `;pubpeer:${onRetryPubPeer ? "unavailable" : options.pending ? "pending" : "available"}`;
   if (existingHost && existingHost.dataset.floraPanelSig === signature) {
+    if (options.pending) existingHost.dataset.floraPanelPending = options.pending;
+    else delete existingHost.dataset.floraPanelPending;
     debugLog("renderSidePanel: unchanged — kept existing panel");
     return;
   }
@@ -898,6 +906,7 @@ export function renderSidePanel(
   const host = document.createElement("div");
   host.id = PUBPEER_PANEL_ID;
   host.dataset.floraPanelSig = signature;
+  if (options.pending) host.dataset.floraPanelPending = options.pending;
 
   const hostStyle = document.createElement("style");
   hostStyle.textContent = `
@@ -906,6 +915,7 @@ export function renderSidePanel(
       60%  { opacity: 1; right: 4px; }
       100% { opacity: 1; right: 0; }
     }
+    @keyframes flora-panel-spin { to { transform: rotate(360deg); } }
     @keyframes flora-tab-pulse {
       0%, 100% { box-shadow: -2px 0 10px rgba(0,0,0,0.2), 0 0 0 0 rgba(133,57,83,0.5); }
       50%       { box-shadow: -2px 0 10px rgba(0,0,0,0.2), 0 0 0 10px rgba(133,57,83,0); }
@@ -921,7 +931,7 @@ export function renderSidePanel(
   // 'right' is animated by flora-tab-enter; openPanel/closePanel clear the animation
   // before touching 'right' so the JS value isn't suppressed by the fill mode.
   tab.style.cssText =
-    "all:unset;cursor:grab;pointer-events:all;direction:ltr;" +
+    "all:unset;cursor:pointer;pointer-events:all;direction:ltr;" +
     "position:fixed;right:0;top:0;" +
     "width:28px;padding:14px 0;z-index:2147483647;" +
     "background:linear-gradient(180deg,#853953,#612D53);" +
@@ -936,8 +946,11 @@ export function renderSidePanel(
 
   // Grip dots — visual hint that the tab is draggable
   const grip = document.createElement("span");
+  grip.title = "Drag to move";
+  grip.setAttribute("data-flora-tab-grip", "");
   grip.style.cssText =
-    "display:grid;grid-template-columns:repeat(2,3px);gap:2px;opacity:0.5;pointer-events:none;";
+    "display:grid;grid-template-columns:repeat(2,3px);gap:2px;opacity:0.5;" +
+    "cursor:grab;padding:4px 6px;margin:-4px 0;";
   for (let i = 0; i < 6; i++) {
     const dot = document.createElement("span");
     dot.style.cssText = "width:3px;height:3px;border-radius:50%;background:#fff;";
@@ -979,10 +992,10 @@ export function renderSidePanel(
   const header = document.createElement("div");
   header.style.cssText =
     "background:linear-gradient(135deg,#853953,#612D53);padding:14px 16px;" +
-    "display:flex;align-items:center;gap:10px;flex-shrink:0;";
+    "display:flex;align-items:center;gap:10px;flex-shrink:0;line-height:1;";
   header.innerHTML = `
-    <span style="color:#fff;font-weight:700;font-size:13px;background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:5px;">FORRT ORE</span>
-    <span style="color:#fff;font-size:14px;font-weight:500;flex:1;min-width:0;">Meta Report</span>`;
+    <span style="display:inline-flex;align-items:center;box-sizing:border-box;height:24px;line-height:1;color:#fff;font-weight:700;font-size:13px;background:rgba(255,255,255,0.2);padding:0 8px;border-radius:5px;white-space:nowrap;">FORRT ORE</span>
+    <span style="display:flex;align-items:center;height:28px;line-height:1;color:#fff;font-size:14px;font-weight:500;flex:1;min-width:0;">Meta Report</span>`;
 
   const buildPayload = (): ReportPayload => ({
     v: 1,
@@ -1020,7 +1033,9 @@ export function renderSidePanel(
   closeBtn.style.cssText =
     "all:unset;cursor:pointer;color:rgba(255,255,255,0.8);font-size:20px;line-height:1;" +
     "width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:50%;";
-  closeBtn.textContent = "×";
+  closeBtn.innerHTML =
+    `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" ` +
+    `stroke-linecap="round" aria-hidden="true" style="display:block;"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
   header.appendChild(closeBtn);
   panel.appendChild(header);
 
@@ -1290,7 +1305,9 @@ export function renderSidePanel(
       try {
         if (host.dataset.floraPanelStale === "1") return;
         // Panel request, independent of the page scan's cancellation.
-        const status = await fetchOpenAccess(doi, null);
+        const status = placeholder === articleOaPlaceholder
+          ? await articleOpenAccess(doi, location.href, fetchOpenAccess(doi, null))
+          : await fetchOpenAccess(doi, null);
         const oaUrl = status?.isOa ? webUrl(status.url) : null;
         if (!oaUrl || host.dataset.floraPanelStale === "1") return;
         const icon = document.createElement("a");
@@ -1539,6 +1556,19 @@ export function renderSidePanel(
   // Single scrollable body between header and footer
   const scrollBody = document.createElement("div");
   scrollBody.style.cssText = "flex:1;overflow-y:auto; background: #f5f8fa;";
+  const loadingStrip = document.createElement("div");
+  loadingStrip.dataset.floraPanelLoading = "";
+  loadingStrip.setAttribute("role", "status");
+  loadingStrip.style.cssText =
+    "position:sticky;top:0;z-index:1;align-items:center;gap:8px;padding:8px 16px;" +
+    "font-size:12px;color:#5f6368;background:#fff;border-bottom:1px solid #e8e8e8;";
+  loadingStrip.innerHTML = PANEL_SPINNER + "<span>Still checking this page. Results appear as they load.</span>";
+  const syncLoading = (busy: boolean): void => {
+    loadingStrip.style.display = busy || options.pending ? "flex" : "none";
+  };
+  syncLoading(isTabProgressShown());
+  panelCleanups.push(onTabBusyChange(syncLoading));
+  scrollBody.appendChild(loadingStrip);
   scrollBody.appendChild(summary);
 
   let loadThreadComments: (() => void) | null = null;
@@ -1571,7 +1601,7 @@ export function renderSidePanel(
       return link;
     };
 
-    const showCommentsStatus = (message: string, withLink: boolean, onRetry?: () => void): void => {
+    const showCommentsStatus = (message: string, withLink: boolean, onRetry?: () => void, loading = false): void => {
       const status = document.createElement("div");
       status.style.cssText =
         "display:flex;flex-direction:column;align-items:center;gap:10px;" +
@@ -1579,7 +1609,15 @@ export function renderSidePanel(
       const msg = document.createElement("span");
       msg.style.cssText = "font-size:12px;line-height:1.5;";
       msg.textContent = message;
-      status.appendChild(msg);
+      if (loading) {
+        const row = document.createElement("span");
+        row.style.cssText = "display:flex;align-items:center;gap:8px;";
+        row.innerHTML = PANEL_SPINNER;
+        row.appendChild(msg);
+        status.appendChild(row);
+      } else {
+        status.appendChild(msg);
+      }
       if (onRetry) {
         const retry = document.createElement("button");
         retry.type = "button";
@@ -1617,7 +1655,7 @@ export function renderSidePanel(
         showCommentsStatus("These comments can only be read on PubPeer.", true);
         return;
       }
-      showCommentsStatus("Loading comments…", false);
+      showCommentsStatus("Loading comments…", false, undefined, true);
       void Promise.all([requestPubPeerComments(threadUrl, threadCommentCount), getHiddenCommenters()])
         .then(([comments, hidden]) => {
           if (!host.isConnected) return;
@@ -1631,6 +1669,21 @@ export function renderSidePanel(
         });
     };
     panelCleanups.push(onHiddenCommentersChanged(paintComments));
+  } else if (options.pending) {
+    const commentsHeader = document.createElement("p");
+    commentsHeader.style.cssText =
+      "padding:12px 16px;font-size:14px;color:#5f6368;line-height:1.6;" +
+      "flex-shrink:0;margin:0;font-weight:600;background:#f5f8fa;text-transform:uppercase;" +
+      "border-top:1px solid #e8e8e8;";
+    commentsHeader.textContent = "Comments";
+    scrollBody.appendChild(commentsHeader);
+
+    const pendingState = document.createElement("div");
+    pendingState.style.cssText =
+      "display:flex;align-items:center;justify-content:center;gap:8px;" +
+      "padding:32px 24px;font-size:12px;color:#5f6368;";
+    pendingState.innerHTML = PANEL_SPINNER + "<span>Checking PubPeer…</span>";
+    scrollBody.appendChild(pendingState);
   } else if (!options.documentMode || onRetryPubPeer) {
     // Documents omit a confirmed-empty state, but retain unavailable status and Retry.
     // No PubPeer thread for this article — show an empty state so the panel
@@ -1753,7 +1806,7 @@ export function renderSidePanel(
   tab.addEventListener("click", () => {
     if (tab.dataset.dragged === "1") { tab.dataset.dragged = ""; return; }
     if (isOpen) closePanel();
-    else if (canOpenPanel(tab)) openPanel();
+    else openPanel();
   });
   closeBtn.addEventListener("click", () => closePanel());
 
@@ -1762,7 +1815,7 @@ export function renderSidePanel(
   document.body.appendChild(host);
   debugLog(`renderSidePanel: panel rendered (${references.length} reference row(s), reopened=${wasOpen})`);
 
-  setupTabPositioning(tab);
+  setupTabPositioning(tab, grip);
   adoptPanelTab(tab);
 
   if (wasOpen) {
@@ -1779,6 +1832,18 @@ export function renderSidePanel(
     void panel.offsetHeight;
     panel.style.transition = savedTransition;
   }
+}
+
+export function hasSidePanel(): boolean {
+  return document.getElementById(PUBPEER_PANEL_ID) !== null;
+}
+
+export function isPendingSidePanel(token: string): boolean {
+  return document.getElementById(PUBPEER_PANEL_ID)?.dataset.floraPanelPending === token;
+}
+
+export function dropPendingSidePanel(token: string): void {
+  if (document.getElementById(PUBPEER_PANEL_ID)?.dataset.floraPanelPending === token) removeSidePanel();
 }
 
 export function removeSidePanel(): void {

@@ -145,6 +145,13 @@ function matchesDomain(host: string, domain: string): boolean {
   return host === domain || host.endsWith(`.${domain}`);
 }
 
+/** Snooze-map key for a pause that covers every site. */
+const ALL_SITES = "*";
+
+function snoozeCovers(host: string, domain: string): boolean {
+  return domain === ALL_SITES || matchesDomain(host, domain);
+}
+
 /**
  * Temporary per-site pause.
  *
@@ -178,21 +185,34 @@ export async function snoozeDomain(hostname: string, durationMs: number): Promis
   return until;
 }
 
+/** Pause FLoRA on every site for `durationMs`. Returns the expiry epoch (ms). */
+export async function snoozeEverywhere(durationMs: number): Promise<number> {
+  return snoozeDomain(ALL_SITES, durationMs);
+}
+
+/** Expiry epoch of the all-sites pause, or `null` when none is running. */
+export async function getGlobalSnooze(): Promise<number | null> {
+  const until = (await getSnoozes())[ALL_SITES];
+  return until !== undefined && until > Date.now() ? until : null;
+}
+
 /**
  * End the pause on `hostname`, dropping every entry that covers it (the host
- * itself and any snoozed parent domain) so a resume actually resumes.
+ * itself, any snoozed parent domain and the all-sites pause) so a resume
+ * actually resumes.
  */
 export async function clearSnooze(hostname: string): Promise<void> {
   const snoozes = await getSnoozes();
   const host = hostname.toLowerCase();
-  const kept = Object.entries(snoozes).filter(([domain]) => !matchesDomain(host, domain));
+  const kept = Object.entries(snoozes).filter(([domain]) => !snoozeCovers(host, domain));
   if (kept.length === Object.keys(snoozes).length) return;
   await saveSnoozes(Object.fromEntries(kept));
 }
 
 /**
- * Expiry epoch of the pause covering `hostname` — exact host or a snoozed
- * parent domain, whichever runs longest — or `null` when nothing covers it.
+ * Expiry epoch of the pause covering `hostname` — exact host, a snoozed
+ * parent domain or the all-sites pause, whichever runs longest — or `null`
+ * when nothing covers it.
  * Expired entries are dropped from storage on the way past.
  */
 export async function getSnooze(hostname: string): Promise<number | null> {
@@ -207,7 +227,7 @@ export async function getSnooze(hostname: string): Promise<number | null> {
       expired = true;
       continue;
     }
-    if (matchesDomain(host, domain) && (until === null || expiry > until)) until = expiry;
+    if (snoozeCovers(host, domain) && (until === null || expiry > until)) until = expiry;
   }
 
   if (expired) {
