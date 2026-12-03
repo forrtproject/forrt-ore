@@ -15,7 +15,7 @@
  */
 
 import { redactDebugText } from "./debug-redact";
-import { isDetailedLogging, isTestingBuild, recentDebugEntries, type DebugLogEntry, type RuntimeErrorInfo } from "./debug";
+import { isDetailedLogging, isOwnRepoPath, isTestingBuild, recentDebugEntries, type DebugLogEntry, type RuntimeErrorInfo } from "./debug";
 import { readDebugLog, withinLogAge } from "./debug-log";
 import { safeSendMessage } from "./messages";
 import { effectiveCacheQuotaMb, getSettings } from "./settings";
@@ -503,7 +503,7 @@ export function isOwnRepoUrl(url: string): boolean {
   try {
     const parsed = new URL(url);
     return /(^|\.)github\.com$/.test(parsed.hostname)
-      && parsed.pathname.startsWith("/forrtproject/forrt-ore");
+      && isOwnRepoPath(parsed.pathname);
   } catch {
     return false;
   }

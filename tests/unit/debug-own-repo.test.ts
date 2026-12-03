@@ -41,6 +41,8 @@ describe("filing a report does not log itself", () => {
         expect(isIssueFormUrl(location.href)).toBe(true);
         expect(isOwnRepoUrl("https://github.com/forrtproject/forrt-ore/issues/42")).toBe(true);
         expect(isOwnRepoUrl("https://github.com/someone/else/issues/new")).toBe(false);
+        expect(isOwnRepoUrl("https://github.com/forrtproject/forrt-ore")).toBe(true);
+        expect(isOwnRepoUrl("https://github.com/forrtproject/forrt-ore-fake/issues/new")).toBe(false);
         expect(isOwnRepoUrl("https://www.tandfonline.com/doi/full/10.1080/x")).toBe(false);
     });
 });

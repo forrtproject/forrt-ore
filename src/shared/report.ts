@@ -8,8 +8,8 @@ import {webUrl} from "@shared/web-url";
 
 // The docs site's canonical host. forrtproject.github.io/* 301-redirects here,
 // so linking to the github.io form would ship a redirect in every shared link.
-export const REPORT_PAGE_URL = "https://forrt.org/chromium-extension/report.html";
-export const INSTALL_URL = "https://forrt.org/chromium-extension/";
+export const REPORT_PAGE_URL = "https://forrt.org/forrt-ore/report.html";
+export const INSTALL_URL = "https://forrt.org/forrt-ore/";
 
 export interface ReportEntry {
     title: string;

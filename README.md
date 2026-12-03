@@ -4,7 +4,7 @@
 
 When you visit an article page (PubMed, journal websites, preprint servers, etc.) or search on Google Scholar, OpenAlex, Semantic Scholar, PubMed, Europe PMC, Scopus or EBSCOhost, ORE scans for DOIs, looks them up, and shows what it found in an inline pill next to each paper and each reference.
 
-📖 **[User documentation](https://forrt.org/chromium-extension/)** — what ORE shows, where it works, how to install it, and the [privacy policy](https://forrt.org/chromium-extension/privacy.html). Source for that site lives in [`docs/`](docs/).
+📖 **[User documentation](https://forrt.org/forrt-ore/)** — what ORE shows, where it works, how to install it, and the [privacy policy](https://forrt.org/forrt-ore/privacy.html). Source for that site lives in [`docs/`](docs/).
 
 ## What it does
 
@@ -299,7 +299,7 @@ The page summary's "details" link opens the [Replication Atlas](https://forrt.or
 3. `atlasSetUrl` puts the `id` in the query and the key (43 characters of unpadded base64url) in the `#k=` fragment. Browsers never send the fragment to a server, so neither the API nor forrt.org sees the key.
 4. The Atlas reads `k` from the fragment, fetches the ciphertext with `GET /v1/sets/{id}`, and decrypts it in the browser. A wrong or damaged key fails GCM's tag check and the Atlas reports the link as incomplete; an unknown or expired id returns `404 set_expired`.
 
-The full link is a bearer secret: anyone holding it can read the list until it expires. Inside the extension the set travels as `<id>.<key>` until it becomes a link; debug logs record only the `id`, and `redactDebugText` strips the key from either form, so issue reports never carry it. See section 11 of the [privacy policy](https://forrt.org/chromium-extension/privacy.html).
+The full link is a bearer secret: anyone holding it can read the list until it expires. Inside the extension the set travels as `<id>.<key>` until it becomes a link; debug logs record only the `id`, and `redactDebugText` strips the key from either form, so issue reports never carry it. See section 11 of the [privacy policy](https://forrt.org/forrt-ore/privacy.html).
 
 ## Data sources & credits
 

@@ -60,10 +60,14 @@ const RECENT_LIMIT = 60;
 
 const OWN_REPO_PATH = "/forrtproject/forrt-ore";
 
+export function isOwnRepoPath(pathname: string): boolean {
+  return pathname === OWN_REPO_PATH || pathname.startsWith(`${OWN_REPO_PATH}/`);
+}
+
 function isOwnIssueTracker(): boolean {
   try {
     if (typeof location === "undefined") return false;
-    return /(^|\.)github\.com$/.test(location.hostname) && location.pathname.startsWith(OWN_REPO_PATH);
+    return /(^|\.)github\.com$/.test(location.hostname) && isOwnRepoPath(location.pathname);
   } catch {
     return false;
   }
