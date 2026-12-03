@@ -42,7 +42,7 @@ describe("firefoxUpdateManifest", () => {
   it("points the add-on at this version's signed release asset", () => {
     const [update] = firefoxUpdateManifest("1.2.3", Buffer.from("xpi"), "flora-extension-firefox.xpi").addons[GECKO_ID].updates;
     expect(update.version).toBe("1.2.3");
-    expect(update.update_link).toBe("https://github.com/forrtproject/chromium-extension/releases/download/v1.2.3/flora-extension-firefox.xpi");
+    expect(update.update_link).toBe("https://github.com/forrtproject/forrt-ore/releases/download/v1.2.3/flora-extension-firefox.xpi");
     expect(update.update_hash).toBe("sha256:d70214a04a2d194e4039403f1018689e7d3951ecc6fd2fdc39c9cc65907464b5");
   });
 });

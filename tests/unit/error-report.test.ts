@@ -70,7 +70,7 @@ describe("offering to report a crash", () => {
         await vi.waitFor(() => expect(open).toHaveBeenCalled());
 
         const url = new URL(open.mock.calls[0][0] as string);
-        expect(url.origin + url.pathname).toBe("https://github.com/forrtproject/chromium-extension/issues/new");
+        expect(url.origin + url.pathname).toBe("https://github.com/forrtproject/forrt-ore/issues/new");
         expect(url.searchParams.get("title")).toContain("TypeError: x is not a function");
         expect(url.searchParams.get("body")).toContain("references.ts");
         expect(url.searchParams.get("labels")).toBe("bug");

@@ -38,7 +38,7 @@ const MAX_ISSUE_URL_CHARS = 6_000;
 /** Below this many entries a trimmed log isn't worth the space it costs. */
 const MIN_USEFUL_ENTRIES = 5;
 
-const ISSUE_URL = "https://github.com/forrtproject/chromium-extension/issues/new";
+const ISSUE_URL = "https://github.com/forrtproject/forrt-ore/issues/new";
 
 export interface DebugReportContext {
   /** Page the user was on when they hit the problem, if known. */
@@ -84,7 +84,7 @@ const MAX_STACK_CHARS = 2_000;
 
 // The endpoints ORE itself calls. Any other URL in a log line is a page the
 // reader visited, so a report keeps only these.
-const SERVICE_URLS = /^https:\/\/(?:(?:dx\.)?doi\.org\/|api\.crossref\.org\/|api\.openalex\.org\/|api\.semanticscholar\.org\/|api\.unpaywall\.org\/|pmc\.ncbi\.nlm\.nih\.gov\/tools\/idconv\/|pubpeer\.com\/v3\/|rep-api\.forrt\.org\/|raw\.githubusercontent\.com\/forrtproject\/chromium-extension\/|github\.com\/forrtproject\/chromium-extension\/|www\.zotero\.org\/groups\/5937153\/)/i;
+const SERVICE_URLS = /^https:\/\/(?:(?:dx\.)?doi\.org\/|api\.crossref\.org\/|api\.openalex\.org\/|api\.semanticscholar\.org\/|api\.unpaywall\.org\/|pmc\.ncbi\.nlm\.nih\.gov\/tools\/idconv\/|pubpeer\.com\/v3\/|rep-api\.forrt\.org\/|raw\.githubusercontent\.com\/forrtproject\/forrt-ore\/|github\.com\/forrtproject\/forrt-ore\/|www\.zotero\.org\/groups\/5937153\/)/i;
 
 function redactPageUrls(text: string, keepHost: string | null): string {
   return text.replace(/\bhttps?:\/\/[^\s"'<>()[\]]+/gi, (url) => {
@@ -503,7 +503,7 @@ export function isOwnRepoUrl(url: string): boolean {
   try {
     const parsed = new URL(url);
     return /(^|\.)github\.com$/.test(parsed.hostname)
-      && parsed.pathname.startsWith("/forrtproject/chromium-extension");
+      && parsed.pathname.startsWith("/forrtproject/forrt-ore");
   } catch {
     return false;
   }

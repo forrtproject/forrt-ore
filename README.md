@@ -19,13 +19,13 @@ When you visit an article page (PubMed, journal websites, preprint servers, etc.
 
 **[Install FORRT ORE from the Chrome Web Store](https://chromewebstore.google.com/detail/ffncppfcjjciahcjbpefhokklfcagodc)** — works in Chrome and Edge.
 
-**Firefox (140 or later):** open **[the latest flora-extension-firefox.xpi](https://github.com/forrtproject/chromium-extension/releases/latest/download/flora-extension-firefox.xpi)** in Firefox and confirm the install. Firefox keeps it up to date automatically.
+**Firefox (140 or later):** open **[the latest flora-extension-firefox.xpi](https://github.com/forrtproject/forrt-ore/releases/latest/download/flora-extension-firefox.xpi)** in Firefox and confirm the install. Firefox keeps it up to date automatically.
 
 ### Manual install (developer mode)
 
 To run the latest build before it reaches the store, load it manually:
 
-1. **[Download flora-extension.zip](https://github.com/forrtproject/chromium-extension/releases)** (built automatically from the latest code)
+1. **[Download flora-extension.zip](https://github.com/forrtproject/forrt-ore/releases)** (built automatically from the latest code)
 2. **Unzip** it to a folder on your computer
 3. Open `chrome://extensions` (or `edge://extensions`)
 4. Enable **Developer mode** (toggle in the top-right corner)
@@ -41,8 +41,8 @@ If you want to develop or modify the extension:
 2. Clone and build:
 
    ```bash
-   git clone https://github.com/forrtproject/chromium-extension.git
-   cd chromium-extension
+   git clone https://github.com/forrtproject/forrt-ore.git
+   cd forrt-ore
    npm install
    npm run build
    ```
@@ -80,7 +80,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, checks, bug reports, and pull-
 ### Project structure
 
 ```
-chromium-extension/
+forrt-ore/
   manifest.json          # Chrome MV3 manifest
   esbuild.config.ts      # Build configuration
   src/
@@ -217,7 +217,7 @@ Two routes get it there, and the first doesn't touch GitHub's DOM at all:
    its code fence intact.
 2. **Form autofill upgrades that to the full log.** The complete report is parked
    in the worker's session storage; `content-github.ts`, declared only for
-   `github.com/forrtproject/chromium-extension/issues/new*`, waits for the body
+   `github.com/forrtproject/forrt-ore/issues/new*`, waits for the body
    field and swaps it in between the `<!-- ORE-DEBUG-REPORT:START/END -->`
    fences. Writes go through the `HTMLTextAreaElement.prototype` value setter
    plus a bubbling `input` event, or React discards the text on its next render.

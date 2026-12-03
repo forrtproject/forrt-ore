@@ -58,7 +58,7 @@ const FLUSH_DELAY_MS = 800;
 
 const RECENT_LIMIT = 60;
 
-const OWN_REPO_PATH = "/forrtproject/chromium-extension";
+const OWN_REPO_PATH = "/forrtproject/forrt-ore";
 
 function isOwnIssueTracker(): boolean {
   try {

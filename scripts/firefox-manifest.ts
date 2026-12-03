@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 export const GECKO_ID = "ore@forrtproject.org";
 export const GECKO_TESTING_ID = "ore-testing@forrtproject.org";
 export const FIREFOX_MIN_VERSION = "140.0";
-export const RELEASES_URL = "https://github.com/forrtproject/chromium-extension/releases";
+export const RELEASES_URL = "https://github.com/forrtproject/forrt-ore/releases";
 export const UPDATE_URL = `${RELEASES_URL}/latest/download/updates.json`;
 
 interface ChromeManifest {

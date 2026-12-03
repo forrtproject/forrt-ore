@@ -379,11 +379,11 @@ describe("debug report", () => {
 
   it("keeps ORE's own GitHub endpoints but not other GitHub links", () => {
     const report = renderDebugReport({environment: [], settings: [], entries: [entry(
-      "fetched https://raw.githubusercontent.com/forrtproject/chromium-extension/main/src/retractions.json " +
+      "fetched https://raw.githubusercontent.com/forrtproject/forrt-ore/main/src/retractions.json " +
       "after https://github.com/acme/private-repo/issues/7 and https://raw.githubusercontent.com/acme/secret/main/x " +
       "and https://pubmed.ncbi.nlm.nih.gov/123/",
     )]});
-    expect(report).toContain("https://raw.githubusercontent.com/forrtproject/chromium-extension/main/src/retractions.json");
+    expect(report).toContain("https://raw.githubusercontent.com/forrtproject/forrt-ore/main/src/retractions.json");
     expect(report).not.toMatch(/acme|pubmed/);
   });
 
@@ -423,7 +423,7 @@ describe("debug report", () => {
     const { url } = issueUrl({ domain: "example.com" });
     const parsed = new URL(url);
     expect(parsed.origin + parsed.pathname).toBe(
-      "https://github.com/forrtproject/chromium-extension/issues/new"
+      "https://github.com/forrtproject/forrt-ore/issues/new"
     );
     expect(parsed.searchParams.get("title")).toBe("Issue on domain: example.com");
     expect(parsed.searchParams.get("labels")).toBe("domain-issue");
@@ -560,13 +560,13 @@ describe("issue form autofill", () => {
 
   it("recognises only ORE's own new-issue form", () => {
     expect(
-      isIssueFormUrl("https://github.com/forrtproject/chromium-extension/issues/new?title=x")
+      isIssueFormUrl("https://github.com/forrtproject/forrt-ore/issues/new?title=x")
     ).toBe(true);
     expect(
-      isIssueFormUrl("https://github.com/forrtproject/chromium-extension/issues/new/choose")
+      isIssueFormUrl("https://github.com/forrtproject/forrt-ore/issues/new/choose")
     ).toBe(false);
     expect(
-      isIssueFormUrl("https://github.com/forrtproject/chromium-extension/issues/42")
+      isIssueFormUrl("https://github.com/forrtproject/forrt-ore/issues/42")
     ).toBe(false);
     expect(isIssueFormUrl("https://github.com/someone/else/issues/new")).toBe(false);
     expect(isIssueFormUrl("not a url")).toBe(false);

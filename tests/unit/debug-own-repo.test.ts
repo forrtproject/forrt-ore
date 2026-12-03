@@ -1,5 +1,5 @@
 /**
- * @vitest-environment-options { "url": "https://github.com/forrtproject/chromium-extension/issues/new?title=x" }
+ * @vitest-environment-options { "url": "https://github.com/forrtproject/forrt-ore/issues/new?title=x" }
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import {
@@ -39,7 +39,7 @@ describe("filing a report does not log itself", () => {
     it("recognises the repo and its issue form", () => {
         expect(isOwnRepoUrl(location.href)).toBe(true);
         expect(isIssueFormUrl(location.href)).toBe(true);
-        expect(isOwnRepoUrl("https://github.com/forrtproject/chromium-extension/issues/42")).toBe(true);
+        expect(isOwnRepoUrl("https://github.com/forrtproject/forrt-ore/issues/42")).toBe(true);
         expect(isOwnRepoUrl("https://github.com/someone/else/issues/new")).toBe(false);
         expect(isOwnRepoUrl("https://www.tandfonline.com/doi/full/10.1080/x")).toBe(false);
     });
