@@ -19,6 +19,8 @@ When you visit an article page (PubMed, journal websites, preprint servers, etc.
 
 **[Install FORRT ORE from the Chrome Web Store](https://chromewebstore.google.com/detail/ffncppfcjjciahcjbpefhokklfcagodc)** — works in Chrome and Edge.
 
+**Firefox (140 or later):** open **[the latest flora-extension-firefox.xpi](https://github.com/forrtproject/chromium-extension/releases/latest/download/flora-extension-firefox.xpi)** in Firefox and confirm the install. Firefox keeps it up to date automatically.
+
 ### Manual install (developer mode)
 
 To run the latest build before it reaches the store, load it manually:
@@ -48,6 +50,28 @@ If you want to develop or modify the extension:
 3. Load the project root folder as an unpacked extension (as above).
 
 After making changes, run `npm run build` and click the **reload** icon on the extension's card in `chrome://extensions`.
+
+### Building the Firefox add-on (for AMO review)
+
+**Environment:** Windows, macOS or Linux, with Node.js 24 and the npm that ships with it (npm 11). No other programs are needed; every build tool installs from npm.
+
+**Install Node.js 24:** download the LTS installer from [nodejs.org](https://nodejs.org/en/download), or on Linux/macOS use nvm:
+
+```bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+nvm install 24
+node --version   # v24.x
+npm --version    # 11.x
+```
+
+**Build:** from the root of the source code, run:
+
+```bash
+npm ci
+npm run build:firefox-release
+```
+
+`npm ci` installs the exact dependency versions pinned in `package-lock.json`. `build:firefox-release` is the build script: it compiles the release build and assembles the add-on in `build/firefox/`, which matches the submitted package. [esbuild](https://esbuild.github.io/) (configured in `esbuild.config.ts`) compiles the TypeScript in `src/` into bundled, minified files in `dist/`, and `scripts/firefox-manifest.ts` turns `manifest.json` into the Firefox manifest. Third-party code comes from npm, pinned in `package-lock.json`: `jspdf` and `zod`.
 
 ## Development
 

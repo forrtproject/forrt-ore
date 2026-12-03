@@ -5,6 +5,7 @@
 
 import type {DoiString} from "@shared/types";
 import {normaliseDOI} from "@shared/doi-normalise";
+import {searchParamKeys} from "@shared/search-param-keys";
 import {debugLog} from "@shared/debug";
 import {SEARCH_SITES} from "@shared/search-sites";
 import type {RowExtraction, SearchSiteAdapter} from "./types";
@@ -170,7 +171,7 @@ function extractDoiFromQueryParams(href: string): DoiString | null {
         const params = url.searchParams;
 
         // Direct param: ?doi=10.xxx/yyy
-        for (const key of params.keys()) {
+        for (const key of searchParamKeys(params)) {
             if (key.toLowerCase() === "doi") {
                 const doi = normaliseDOI(params.get(key) ?? "");
                 if (doi) return doi;

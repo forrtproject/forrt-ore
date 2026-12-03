@@ -2,6 +2,7 @@ import {isWordOnline} from "@shared/word-online";
 import {editorReferenceElements} from "@shared/document-editor";
 import type { DoiString, ClassifiedDois, PageType } from "./types";
 import { normaliseDOI } from "./doi-normalise";
+import { searchParamKeys } from "./search-param-keys";
 import { debugLog } from "./debug";
 import { FLORA_UI_SELECTOR } from "./flora-ui";
 import { currentPageEntry, isSamePage, type PageEntry } from "./page-identity";
@@ -89,13 +90,13 @@ export function extractDoiFromHref(href: string): DoiString | null {
   try {
     const url = new URL(href);
     const params = url.searchParams;
-    for (const key of params.keys()) {
+    for (const key of searchParamKeys(params)) {
       if (CITED_DOI_PARAMS.has(key.toLowerCase())) {
         const fromCitedParam = normaliseDOI(params.get(key) ?? "");
         if (fromCitedParam) return fromCitedParam;
       }
     }
-    for (const key of params.keys()) {
+    for (const key of searchParamKeys(params)) {
       if (key.toLowerCase() === "doi") {
         const fromParam = normaliseDOI(params.get(key) ?? "");
         if (fromParam) return fromParam;
@@ -181,10 +182,9 @@ function withoutNestedUrls(href: string): string {
   try {
     const url = new URL(href);
     const kept = new URLSearchParams();
-    for (const [key, value] of url.searchParams) {
-      if (/^https?:\/\//i.test(value)) continue;
-      kept.append(key, value);
-    }
+    url.searchParams.forEach((value, key) => {
+      if (!/^https?:\/\//i.test(value)) kept.append(key, value);
+    });
     const query = kept.toString();
     return `${url.origin}${url.pathname}${query ? `?${query}` : ""}${url.hash}`;
   } catch {

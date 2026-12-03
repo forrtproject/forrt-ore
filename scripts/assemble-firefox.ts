@@ -1,0 +1,13 @@
+import { cpSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { toFirefoxManifest } from "./firefox-manifest";
+import { stampTestingManifest } from "./stamp-testing-manifest";
+
+const outDir = "build/firefox";
+const testing = process.argv.includes("--testing");
+rmSync(outDir, { recursive: true, force: true });
+cpSync("dist", join(outDir, "dist"), { recursive: true });
+const manifest = JSON.parse(readFileSync("manifest.json", "utf-8"));
+const firefoxManifest = testing ? toFirefoxManifest(stampTestingManifest(manifest), "testing") : toFirefoxManifest(manifest);
+writeFileSync(join(outDir, "manifest.json"), `${JSON.stringify(firefoxManifest, null, 2)}\n`);
+console.log(`Firefox ${testing ? "testing" : "release"} build in ${outDir}: load ${join(outDir, "manifest.json")} from about:debugging`);
