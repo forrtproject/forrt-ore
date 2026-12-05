@@ -7,7 +7,7 @@
     "build": "tsx esbuild.config.ts",
     "build:release": "tsx esbuild.config.ts --release",
     "build:firefox": "tsx esbuild.config.ts && tsx scripts/assemble-firefox.ts --testing",
-    "build:firefox-release": "tsx esbuild.config.ts --release && tsx scripts/assemble-firefox.ts",
+    "build:firefox-release": "tsx esbuild.config.ts --release && tsx scripts/assemble-firefox.ts --listed",
     "watch": "tsx esbuild.config.ts --watch",
     "test": "vitest run",
     "test:watch": "vitest",

@@ -1,5 +1,5 @@
 import * as esbuild from "esbuild";
-import { copyFileSync, mkdirSync, readdirSync } from "fs";
+import { copyFileSync, mkdirSync, readdirSync, rmSync } from "fs";
 import { jsPdfOfflineOnly } from "./scripts/jspdf-offline-only";
 
 const isWatch = process.argv.includes("--watch");
@@ -79,6 +79,7 @@ const configs: esbuild.BuildOptions[] = [
 ];
 
 function copyStaticAssets() {
+  rmSync("dist", { recursive: true, force: true });
   mkdirSync("dist", { recursive: true });
   copyFileSync("src/options/index.html", "dist/options.html");
   copyFileSync("src/options/styles.css", "dist/styles.css");

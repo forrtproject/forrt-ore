@@ -31,6 +31,12 @@ describe("toFirefoxManifest", () => {
     expect(toFirefoxManifest(stampTestingManifest(manifest))).not.toHaveProperty("version_name");
   });
 
+  it("leaves out the update feed for builds listed on addons.mozilla.org", () => {
+    const gecko = (toFirefoxManifest(manifest, "listed").browser_specific_settings as {gecko: Record<string, unknown>}).gecko;
+    expect(gecko.id).toBe(GECKO_ID);
+    expect(gecko).not.toHaveProperty("update_url");
+  });
+
   it("gives testing builds their own ID and no stable update feed", () => {
     const gecko = (toFirefoxManifest(manifest, "testing").browser_specific_settings as {gecko: Record<string, unknown>}).gecko;
     expect(gecko.id).toBe(GECKO_TESTING_ID);

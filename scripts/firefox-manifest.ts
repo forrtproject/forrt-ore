@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url";
 export const GECKO_ID = "ore@forrtproject.org";
 export const GECKO_TESTING_ID = "ore-testing@forrtproject.org";
 export const FIREFOX_MIN_VERSION = "140.0";
+export const FIREFOX_ANDROID_MIN_VERSION = "142.0";
 export const RELEASES_URL = "https://github.com/forrtproject/forrt-ore/releases";
 export const UPDATE_URL = `${RELEASES_URL}/latest/download/updates.json`;
 
@@ -14,7 +15,9 @@ interface ChromeManifest {
   [key: string]: unknown;
 }
 
-export function toFirefoxManifest(manifest: ChromeManifest, channel: "stable" | "testing" = "stable"): Record<string, unknown> {
+export type FirefoxChannel = "stable" | "listed" | "testing";
+
+export function toFirefoxManifest(manifest: ChromeManifest, channel: FirefoxChannel = "stable"): Record<string, unknown> {
   const { background, minimum_chrome_version: _min, version_name: _name, ...rest } = manifest;
   return {
     ...rest,
@@ -28,6 +31,7 @@ export function toFirefoxManifest(manifest: ChromeManifest, channel: "stable" | 
           required: ["websiteContent", "browsingActivity", "personallyIdentifyingInfo"],
         },
       },
+      gecko_android: { strict_min_version: FIREFOX_ANDROID_MIN_VERSION },
     },
   };
 }
