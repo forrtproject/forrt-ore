@@ -105,10 +105,18 @@
             full text.
           </p>
           <div class="btn-row">
-            <a class="btn" href="https://chromewebstore.google.com/detail/forrt-ore-%E2%80%94-open-research/ffncppfcjjciahcjbpefhokklfcagodc?utm_source=item-share-cb">Add to Chrome</a>
-            <a class="btn" href="https://github.com/forrtproject/forrt-ore/releases/latest/download/flora-extension-firefox.xpi">Add to Firefox</a>
+            <a class="btn" data-browser="chrome" href="https://chromewebstore.google.com/detail/forrt-ore-%E2%80%94-open-research/ffncppfcjjciahcjbpefhokklfcagodc?utm_source=item-share-cb">Add to Chrome</a>
+            <a class="btn" data-browser="firefox" href="https://github.com/forrtproject/forrt-ore/releases/latest/download/flora-extension-firefox.xpi">Add to Firefox</a>
             <a class="btn btn-ghost" href="#install">Installation guide</a>
           </div>
+          <script>
+            (() => {
+              const browser = /\bFirefox\//.test(navigator.userAgent) ? "firefox" : "chrome";
+              for (const button of document.querySelectorAll(".hero [data-browser]")) {
+                if (button.dataset.browser !== browser) button.remove();
+              }
+            })();
+          </script>
         </div>
         <figure class="shot">
           <img
