@@ -258,11 +258,16 @@ const MAP_CREDITS_SELECTOR = [
   ".esri-attribution",
 ].join(", ");
 
+// ORE's own panels list the article's replications and references; reading
+// them back as page DOIs would validate and look up dozens of DOIs on every
+// rescan, and outvote the one DOI the page itself shows.
+const NOT_PAGE_SELECTOR = `${MAP_CREDITS_SELECTOR}, #flora-pubpeer-panel, #flora-banner-host, #flora-sheets-modal`;
+
 function extractFromDoiLinks(doc: Document, found: Set<DoiString>): void {
   const links = doc.querySelectorAll<HTMLAnchorElement>("a[href]");
   for (const link of links) {
     const href = link.href;
-    if (!href || link.closest(MAP_CREDITS_SELECTOR)) continue;
+    if (!href || link.closest(NOT_PAGE_SELECTOR)) continue;
     const doi = normaliseDOI(href);
     if (doi) found.add(doi);
   }
@@ -376,7 +381,7 @@ export function containsDoiCandidate(el: Element): boolean {
 function extractFromVisibleText(doc: Document, found: Set<DoiString>): void {
   if (!pageMightContainDoi(doc)) return;
   let rawText = doc.body?.innerText || doc.body?.textContent || "";
-  for (const credits of doc.querySelectorAll<HTMLElement>(MAP_CREDITS_SELECTOR)) {
+  for (const credits of doc.querySelectorAll<HTMLElement>(NOT_PAGE_SELECTOR)) {
     const creditsText = credits.innerText || credits.textContent;
     if (creditsText) rawText = rawText.replace(creditsText, " ");
   }
@@ -392,15 +397,21 @@ function extractFromVisibleText(doc: Document, found: Set<DoiString>): void {
 
 // Authoritative sources only — body text/links would pick up cited DOIs.
 let _primaryDoiCache: { epoch: number; doc: Document; result: DoiString | null } | null = null;
-let _adoptedPrimary: { doc: Document; entry: PageEntry; doi: DoiString } | null = null;
+let _adoptedPrimary: { doc: Document; entry: PageEntry; doi: DoiString; title: HTMLElement; titleText: string } | null = null;
 
 let _awaitingTitle = false;
 export const awaitingArticleTitle = () => _awaitingTitle;
 
 const pageEntry = (doc: Document): PageEntry => ({ href: doc.location?.href ?? "", key: currentPageEntry().key });
 
+const headingText = (title: HTMLElement) => ownText(title).replace(/\s+/g, " ").trim();
+
+// An adopted DOI rests on the title that confirmed it. A page that swaps its
+// content in place keeps its URL, so a changed or replaced title ends it.
 function adoptedPrimaryDoi(doc: Document): DoiString | null {
-  return _adoptedPrimary?.doc === doc && isSamePage(_adoptedPrimary.entry, pageEntry(doc)) ? _adoptedPrimary.doi : null;
+  const adopted = _adoptedPrimary;
+  if (adopted?.doc !== doc || !isSamePage(adopted.entry, pageEntry(doc))) return null;
+  return adopted.title.isConnected && headingText(adopted.title) === adopted.titleText ? adopted.doi : null;
 }
 
 const VERSION_SUFFIX = /^[._-]v?\d+$/i;
@@ -845,16 +856,23 @@ export function classifyPageDois(doc: Document): ClassifiedDois {
   extractFromMeta(doc, authoritative);
   extractFromJsonLd(doc, authoritative);
   const articleFound = new Set<DoiString>(authoritative.size > 1 ? [mostSpecificDoi([...authoritative]), ...authoritative] : authoritative);
-  const adopted = adoptedPrimaryDoi(doc);
-  if (articleFound.size === 0 && adopted) articleFound.add(adopted);
-
   const referenceFound = new Set<DoiString>();
   extractFromReferenceContainers(doc, referenceFound);
+  const shown = new Set<DoiString>();
+  extractFromDoiLinks(doc, shown);
+  extractFromVisibleText(doc, shown);
+
+  // ...and on the DOI still being on the page.
+  const adopted = adoptedPrimaryDoi(doc);
+  if (adopted && (shown.has(adopted) || referenceFound.has(adopted))) {
+    if (articleFound.size === 0) articleFound.add(adopted);
+  } else if (_adoptedPrimary?.doc === doc) {
+    _adoptedPrimary = null;
+    _primaryDoiCache = null;
+  }
   for (const doi of articleFound) referenceFound.delete(doi);
 
-  const pageWide = new Set<DoiString>(articleFound);
-  extractFromDoiLinks(doc, pageWide);
-  extractFromVisibleText(doc, pageWide);
+  const pageWide = new Set<DoiString>([...articleFound, ...shown]);
 
   const otherFound = new Set<DoiString>();
   for (const doi of pageWide) {
@@ -871,7 +889,7 @@ export function classifyPageDois(doc: Document): ClassifiedDois {
       for (const doi of [...otherFound]) if (doi.startsWith(lone)) otherFound.delete(doi);
       referenceFound.delete(lone);
       articleFound.add(lone);
-      _adoptedPrimary = { doc, entry: pageEntry(doc), doi: lone };
+      _adoptedPrimary = { doc, entry: pageEntry(doc), doi: lone, title: title!, titleText: headingText(title!) };
       _primaryDoiCache = { epoch: _scanEpoch, doc, result: lone };
     }
   }
