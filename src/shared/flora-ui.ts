@@ -120,11 +120,14 @@ export function pinSvgs<T extends Element>(root: T): T {
                 }
             }
         }
+        // Paint an attribute leaves unset is the svg default at the icon's
+        // root and inherited below it, never a page rule's.
         for (const prop of SVG_PAINT) {
-            const attr = el.getAttribute(prop);
-            if (attr !== null) style.setProperty(prop, attr, "important");
-            else if (!outermost) style.setProperty(prop, "inherit", "important");
+            const value = el.getAttribute(prop) ?? (style.getPropertyValue(prop) || (outermost ? "initial" : "inherit"));
+            style.setProperty(prop, value, "important");
         }
+        // `currentColor` follows the text colour ORE set on the icon's container.
+        style.setProperty("color", style.getPropertyValue("color") || "inherit", "important");
     }
     return root;
 }

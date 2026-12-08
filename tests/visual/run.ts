@@ -369,8 +369,13 @@ async function captureFixture(
         const out: string[] = [];
         for (const el of document.querySelectorAll(sel)) {
           for (const svg of el.querySelectorAll("svg")) {
-            if (svg.parentElement?.namespaceURI === svg.namespaceURI) continue;
-            const {width, height} = svg.getBoundingClientRect();
+            // A nested svg's client rect is its drawing's bounds, so its
+            // used size is read from the computed style instead.
+            const nested = svg.parentElement?.namespaceURI === svg.namespaceURI;
+            const box = getComputedStyle(svg);
+            const {width, height} = nested
+              ? {width: parseFloat(box.width), height: parseFloat(box.height)}
+              : svg.getBoundingClientRect();
             const want = [Number(svg.getAttribute("width")), Number(svg.getAttribute("height"))];
             if (Math.abs(width - want[0]) > 0.5 || Math.abs(height - want[1]) > 0.5) {
               out.push(`${Math.round(width)}x${Math.round(height)} instead of ${want.join("x")}`);

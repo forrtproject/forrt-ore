@@ -65,5 +65,11 @@ describe("light-DOM icons under page svg rules", () => {
         expect(path.style.getPropertyValue("fill"), "inherits the icon's paint, not a `svg path` rule").toBe("inherit");
         expect(circle.style.getPropertyValue("fill")).toBe("currentColor");
         expect(circle.style.getPropertyValue("stroke")).toBe("none");
+        for (const el of [svg, path]) expect(el.style.getPropertyValue("color"), "currentColor follows ORE's container").toBe("inherit");
+
+        const filled = document.createElement("span");
+        filled.innerHTML = `<svg width="14" height="14" fill="currentColor"><path d="M0 0h14"/></svg>`;
+        const root = pinSvgs(filled).querySelector("svg")!;
+        expect(root.style.getPropertyValue("stroke"), "no page `svg { stroke }` outline").toBe("initial");
     });
 });
