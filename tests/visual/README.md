@@ -68,6 +68,7 @@ Chrome's full-page capture shifts `dir="rtl"` pages sideways.
 | `long-article-sticky` | Long article with a sticky header, fixed footer and side panel |
 | `shared-block-anchor` | Several DOIs in one block, one badge each |
 | `publisher-styled-link-row` | Reference row with publisher separator borders that must not reach the pill |
+| `page-css-svg` | References inside containers whose CSS sizes or paints `svg` or sets `line-height` (issue #317). The run fails if any pill icon renders at a size other than its own. |
 | `doi-in-href` | Reference list where DOIs appear only in link `href`s |
 | `doi-in-text` | Reference list where DOIs appear only as plain text |
 | `article-with-dois` | Article with a meta-tag DOI and doi.org reference links |

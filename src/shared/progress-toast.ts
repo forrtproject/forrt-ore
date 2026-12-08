@@ -11,7 +11,7 @@ import {debugLog, flushDebugLog, isDebugEnabled, onDebugChange} from "@shared/de
 import {msUntilTomorrow6am} from "@shared/snooze-durations";
 import {buildDebugReport} from "@shared/debug-report";
 import {writeClipboard} from "@shared/clipboard";
-import {ensureFocusStyle} from "@shared/flora-ui";
+import {ensureFocusStyle, setSvgIcon} from "@shared/flora-ui";
 import {noteScanEnded, noteScanHidden, noteScanProgress, noteScanReset, noteScanShown, noteScanStarted} from "@shared/toolbar-scan";
 import {blockDomain, snoozeDomain} from "@shared/domains";
 import {getSettings} from "@shared/settings";
@@ -329,7 +329,7 @@ function iconButton(title: string, svg: string): HTMLButtonElement {
     button.title = title;
     button.setAttribute("aria-label", title);
     button.style.cssText = ICON_BUTTON_STYLE;
-    button.innerHTML = svg;
+    setSvgIcon(button, svg);
     return button;
 }
 

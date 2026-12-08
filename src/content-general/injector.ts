@@ -13,7 +13,7 @@ import { outcomeTags, reportUrl, type ReportEntry, type ReportPayload } from "@s
 import { writeClipboard } from "@shared/clipboard";
 import { showToast } from "@shared/toast";
 import { hideWorkIndicator, showWorkIndicator } from "@shared/progress-toast";
-import { ensureFocusStyle, FLORA_OWNED_SELECTOR, FLORA_UI_SELECTOR } from "@shared/flora-ui";
+import { ensureFocusStyle, FLORA_OWNED_SELECTOR, FLORA_UI_SELECTOR, pinSvgs } from "@shared/flora-ui";
 import { atlasDoiUrl, bindAtlasLink } from "@shared/flora-atlas";
 import { hasCustomTabTop, positionTabOnRightEdge, saveCustomTabTop } from "@shared/tab-position";
 import { adoptPanelTab, isTabProgressShown, onTabBusyChange, releasePanelTab, setTabLabel } from "@shared/progress-tab";
@@ -372,7 +372,7 @@ export function renderSheetsModal(
       }
     </style>`;
 
-  document.body.appendChild(host);
+  document.body.appendChild(pinSvgs(host));
 
   bindAtlasLink(host.querySelector<HTMLAnchorElement>("[data-flora-details-link]"), matchedDois);
 
@@ -1334,7 +1334,7 @@ export function renderSidePanel(
           `<path d="M7 11V7a5 5 0 0 1 9.9-1"/>` +
           `</svg>`;
         if (!placeholder.isConnected) return;
-        placeholder.replaceWith(icon);
+        placeholder.replaceWith(pinSvgs(icon));
       } catch (err) {
         debugWarn("Side panel: open-access icon lookup failed for an entry —", err);
       }
@@ -1812,7 +1812,7 @@ export function renderSidePanel(
 
   host.appendChild(tab);
   host.appendChild(panel);
-  document.body.appendChild(host);
+  document.body.appendChild(pinSvgs(host));
   debugLog(`renderSidePanel: panel rendered (${references.length} reference row(s), reopened=${wasOpen})`);
 
   setupTabPositioning(tab, grip);

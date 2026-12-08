@@ -6,6 +6,7 @@ import type {DoiString, NoticeKind, RetractionResponse} from "@shared/types";
 import {safeSendMessage, type RetractionCheckResponse} from "@shared/messages";
 import {activeWorkSignal} from "@shared/work-cancellation";
 import {debugError, debugLog} from "@shared/debug";
+import {pinSvgs} from "@shared/flora-ui";
 
 export const FLORA_RET_CHECK_KEY = "flora-ret-checked";
 
@@ -272,7 +273,7 @@ export function injectRetractionInfo(
         </svg>
       </a>
     </svg>`;
-    const pill = tmp.firstElementChild as SVGElement;
+    const pill = pinSvgs(tmp.firstElementChild as SVGElement);
     pill.querySelector("a")!.setAttribute("href", `https://doi.org/${info.doi}`);
 
     wrapper.appendChild(pill);
