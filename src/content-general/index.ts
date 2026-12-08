@@ -1124,6 +1124,8 @@ function finishReferences(refsPromise: Promise<ResolvedReference[]>): Promise<Re
         });
 }
 
+const TITLE_SEARCH_ATTR = "data-flora-title-search";
+
 /**
  * Place the merged FLoRA indicator pill (DOI + Open Access + PubPeer +
  * retraction/replication badge) beside the article title, keyed off the
@@ -1132,8 +1134,6 @@ function finishReferences(refsPromise: Promise<ResolvedReference[]>): Promise<Re
  * the live DOM rather than a separate processed flag, so it self-heals if a
  * hydrating SPA wipes the title's children.
  */
-const TITLE_SEARCH_ATTR = "data-flora-title-search";
-
 function placeTitleIndicatorPill(): void {
     const primaryDoi = extractPrimaryDOI(document);
     // A page that swaps in another paper keeps its URL; its old pill goes.
