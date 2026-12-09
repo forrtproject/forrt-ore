@@ -81,3 +81,59 @@ export function isExternalMutation(m: MutationRecord): boolean {
     }
     return false;
 }
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+const SVG_PAINT = ["fill", "stroke", "stroke-width"] as const;
+
+/**
+ * Put ORE's light-DOM icons beyond the reach of page CSS.
+ *
+ * An svg's `width`, `height`, `fill` and `stroke` attributes are presentation
+ * hints that any page rule overrides: `.chart svg { width: 760px }` or a reset
+ * such as `svg { width: 100%; height: auto }` blows an 11 px pill icon up to
+ * the page's size (#317), and `svg path { fill: currentColor }` fills a stroked
+ * outline. Copied into important inline styles, the same values beat every
+ * page rule. Children without their own paint inherit it from the icon rather
+ * than from a page rule aimed at `path` or `circle`.
+ *
+ * Call it on anything that inserts svg markup outside a shadow root, including
+ * after an icon is swapped through `innerHTML`.
+ */
+export function pinSvgs<T extends Element>(root: T): T {
+    const nodes = [root, ...root.querySelectorAll("*")];
+    for (const el of nodes) {
+        if (el.namespaceURI !== SVG_NS) continue;
+        const style = (el as SVGElement).style;
+        const outermost = el.parentElement?.namespaceURI !== SVG_NS;
+        if (el.localName === "svg") {
+            for (const dim of ["width", "height"] as const) {
+                const attr = el.getAttribute(dim)?.trim();
+                const value = attr ? (/^\d+(\.\d+)?$/.test(attr) ? `${attr}px` : attr) : style.getPropertyValue(dim);
+                if (value) style.setProperty(dim, value, "important");
+            }
+            if (outermost) {
+                // Flex sizing stays the layout's own: the search panel's DOI icon
+                // shrinks into a 12 px slot.
+                for (const [prop, value] of [["min-width", "0"], ["min-height", "0"], ["max-width", "none"],
+                    ["max-height", "none"]]) {
+                    style.setProperty(prop, value, "important");
+                }
+            }
+        }
+        // Paint an attribute leaves unset is the svg default at the icon's
+        // root and inherited below it, never a page rule's.
+        for (const prop of SVG_PAINT) {
+            const value = el.getAttribute(prop) ?? (style.getPropertyValue(prop) || (outermost ? "initial" : "inherit"));
+            style.setProperty(prop, value, "important");
+        }
+        // `currentColor` follows the text colour ORE set on the icon's container.
+        style.setProperty("color", style.getPropertyValue("color") || "inherit", "important");
+    }
+    return root;
+}
+
+/** Replace an element's content with svg markup, pinned against page CSS. */
+export function setSvgIcon(el: Element, markup: string): void {
+    el.innerHTML = markup;
+    pinSvgs(el);
+}

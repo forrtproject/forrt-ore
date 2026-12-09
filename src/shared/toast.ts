@@ -8,7 +8,7 @@
 // One toast element is reused: a second action replaces the first rather than
 // stacking, so rapid clicks down a reference list never pile up.
 
-import {ensureFocusStyle} from "./flora-ui";
+import {ensureFocusStyle, setSvgIcon} from "./flora-ui";
 import {WORK_TOAST_ID, floatingBottom} from "./progress-toast";
 
 const TOAST_ID = "flora-action-toast";
@@ -134,7 +134,7 @@ function iconFor(tone: ToastTone): HTMLElement {
         return icon;
     }
     icon.style.cssText = "display:flex;align-items:center;line-height:0;flex-shrink:0;";
-    icon.innerHTML = tone === "success" ? CHECK_SVG : tone === "info" ? INFO_SVG : ALERT_SVG;
+    setSvgIcon(icon, tone === "success" ? CHECK_SVG : tone === "info" ? INFO_SVG : ALERT_SVG);
     if (tone === "info") icon.style.color = ORE_ACCENT;
     return icon;
 }

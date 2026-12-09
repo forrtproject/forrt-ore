@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Page CSS that sizes and paints svg</title>
+  <style>
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+      color: #1a1a1a;
+      background: #ffffff;
+      font-size: 15px;
+      line-height: 1.5;
+      padding: 32px 48px;
+    }
+    h1 { font-size: 22px; margin: 0 0 8px; }
+    p.lede { color: #555; margin: 0 0 16px; max-width: 820px; }
+    .case { max-width: 820px; border: 1px solid #ccc; padding: 4px 12px; margin: 12px 0; }
+    .case code { font-size: 12px; color: #555; }
+    /* Issue #317: a rule for the site's own chart matches every svg inside it. */
+    .fixed-svg svg { width: 760px; height: 400px; }
+    .fluid-svg svg { width: 100%; height: auto; }
+    .capped-svg svg { max-width: 100%; min-width: 24px; min-height: 24px; }
+    .tall-lines * { line-height: 3; }
+    .icon-paint svg, .icon-paint svg * { fill: currentColor; stroke: red; stroke-width: 4; color: red; }
+  </style>
+</head>
+<body>
+  <h1>Page CSS that sizes and paints svg</h1>
+  <p class="lede">
+    Fixture for issue #317: each reference sits in a container whose page CSS
+    targets svg elements or line height. ORE's pill icons must keep their own
+    size and paint.
+  </p>
+  <div class="case fixed-svg">
+    <code>.fixed-svg svg { width: 760px; height: 400px }</code>
+    <p>Author, A., &amp; Author, B. (2015). A highly replicated finding in cognition. <em>Journal of Mock Studies</em>, 12(3), 200–219. https://doi.org/10.5555/flora.repl.0001</p>
+  </div>
+  <div class="case fluid-svg">
+    <code>.fluid-svg svg { width: 100%; height: auto }</code>
+    <p>Author, C. (2016). A computationally reproduced analysis. <em>Journal of Mock Studies</em>, 13(1), 44–60. https://doi.org/10.5555/flora.repro.0002</p>
+  </div>
+  <div class="case capped-svg">
+    <code>.capped-svg svg { max-width: 100%; min-width: 24px; min-height: 24px }</code>
+    <p>Author, H. (2014). The original article that later studies replicated. <em>Journal of Mock Studies</em>, 11(2), 10–29. https://doi.org/10.5555/flora.article.0006</p>
+    <p>Author, F. (2018). A study with an expression of concern. <em>Journal of Mock Studies</em>, 15(4), 300–318. https://doi.org/10.5555/flora.conc.0004</p>
+  </div>
+  <div class="case tall-lines">
+    <code>.tall-lines * { line-height: 3 }</code>
+    <p>Author, G. (2019). An ordinary paper with no replication record. <em>Journal of Mock Studies</em>, 16(1), 5–21. https://doi.org/10.5555/flora.none.0005</p>
+  </div>
+  <div class="case icon-paint">
+    <code>.icon-paint svg, .icon-paint svg * { fill: currentColor; stroke: red; stroke-width: 4; color: red }</code>
+    <p>Author, I. (2020). A cell biology finding. <em>Cell</em>, 180(1), 1–12. https://doi.org/10.1016/j.cell.2020.01.001</p>
+    <p>Author, D., &amp; Author, E. (2017). A now-retracted intervention study. <em>Journal of Mock Studies</em>, 14(2), 88–104. https://doi.org/10.5555/flora.retr.0003</p>
+  </div>
+</body>
+</html>

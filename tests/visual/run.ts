@@ -92,6 +92,8 @@ interface Fixture {
   /** Exercise an SPA results-to-record handoff before the screenshot. */
   openRecord?: boolean;
   outage?: boolean;
+  /** Fail unless every FLoRA icon renders at the size its own attributes give. */
+  iconSizes?: boolean;
 }
 
 const FIXTURES: Fixture[] = [
@@ -115,6 +117,7 @@ const FIXTURES: Fixture[] = [
   { name: "long-article-sticky", urlPath: "long-article-sticky.html" },
   { name: "shared-block-anchor", urlPath: "shared-block-anchor.html" },
   { name: "publisher-styled-link-row", urlPath: "publisher-styled-link-row.html" },
+  { name: "page-css-svg", urlPath: "page-css-svg.html", iconSizes: true },
   { name: "doi-in-href", urlPath: "doi-in-href-reflist.html" },
   { name: "doi-in-text", urlPath: "doi-in-text-reflist.html" },
   // Reused unit-test fixtures (served from tests/fixtures).
@@ -360,6 +363,28 @@ async function captureFixture(
         fixture.expectedUi.selector);
       if (found !== fixture.expectedUi.count) throw new Error(
         `Expected ${fixture.expectedUi.count} ${fixture.expectedUi.selector} elements, found ${found}`);
+    }
+    if (fixture.iconSizes) {
+      const wrong = await page.evaluate((sel) => {
+        const out: string[] = [];
+        for (const el of document.querySelectorAll(sel)) {
+          for (const svg of el.querySelectorAll("svg")) {
+            // A nested svg's client rect is its drawing's bounds, so its
+            // used size is read from the computed style instead.
+            const nested = svg.parentElement?.namespaceURI === svg.namespaceURI;
+            const box = getComputedStyle(svg);
+            const {width, height} = nested
+              ? {width: parseFloat(box.width), height: parseFloat(box.height)}
+              : svg.getBoundingClientRect();
+            const want = [Number(svg.getAttribute("width")), Number(svg.getAttribute("height"))];
+            if (Math.abs(width - want[0]) > 0.5 || Math.abs(height - want[1]) > 0.5) {
+              out.push(`${Math.round(width)}x${Math.round(height)} instead of ${want.join("x")}`);
+            }
+          }
+        }
+        return out;
+      }, FLORA_SELECTOR);
+      if (wrong.length) throw new Error(`Page CSS resized ${wrong.length} FLoRA icon(s): ${wrong.slice(0, 3).join(", ")}`);
     }
     if (fixture.outage) {
       await page.waitForSelector(".flora-indicator-pill", {timeout: 12000});

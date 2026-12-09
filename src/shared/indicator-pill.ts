@@ -25,7 +25,7 @@ import {lookupRegisteredReport, registeredReportDetail, RR_ACCENT, type Register
 import {OA_UNLOCK_SVG} from "@shared/doi-label";
 import {fetchCitationDetailed, preferredCitationFormat, type CitationFormat} from "@shared/citation";
 import {debugWarn} from "@shared/debug";
-import {ensureFocusStyle} from "@shared/flora-ui";
+import {ensureFocusStyle, pinSvgs, setSvgIcon} from "@shared/flora-ui";
 import {getSettings} from "@shared/settings";
 import {MARKER_EDGE_GAP} from "@shared/editor-marker";
 import {writeClipboard, writeRichClipboard} from "@shared/clipboard";
@@ -184,7 +184,7 @@ function shieldFromPageCss<T extends Element>(root: T): T {
             }
         }
     }
-    return resetInheritedText(root);
+    return resetInheritedText(pinSvgs(root));
 }
 
 const SEGMENT_ATTR = "data-flora-segment";
@@ -939,12 +939,12 @@ function buildDoiRow(
     copyBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         copySuccess = true;
-        copyBtn.innerHTML = CHECK_SVG;
+        setSvgIcon(copyBtn, CHECK_SVG);
         copyBtn.style.color = color;
         copyBtn.title = "Copied";
         const restoreIcon = (): void => {
             copySuccess = false;
-            copyBtn.innerHTML = CLIPBOARD_SVG;
+            setSvgIcon(copyBtn, CLIPBOARD_SVG);
             copyBtn.style.color = copyBtn.matches(":hover") ? color : "#656d76";
             copyBtn.title = "Copy DOI";
         };
@@ -1023,7 +1023,7 @@ function buildCiteButton(doi: string, color: string): HTMLElement {
 
     const restore = (): void => {
         flashing = false;
-        btn.innerHTML = QUOTE_SVG;
+        setSvgIcon(btn, QUOTE_SVG);
         btn.style.color = btn.matches(":hover") ? color : "#656d76";
         btn.title = idleTitle;
     };
@@ -1038,7 +1038,7 @@ function buildCiteButton(doi: string, color: string): HTMLElement {
 
     const flash = (iconHtml: string, text: string): void => {
         flashing = true;
-        btn.innerHTML = iconHtml;
+        setSvgIcon(btn, iconHtml);
         btn.style.color = color;
         setTitle(text);
         titleTimer = setTimeout(restore, 1500);

@@ -1,4 +1,5 @@
 import {positionTabOnRightEdge} from "./tab-position";
+import {setSvgIcon} from "./flora-ui";
 import {onPubPeerVerdict, pubPeerVerdict} from "./pubpeer-api";
 
 export const PROGRESS_TAB_ID = "flora-progress-tab";
@@ -236,7 +237,7 @@ function markClear(tab: HTMLElement, dois: string[], standaloneTab: boolean): vo
         const icon = document.createElement("span");
         icon.setAttribute("data-flora-tab-clear-icon", "");
         icon.style.cssText = "display:block;pointer-events:none;";
-        icon.innerHTML = CHECK_SVG;
+        setSvgIcon(icon, CHECK_SVG);
         tab.append(icon);
     }
 }
