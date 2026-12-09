@@ -25,7 +25,7 @@ When you visit an article page (PubMed, journal websites, preprint servers, etc.
 
 To run the latest build before it reaches the store, load it manually:
 
-1. **[Download flora-extension.zip](https://github.com/forrtproject/forrt-ore/releases)** (built automatically from the latest code)
+1. **[Download flora-extension-chromium.zip](https://github.com/forrtproject/forrt-ore/releases)** (built automatically from the latest code)
 2. **Unzip** it to a folder on your computer
 3. Open `chrome://extensions` (or `edge://extensions`)
 4. Enable **Developer mode** (toggle in the top-right corner)
@@ -246,7 +246,7 @@ never included.
 | Branch | `main` | `testing` |
 | Tag | `v0.1.4.0` | `testing-v0.1.4.0` |
 | GitHub release | Marked latest | Marked pre-release |
-| Zip for the Web Store | `flora-extension.zip` | `flora-extension-testing.zip` |
+| Zip for the Web Store | `flora-extension-chromium.zip` | `flora-extension-chromium-testing.zip` |
 | Debug log | Warnings and errors, unless debug mode is on | Every line |
 | Visible label | None | Banner in the popup and settings, "Testing" in the toolbar tooltip and extension name |
 
