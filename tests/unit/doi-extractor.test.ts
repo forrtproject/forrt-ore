@@ -1362,6 +1362,69 @@ describe("lone DOI adoption — heading cited with the DOI", () => {
   });
 });
 
+describe("lone DOI adoption on a page that swaps its paper in place", () => {
+  const A = "A distinctive article title about replication";
+  const B = "Another paper entirely about false positives";
+  const cite = (title: string, doi: string) =>
+    `<p id="cite">Smith J. (2020). ${title}. Journal of Examples. <a href="https://doi.org/${doi}">https://doi.org/${doi}</a></p>`;
+  const page = () =>
+    new JSDOM(`<!DOCTYPE html><html><head><title>Paper viewer</title></head><body><main id="viewer"><h1 id="t">${A}</h1>${cite(A, "10.5555/paper.a")}</main></body></html>`,
+      {url: "https://example.org/viewer"}).window.document;
+  const adopt = (doc: Document) => {
+    beginDomScanPass();
+    return classifyPageDois(doc).articleDois;
+  };
+
+  it("adopts the new paper's DOI when the heading and citation change in place", () => {
+    const doc = page();
+    expect(adopt(doc)).toEqual(["10.5555/paper.a"]);
+    doc.getElementById("t")!.textContent = B;
+    doc.getElementById("cite")!.outerHTML = cite(B, "10.5555/paper.b");
+    expect(adopt(doc)).toEqual(["10.5555/paper.b"]);
+    expect(extractPrimaryDOI(doc)).toBe("10.5555/paper.b");
+  });
+
+  it("adopts the new paper's DOI when the old title pill stays inside the heading", () => {
+    const doc = page();
+    expect(adopt(doc)).toEqual(["10.5555/paper.a"]);
+    const heading = doc.getElementById("t")!;
+    heading.insertAdjacentHTML("beforeend", `<span class="flora-indicator-pill" data-flora-ui="">DOI OA PubPeer Reps</span>`);
+    heading.firstChild!.textContent = B;
+    doc.getElementById("cite")!.outerHTML = cite(B, "10.5555/paper.b");
+    expect(adopt(doc)).toEqual(["10.5555/paper.b"]);
+  });
+
+  it("adopts the new paper's DOI when the whole block is replaced", () => {
+    const doc = page();
+    expect(adopt(doc)).toEqual(["10.5555/paper.a"]);
+    doc.getElementById("viewer")!.innerHTML = `<h1>${B}</h1>${cite(B, "10.5555/paper.b")}`;
+    expect(adopt(doc)).toEqual(["10.5555/paper.b"]);
+  });
+
+  it("drops the adopted DOI once the page no longer shows it", () => {
+    const doc = page();
+    expect(adopt(doc)).toEqual(["10.5555/paper.a"]);
+    doc.getElementById("cite")!.outerHTML = `<p>See also Jones K. (2019). Unrelated work on memory. <a href="https://doi.org/10.5555/paper.c">https://doi.org/10.5555/paper.c</a></p>`;
+    expect(adopt(doc)).toEqual([]);
+    expect(extractPrimaryDOI(doc)).toBeNull();
+  });
+
+  it("keeps the adoption while the page is unchanged", () => {
+    const doc = page();
+    expect(adopt(doc)).toEqual(["10.5555/paper.a"]);
+    expect(adopt(doc)).toEqual(["10.5555/paper.a"]);
+  });
+});
+
+describe("classifyPageDois — ORE's own panels", () => {
+  it("does not read the side panel's DOIs as the page's", () => {
+    const doc = new JSDOM(`<!DOCTYPE html><html><body><h1>Some page about things</h1><p>https://doi.org/10.5555/page.1</p>
+      <div id="flora-pubpeer-panel"><a href="https://doi.org/10.5555/panel.1">Replication</a> https://doi.org/10.5555/panel.2</div></body></html>`).window.document;
+    beginDomScanPass();
+    expect(classifyPageDois(doc).allDois).toEqual(["10.5555/page.1"]);
+  });
+});
+
 describe("classifyPageDois — heading-fallback reference lists", () => {
   it("classes DOIs under a References heading as references", () => {
     const doc = new JSDOM(`<!DOCTYPE html><html><body><h1>Some page</h1><h2>References</h2>

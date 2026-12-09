@@ -1124,6 +1124,8 @@ function finishReferences(refsPromise: Promise<ResolvedReference[]>): Promise<Re
         });
 }
 
+const TITLE_SEARCH_ATTR = "data-flora-title-search";
+
 /**
  * Place the merged FLoRA indicator pill (DOI + Open Access + PubPeer +
  * retraction/replication badge) beside the article title, keyed off the
@@ -1133,8 +1135,12 @@ function finishReferences(refsPromise: Promise<ResolvedReference[]>): Promise<Re
  * hydrating SPA wipes the title's children.
  */
 function placeTitleIndicatorPill(): void {
-    if (document.querySelector(`.${INDICATOR_PILL_CLASS}[data-flora-title-pill]`)) return;
     const primaryDoi = extractPrimaryDOI(document);
+    // A page that swaps in another paper keeps its URL; its old pill goes.
+    const placed = document.querySelector(`.${INDICATOR_PILL_CLASS}[data-flora-title-pill]`);
+    // A pill found by title search has no page DOI to match.
+    if (placed && (placed.getAttribute("data-flora-doi") === primaryDoi || (!primaryDoi && placed.hasAttribute(TITLE_SEARCH_ATTR)))) return;
+    placed?.remove();
     if (!primaryDoi || invalidDois.has(primaryDoi)) return;
     const titleEl = findArticleTitle(document);
     if (!titleEl && !currentSiteAdapter()?.titlePill?.length) return;
@@ -1253,6 +1259,7 @@ async function augmentFromTitle(): Promise<void> {
                         replicationsCount: stats?.n_replications_total ?? null,
                         reproductionsCount: stats?.n_reproductions_total ?? null,
                     });
+                    pill.setAttribute(TITLE_SEARCH_ATTR, "");
                     insertTitlePill(pill, titleEl);
                 } catch (err) {
                     debugWarn(`Title pill for augmented ${resolvedDoi} failed —`, err);

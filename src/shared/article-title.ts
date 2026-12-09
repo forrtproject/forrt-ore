@@ -135,7 +135,13 @@ function startInset(el: Element): string {
 }
 
 export function titleContainsText(title: HTMLElement, text: string): boolean {
-    const ref = normaliseTitle(title.textContent);
+    // A title pill ORE placed inside the heading is not part of its title.
+    let own: HTMLElement = title;
+    if (title.querySelector("[data-flora-ui]")) {
+        own = title.cloneNode(true) as HTMLElement;
+        for (const ui of own.querySelectorAll("[data-flora-ui]")) ui.remove();
+    }
+    const ref = normaliseTitle(own.textContent);
     return ref.length >= MIN_TITLE_CHARS && normaliseTitle(text).includes(ref);
 }
 
