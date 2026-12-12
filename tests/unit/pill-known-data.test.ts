@@ -1,6 +1,7 @@
 import {beforeEach, describe, expect, it, vi} from "vitest";
 
 const lookup = vi.hoisted(() => vi.fn(() => new Promise(() => {})));
+vi.mock("../../src/shared/review-client", () => ({lookupReviewsForDoi: vi.fn(() => new Promise(() => {}))}));
 vi.mock("../../src/shared/pubpeer-api", () => ({lookupPubPeerForDoi: lookup}));
 
 import type {DoiString, LookupState} from "../../src/shared/types";

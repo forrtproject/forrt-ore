@@ -3,6 +3,7 @@ import {injectLooseDoiPills, resetLooseDoiPills, LOOSE_PILL_ATTR} from "../../sr
 import {beginDomScanPass, extractDoiOccurrences} from "../../src/shared/doi-extractor";
 import type {DoiContext, DoiString, LookupState} from "../../src/shared/types";
 
+vi.mock("../../src/shared/review-client", () => ({lookupReviewsForDoi: vi.fn(() => new Promise(() => {}))}));
 vi.mock("../../src/shared/pubpeer-api", () => ({lookupPubPeerForDoi: vi.fn().mockResolvedValue(null)}));
 vi.mock("../../src/shared/settings", () => ({getSettings: vi.fn().mockResolvedValue({email: "test@example.com"})}));
 vi.mock("../../src/shared/openaccess", () => ({fetchOpenAccess: vi.fn().mockResolvedValue(null), deferredOpenAccess: () => () => Promise.resolve(null)}));

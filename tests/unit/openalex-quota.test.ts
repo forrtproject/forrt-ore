@@ -17,7 +17,7 @@ vi.mock("../../src/shared/request-gate", () => ({
 
 import {
     OPENALEX_RESERVE_CREDITS, _resetOpenAlexQuotaForTesting, noteOpenAlexResponse, openAlexAvailable,
-    openAlexTitleLimit, releaseTitleSearch, reserveTitleSearch, withOpenAlexKey,
+    openAlexHasSpareCredits, openAlexTitleLimit, releaseTitleSearch, reserveTitleSearch, withOpenAlexKey,
 } from "../../src/shared/openalex-quota";
 import {_resetAugmentCachesForTesting, augmentDOIs, currentOpenAlexTitleLimit, fetchTitleByDoi} from "../../src/shared/doi-augment";
 import {getSettings} from "../../src/shared/settings";
@@ -177,5 +177,28 @@ describe("title matching with the OpenAlex budget", () => {
         );
         expect(await fetchTitleByDoi("10.1000/xyz", null)).toBeNull();
         expect(openalexHits).toBe(0);
+    });
+});
+
+describe("openAlexHasSpareCredits", () => {
+    beforeEach(() => _resetOpenAlexQuotaForTesting());
+
+    it("is true while the budget is unknown", async () => {
+        expect(await openAlexHasSpareCredits("")).toBe(true);
+    });
+
+    it("keeps the shared budget's last credits for other lookups", async () => {
+        noteOpenAlexResponse(budget(200), "");
+        expect(await openAlexHasSpareCredits("")).toBe(false);
+        _resetOpenAlexQuotaForTesting();
+        noteOpenAlexResponse(budget(201), "");
+        expect(await openAlexHasSpareCredits("")).toBe(true);
+    });
+
+    it("lets a keyed budget spend down to zero", async () => {
+        noteOpenAlexResponse(budget(5), "k");
+        expect(await openAlexHasSpareCredits("k")).toBe(true);
+        noteOpenAlexResponse(budget(0), "k");
+        expect(await openAlexHasSpareCredits("k")).toBe(false);
     });
 });

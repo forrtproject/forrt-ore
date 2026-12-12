@@ -29,6 +29,7 @@ export interface FloraSettings {
   refreshDataOnStartup: boolean;
   /** Opted in to attaching a screenshot of the page to issue reports. */
   attachScreenshot: boolean;
+  reviewLinks: boolean;
 }
 
 /** Floor for a non-zero cache budget, so a sweep can never squeeze out the
@@ -50,6 +51,7 @@ const DEFAULTS: FloraSettings = {
   offerLogCopyAfterPass: false,
   refreshDataOnStartup: false,
   attachScreenshot: false,
+  reviewLinks: true,
 };
 
 let cachedSettings: FloraSettings | null = null;

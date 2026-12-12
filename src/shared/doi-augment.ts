@@ -15,9 +15,9 @@ const CROSSREF_BASE = "https://api.crossref.org/works";
 // title searches at 3/s with a contact email (its "polite" pool) and 1 at 1/s
 // without. OpenAlex allows 10/s but charges a title search 10 credits against a
 // daily budget (see openalex-quota.ts) and answers 429 once that is spent.
-const crossrefPoliteGate = new RequestGate("Crossref", 3, 400);
-const crossrefPublicGate = new RequestGate("Crossref (no email)", 1, 1_100);
-const openalexGate = new RequestGate("OpenAlex", 3, 100);
+export const crossrefPoliteGate = new RequestGate("Crossref", 3, 400);
+export const crossrefPublicGate = new RequestGate("Crossref (no email)", 1, 1_100);
+export const openalexGate = new RequestGate("OpenAlex", 3, 100);
 
 const crossrefGate = (email: string): RequestGate => (email ? crossrefPoliteGate : crossrefPublicGate);
 const mailtoParam = (email: string): string => (email ? `&mailto=${encodeURIComponent(email)}` : "");

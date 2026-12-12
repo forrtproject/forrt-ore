@@ -4,6 +4,7 @@ vi.mock("../../src/shared/settings", () => ({
     getSettings: vi.fn().mockResolvedValue({ email: "test@example.com", citationStyle: "apa" }),
     isSetupComplete: vi.fn().mockResolvedValue(true),
 }));
+vi.mock("../../src/shared/review-client", () => ({lookupReviewsForDoi: vi.fn(() => new Promise(() => {}))}));
 vi.mock("../../src/shared/pubpeer-api", () => ({
     lookupPubPeerForDoi: vi.fn(() => new Promise(() => {})),
 }));

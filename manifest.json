@@ -36,6 +36,7 @@
     "https://pmc.ncbi.nlm.nih.gov/*",
     "https://docs.google.com/*",
     "https://pubpeer.com/*",
+    "https://zenodo.org/*",
     "https://raw.githubusercontent.com/*"
   ],
   "background": {

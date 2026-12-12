@@ -58,6 +58,7 @@ async function readThenDiscard<T>(response: Response, read: (response: Response)
 export class RequestGate {
     private active = 0;
     private readonly waiting: Array<() => void> = [];
+    private readonly lowWaiting: Array<() => void> = [];
     private blockedUntil = 0;
     /** Start times reserved by requests that are still spacing-relevant. */
     private reservedStarts: number[] = [];
@@ -68,10 +69,15 @@ export class RequestGate {
         private readonly minIntervalMs = 0,
     ) {}
 
-    async fetch<T>(url: string, init: RequestInit | undefined, read: (response: Response) => Promise<T>): Promise<T> {
+    async fetch<T>(
+        url: string,
+        init: RequestInit | undefined,
+        read: (response: Response) => Promise<T>,
+        priority: "normal" | "low" = "normal",
+    ): Promise<T> {
         const signal = (init?.signal === undefined ? activeWorkSignal() : init.signal) ?? new AbortController().signal;
         signal.throwIfAborted();
-        await this.acquire(signal);
+        await this.acquire(signal, priority);
         let reserved: number | undefined;
         try {
             for (let attempt = 0; ; attempt++) {
@@ -136,11 +142,12 @@ export class RequestGate {
         return candidate;
     }
 
-    private acquire(signal: AbortSignal): Promise<void> {
+    private acquire(signal: AbortSignal, priority: "normal" | "low"): Promise<void> {
         if (this.active < this.maxConcurrent) {
             this.active++;
             return Promise.resolve();
         }
+        const queue = priority === "low" ? this.lowWaiting : this.waiting;
         return new Promise((resolve, reject) => {
             const start = () => {
                 signal.removeEventListener("abort", abort);
@@ -148,17 +155,17 @@ export class RequestGate {
                 resolve();
             };
             const abort = () => {
-                const index = this.waiting.indexOf(start);
-                if (index >= 0) this.waiting.splice(index, 1);
+                const index = queue.indexOf(start);
+                if (index >= 0) queue.splice(index, 1);
                 reject(signal.reason);
             };
             signal.addEventListener("abort", abort, {once: true});
-            this.waiting.push(start);
+            queue.push(start);
         });
     }
 
     private release(): void {
         this.active--;
-        this.waiting.shift()?.();
+        (this.waiting.shift() ?? this.lowWaiting.shift())?.();
     }
 }

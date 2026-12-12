@@ -46,7 +46,7 @@ describe("content bundle composition", () => {
         for (const result of results) {
             expect(result.hasRetractionsJson, result.entryPoint).toBe(false);
             expect(result.hasRegisteredReportsJson, result.entryPoint).toBe(false);
-            expect(result.bytes, result.entryPoint).toBeLessThan(300_000);
+            expect(result.bytes, result.entryPoint).toBeLessThan(310_000);
         }
     });
 });

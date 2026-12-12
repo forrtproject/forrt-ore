@@ -8,6 +8,7 @@ import {RET_MAP_KEY} from "./data-extract";
 const BLOB_KEYS = new Set([
   "flora_oa_blob", "flora_pubpeer_blob", "flora_doival_blob", "flora_doi_blob",
   "flora_title_blob", "flora_pmc_blob", "flora_citation_blob",
+  "flora_reviews_zenodo_blob", "flora_reviews_crossref_blob", "flora_review_versions_blob",
 ]);
 export function isProviderCacheKey(key: string): boolean {
   return ["flora:", "flora_doi:", "flora_title:", "flora_pubpeer:", "flora_doival:"].some(prefix => key.startsWith(prefix)) || BLOB_KEYS.has(key);

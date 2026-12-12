@@ -19,6 +19,7 @@ import {debugLog, debugWarn} from "./debug";
 
 /** Credits kept back for openalex.org id lookups (1 credit per batch of 50). */
 export const OPENALEX_RESERVE_CREDITS = 50;
+export const OPENALEX_SPARE_CREDITS = 200;
 /** What one title search costs. */
 export const OPENALEX_TITLE_SEARCH_CREDITS = 10;
 
@@ -165,6 +166,13 @@ export async function openAlexAvailable(key: string): Promise<boolean> {
     await load();
     const s = current(key);
     return !s || s.remaining > 0;
+}
+
+export async function openAlexHasSpareCredits(key: string): Promise<boolean> {
+    await load();
+    const s = current(key);
+    if (!s) return true;
+    return key ? s.remaining > 0 : s.remaining > OPENALEX_SPARE_CREDITS;
 }
 
 /** When title matching is running on Crossref alone because of the budget: until when, and whose budget. */

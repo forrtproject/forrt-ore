@@ -24,6 +24,11 @@ describe("toFirefoxManifest", () => {
     });
   });
 
+  it("requests host access to Zenodo for PREreview lookups", () => {
+    expect(manifest.host_permissions).toContain("https://zenodo.org/*");
+    expect(firefox.host_permissions).toContain("https://zenodo.org/*");
+  });
+
   it("drops Chrome-only keys and keeps everything else", () => {
     const {background: _b, minimum_chrome_version: _m, ...shared} = manifest;
     const {background: _fb, browser_specific_settings: _s, ...rest} = firefox;

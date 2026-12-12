@@ -1,5 +1,5 @@
 import {afterEach, beforeEach, describe, expect, it, vi} from "vitest";
-import {enforceCacheBudget, installCacheBudget} from "../../src/shared/cache-budget";
+import {enforceCacheBudget, installCacheBudget, isProviderCacheKey} from "../../src/shared/cache-budget";
 import {effectiveCacheQuotaMb, MIN_CACHE_QUOTA_MB} from "../../src/shared/settings";
 
 describe("shared provider cache budget", () => {
@@ -15,6 +15,11 @@ describe("shared provider cache budget", () => {
         .reduce((sum, key) => sum + (key in store ? new TextEncoder().encode(key + JSON.stringify(store[key])).length : 0), 0),
     );
   });
+
+  it.each(["flora_reviews_zenodo_blob", "flora_reviews_crossref_blob", "flora_review_versions_blob"])(
+    "counts %s towards the provider budget", key => {
+      expect(isProviderCacheKey(key)).toBe(true);
+    });
 
   it("evicts across provider families while preserving settings and diagnostics", async () => {
     store = {

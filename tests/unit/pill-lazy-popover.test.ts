@@ -2,6 +2,7 @@ import {beforeEach, describe, expect, it, vi} from "vitest";
 import {deep} from "../helpers";
 
 const pubpeer = vi.hoisted(() => ({resolve: (_: unknown) => {}}));
+vi.mock("../../src/shared/review-client", () => ({lookupReviewsForDoi: vi.fn(() => new Promise(() => {}))}));
 vi.mock("../../src/shared/pubpeer-api", () => ({
     lookupPubPeerForDoi: vi.fn(() => new Promise((resolve) => { pubpeer.resolve = resolve; })),
 }));

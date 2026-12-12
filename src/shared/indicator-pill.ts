@@ -19,6 +19,8 @@ import type {DoiString, LookupState, RetractionResponse} from "@shared/types";
 import type {OpenAccessLocation, OpenAccessStatus} from "@shared/openaccess";
 import type {PubPeerFeedback} from "@shared/pubpeer-api";
 import {lookupPubPeerForDoi} from "@shared/pubpeer-api";
+import {lookupReviewsForDoi} from "@shared/review-client";
+import {buildReviewRow, buildReviewSegment, type ReviewState} from "@shared/review-row";
 import {noticePresentation, removeNoticePillsFor} from "@shared/doi-retraction";
 import {atlasDoiUrl} from "@shared/flora-atlas";
 import {lookupRegisteredReport, registeredReportDetail, RR_ACCENT, type RegisteredReport} from "@shared/registered-reports";
@@ -33,7 +35,7 @@ import {showToast} from "@shared/toast";
 import {PILL_ROW_CLASS} from "@shared/pill-row";
 import {backdropColor, blend, contrastRatio, followPageTheme, isDark, type Rgb} from "@shared/backdrop";
 
-const NO_DATA_SHORT = "—";
+export const NO_DATA_SHORT = "—";
 
 export const INDICATOR_PILL_CLASS = "flora-indicator-pill";
 
@@ -267,7 +269,7 @@ interface SegmentSpec {
     decoration?: string;
 }
 
-function buildSegment(spec: SegmentSpec, color: string): HTMLElement {
+export function buildSegment(spec: SegmentSpec, color: string): HTMLElement {
     const rest = spec.exists ? spec.fill ?? `${color}${FILL_ALPHA}` : "transparent";
     const hover = spec.exists
         ? spec.fill ?? `${color}${FILL_HOVER_ALPHA}`
@@ -390,7 +392,7 @@ function buildDoiSegment(isAugmented: boolean, provenanceLabel?: string, color =
     }, color);
 }
 
-function hiddenOaPart(attr: string): HTMLElement {
+function hiddenPart(attr: string): HTMLElement {
     const el = document.createElement("span");
     el.setAttribute(attr, "");
     el.style.display = "none";
@@ -563,7 +565,7 @@ function rowActionStyle(color: string, compact = false): string {
 }
 
 /** Build one interactive popover row. `href` present → clickable <a>; absent → inert <div>. */
-function buildRow(opts: {
+export function buildRow(opts: {
     iconHtml: string;
     accent: string;
     available: boolean;
@@ -693,7 +695,7 @@ function oaSubtitle(state: OaState, available: boolean): string {
 }
 
 function buildOaRow(state: OaState, compact = false, retry?: () => void): HTMLElement {
-    if (onThisPage(state)) return hiddenOaPart("data-flora-oa-row");
+    if (onThisPage(state)) return hiddenPart("data-flora-oa-row");
     const oa = typeof state === "string" ? null : state;
     const available = !!oa?.isOa;
     const locations = oaLocations(oa);
@@ -1114,8 +1116,10 @@ interface IndicatorLookups {
     oa: OaState;
     pubpeer: PubPeerState;
     pubpeerRetryAfterMs: number | null;
+    reviews: ReviewState;
     retryOa(): void;
     retryPubPeer(): void;
+    retryReviews(): void;
     /** Called after every change to either lookup. */
     subscribe(listener: () => void): void;
 }
@@ -1142,6 +1146,7 @@ function startIndicatorLookups(
         oa: oaStatus ? "pending" : null,
         pubpeer: "pending",
         pubpeerRetryAfterMs: null,
+        reviews: "pending",
         retryOa: () => {
             lookups.oa = "pending";
             changed();
@@ -1162,6 +1167,17 @@ function startIndicatorLookups(
                 changed();
             });
         },
+        retryReviews: () => {
+            lookups.reviews = "pending";
+            changed();
+            void lookupReviewsForDoi(doi).then((summary) => {
+                lookups.reviews = summary;
+                changed();
+            }).catch((error) => {
+                lookups.reviews = isAbortError(error) ? "cancelled" : "unavailable";
+                changed();
+            });
+        },
         subscribe: (listener) => { listeners.push(listener); },
     };
     const loadOa = (request: Promise<OpenAccessStatus | null>): void => {
@@ -1177,6 +1193,7 @@ function startIndicatorLookups(
     if (oaStatus) loadOa(oaStatus);
     if (knownPubPeer === undefined) lookups.retryPubPeer();
     else lookups.pubpeer = knownPubPeer;
+    lookups.retryReviews();
     return lookups;
 }
 
@@ -1228,8 +1245,13 @@ function buildIndicatorRows(opts: IndicatorRowsOptions): HTMLElement {
     let shownOa = lookups.oa;
     let shownPubPeer = lookups.pubpeer;
     let shownRetryAfterMs = lookups.pubpeerRetryAfterMs;
+    const buildReviews = (): HTMLElement =>
+        buildReviewRow(lookups.reviews, opts.doi, compact, lookups.reviews === "pending" ? undefined : lookups.retryReviews);
+    let reviewsRow = buildReviews();
+    let shownReviews = lookups.reviews;
     rows.appendChild(oaRow);
     rows.appendChild(pubpeerRow);
+    rows.appendChild(reviewsRow);
     lookups.subscribe(() => {
         if (lookups.oa !== shownOa) {
             shownOa = lookups.oa;
@@ -1243,6 +1265,12 @@ function buildIndicatorRows(opts: IndicatorRowsOptions): HTMLElement {
             const next = shieldFromPageCss(buildPubPeer());
             replaceIndicatorRow(pubpeerRow, next);
             pubpeerRow = next;
+        }
+        if (lookups.reviews !== shownReviews) {
+            shownReviews = lookups.reviews;
+            const next = shieldFromPageCss(buildReviews());
+            replaceIndicatorRow(reviewsRow, next);
+            reviewsRow = next;
         }
     });
 
@@ -1500,6 +1528,9 @@ function buildIndicatorPill(options: IndicatorPillOptions, slot?: StackSlot): HT
     let pubpeerSegment = buildPubPeerSegment(initialFeedback, pubPeerAnswered(lookups.pubpeer), color);
     pill.appendChild(pubpeerSegment);
 
+    let reviewsSegment = buildReviewSegment(lookups.reviews, color) ?? hiddenPart("data-flora-reviews-segment-slot");
+    pill.appendChild(reviewsSegment);
+
     // Segment 4 — retraction/replication badge (already-resolved inputs).
     const badgeSignal = resolveBadgeSignal(doi, replicationsCount, reproductionsCount);
     pill.appendChild(buildBadgeSegment(badgeSignal, color));
@@ -1573,7 +1604,15 @@ function buildIndicatorPill(options: IndicatorPillOptions, slot?: StackSlot): HT
 
     let faceOa = lookups.oa;
     let facePubPeer = lookups.pubpeer;
+    let faceReviews = lookups.reviews;
     lookups.subscribe(() => {
+        if (lookups.reviews !== faceReviews) {
+            faceReviews = lookups.reviews;
+            const resolved = buildReviewSegment(lookups.reviews, color) ?? hiddenPart("data-flora-reviews-segment-slot");
+            reviewsSegment.replaceWith(resolved);
+            reviewsSegment = resolved;
+            refreshSegmentStrip(pill);
+        }
         if (lookups.oa !== faceOa) {
             faceOa = lookups.oa;
             const resolved = buildOaSegment(lookups.oa, color);
