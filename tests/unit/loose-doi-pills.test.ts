@@ -254,3 +254,109 @@ describe("related-works widgets", () => {
         expect(runOn(`<div id="citation-plugin"><ul><li>${OTHER}</li></ul></div>`)).toBe(0);
     });
 });
+
+describe("DOIs mentioned only in page chrome", () => {
+    const link = `<a href="https://doi.org/${LOOSE}">Paper (v1)</a>`;
+    const rowOf = () => pills()[0].closest(".flora-pill-row")!;
+
+    it("keeps the pill out of a sticky site nav and puts it above the first paragraph's column", () => {
+        document.body.innerHTML =
+            `<div class="nav-wrap" style="position:sticky;top:0"><nav style="display:flex"><div class="ext" style="display:flex">${link}</div></nav></div>`
+            + `<main><div class="w"><p id="intro">Intro</p></div></main>`;
+        run(new Map([[LOOSE, "other"]]));
+        expect(document.querySelector(".nav-wrap")!.contains(pills()[0])).toBe(false);
+        expect(document.getElementById("intro")!.previousElementSibling).toBe(rowOf());
+    });
+
+    it("never pins the row to the bare start of main", () => {
+        document.body.innerHTML = `<nav>${link}</nav><main><div class="w"><h2 id="first">Section</h2></div></main>`;
+        run(new Map([[LOOSE, "other"]]));
+        expect(document.querySelector("main")!.firstElementChild!.classList.contains("flora-pill-row")).toBe(false);
+        expect(document.getElementById("first")!.previousElementSibling).toBe(rowOf());
+    });
+
+    it("still places the pill below the nav, lined up with its content, when the page has no text block", () => {
+        document.body.innerHTML = `<div id="bar" style="position:sticky;top:0"><nav>${link}</nav></div><div style="display:grid"><canvas></canvas></div>`;
+        const bar = document.getElementById("bar")!;
+        const logo = bar.querySelector("a")!;
+        vi.spyOn(bar, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 1200, 50));
+        vi.spyOn(logo, "getBoundingClientRect").mockReturnValue(new DOMRect(235, 10, 80, 20));
+        expect(run(new Map([[LOOSE, "other"]]))).toBe(1);
+        expect(bar.nextElementSibling).toBe(rowOf());
+        expect(bar.contains(pills()[0])).toBe(false);
+        expect((rowOf() as HTMLElement).style.getPropertyValue("padding-inline-start")).toBe("235px");
+    });
+
+    it("prefers a list item in the content over falling back to the nav", () => {
+        document.body.innerHTML = `<nav>${link}</nav><main><ul id="list"><li>Thing</li></ul></main>`;
+        run(new Map([[LOOSE, "other"]]));
+        expect(document.getElementById("list")!.previousElementSibling).toBe(rowOf());
+    });
+
+    it("puts the fallback row under the page heading, inside the content column", () => {
+        document.body.innerHTML =
+            `<header><nav>${link}</nav></header>`
+            + `<main><div class="w"><p>Eyebrow</p><h1>Page title</h1><p>Lede</p></div></main>`;
+        run(new Map([[LOOSE, "other"]]));
+        expect(document.querySelector("h1")!.nextElementSibling).toBe(rowOf());
+    });
+
+    it("ignores a logo heading inside the site header", () => {
+        document.body.innerHTML = `<header><h1>Site</h1><nav>${link}</nav></header><main><p id="body">Body</p></main>`;
+        run(new Map([[LOOSE, "other"]]));
+        expect(document.getElementById("body")!.previousElementSibling).toBe(rowOf());
+    });
+
+    it("pills the mention in the content when the nav links the same DOI", () => {
+        document.body.innerHTML = `<nav>${link}</nav><main><h1>T</h1><p id="cite">Cite ${LOOSE} here.</p></main>`;
+        run(new Map([[LOOSE, "other"]]));
+        expect(pills()).toHaveLength(1);
+        expect(document.getElementById("cite")!.contains(pills()[0])).toBe(true);
+    });
+
+    it("skips a site footer and the menu roles too", () => {
+        document.body.innerHTML = `<div role="menubar">${link}</div><main><p id="body">Body</p></main><footer>${link}</footer>`;
+        run(new Map([[LOOSE, "other"]]));
+        expect(pills()).toHaveLength(1);
+        expect(document.getElementById("body")!.previousElementSibling).toBe(rowOf());
+    });
+
+    it("leaves a fixed bar alone even without landmarks", () => {
+        document.body.innerHTML = `<div id="bar" style="position:fixed;top:0"><span>${link}</span></div><div id="content"><p id="body">Body</p></div>`;
+        run(new Map([[LOOSE, "other"]]));
+        expect(document.getElementById("bar")!.contains(pills()[0])).toBe(false);
+        expect(document.getElementById("body")!.previousElementSibling).toBe(rowOf());
+    });
+
+    it("gives only the first chrome-only DOI a fallback pill", () => {
+        const older = "10.5281/zenodo.24766459" as DoiString;
+        document.body.innerHTML =
+            `<nav>${link}</nav><main><h1>Title</h1></main>`
+            + `<footer>${link}<a href="https://doi.org/${older}">Preprint (v1)</a></footer>`;
+        expect(run(new Map([[LOOSE, "other"], [older, "other"]]))).toBe(1);
+        expect(pills()).toHaveLength(1);
+        expect(pills()[0].getAttribute("data-flora-doi")).toBe(LOOSE);
+    });
+
+    it("keeps a single fallback pill across later scan passes", () => {
+        const older = "10.5281/zenodo.24766459" as DoiString;
+        document.body.innerHTML = `<nav>${link}</nav><main><h1>Title</h1></main><footer><a href="https://doi.org/${older}">v1</a></footer>`;
+        const context = new Map<DoiString, DoiContext>([[LOOSE, "other"], [older, "other"]]);
+        run(context);
+        run(context);
+        expect(pills()).toHaveLength(1);
+    });
+
+    it("still pills a content mention next to the fallback pill", () => {
+        const cited = "10.1038/s41562-024-01841-8" as DoiString;
+        document.body.innerHTML = `<nav>${link}</nav><main><h1>Title</h1><p id="cite">See ${cited}.</p></main>`;
+        expect(run(new Map([[LOOSE, "other"], [cited, "other"]]))).toBe(2);
+        expect(document.getElementById("cite")!.querySelector(`[data-flora-doi="${cited}"]`)).not.toBeNull();
+    });
+
+    it("still pills a DOI in a header that belongs to an article", () => {
+        document.body.innerHTML = `<article><header><p id="cite">Cite ${LOOSE}</p></header></article>`;
+        run(new Map([[LOOSE, "other"]]));
+        expect(document.getElementById("cite")!.contains(pills()[0])).toBe(true);
+    });
+});

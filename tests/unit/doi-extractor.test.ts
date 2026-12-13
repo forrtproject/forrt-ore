@@ -561,6 +561,20 @@ describe("findReferenceContainers", () => {
   });
 });
 
+describe("findReferenceEntries on SAGE without Google Scholar DOIs", () => {
+  it("takes the cited DOI from the linkout key, not the article's own DOI", () => {
+    const html = readFileSync(join(__dirname, "..", "fixtures", "sagepub-article.html"), "utf8")
+      .replace(/<div class="core-xlink-google-scholar">.*?<\/div>/g, "");
+    const doc = new JSDOM(html, {url: "https://journals.sagepub.com/doi/10.1177/0956797611417632"}).window.document;
+    beginDomScanPass();
+    const dois = findReferenceEntries(doc)
+      .filter((entry) => entry.text.includes("Dawson E., Gilovich T."))
+      .flatMap((entry) => entry.dois);
+    expect(dois).toContain("10.1177/014616702236869");
+    expect(dois).not.toContain("10.1177/0956797611417632");
+  });
+});
+
 describe("findReferenceEntries — once per scan pass", () => {
   const html = `<!DOCTYPE html><html><body><ol class="references">
       <li>Smith J. Title. Journal. 2020. https://doi.org/10.1234/first</li>
@@ -1098,6 +1112,17 @@ describe("findReferenceContainers — FLoRA's own UI", () => {
 });
 
 describe("extractPrimaryDOI", () => {
+  it("ignores SAGE's underscore dc.Identifier and keeps the real DOI", () => {
+    const doc = new JSDOM(`<!DOCTYPE html>
+      <html><head>
+        <meta name="dc.Identifier" content="1465744">
+        <meta name="dc.Identifier" content="10.1177_15330338261465744">
+        <meta name="dc.Identifier" content="10.1177/15330338261465744">
+        <meta name="publication_doi" content="10.1177/15330338261465744">
+      </head><body></body></html>`).window.document;
+    expect(extractPrimaryDOI(doc)).toBe("10.1177/15330338261465744");
+  });
+
   it("reads the DOI from citation meta tags", () => {
     const doc = new JSDOM(`<!DOCTYPE html>
       <html><head><meta name="citation_doi" content="10.1038/nature12373"></head>
@@ -1167,6 +1192,16 @@ describe("containsDoiCandidate", () => {
 });
 
 describe("extractDoiFromHref", () => {
+  it("reads the cited DOI from an Atypon linkout's key, not the citing article's doi param", () => {
+    const href = "https://journals.sagepub.com/servlet/linkout?suffix=e_1_3_4_3_1&dbid=4&doi=10.1177%2F15330338261465744&key=10.1002%2Fcncr.34479&site=sage";
+    expect(extractDoiFromHref(href)).toBe("10.1002/cncr.34479");
+  });
+
+  it("finds no DOI in an Atypon linkout whose key is not a DOI", () => {
+    const href = "https://journals.sagepub.com/servlet/linkout?suffix=e_1_3_4_3_1&dbid=8&doi=10.1177%2F15330338261465744&key=35020204&site=sage";
+    expect(extractDoiFromHref(href)).toBeNull();
+  });
+
   it("drops a tracking query string on a doi.org link", () => {
     expect(extractDoiFromHref("https://doi.org/10.1002/job.2278?af=R")).toBe(
       "10.1002/job.2278"

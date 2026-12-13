@@ -20,7 +20,7 @@ import type {OpenAccessLocation, OpenAccessStatus} from "@shared/openaccess";
 import type {PubPeerFeedback} from "@shared/pubpeer-api";
 import {lookupPubPeerForDoi} from "@shared/pubpeer-api";
 import {lookupReviewsForDoi} from "@shared/review-client";
-import {buildReviewRow, buildReviewSegment, type ReviewState} from "@shared/review-row";
+import {buildReviewRow, type ReviewState} from "@shared/review-row";
 import {noticePresentation, removeNoticePillsFor} from "@shared/doi-retraction";
 import {atlasDoiUrl} from "@shared/flora-atlas";
 import {lookupRegisteredReport, registeredReportDetail, RR_ACCENT, type RegisteredReport} from "@shared/registered-reports";
@@ -269,7 +269,7 @@ interface SegmentSpec {
     decoration?: string;
 }
 
-export function buildSegment(spec: SegmentSpec, color: string): HTMLElement {
+function buildSegment(spec: SegmentSpec, color: string): HTMLElement {
     const rest = spec.exists ? spec.fill ?? `${color}${FILL_ALPHA}` : "transparent";
     const hover = spec.exists
         ? spec.fill ?? `${color}${FILL_HOVER_ALPHA}`
@@ -392,7 +392,7 @@ function buildDoiSegment(isAugmented: boolean, provenanceLabel?: string, color =
     }, color);
 }
 
-function hiddenPart(attr: string): HTMLElement {
+function hiddenOaPart(attr: string): HTMLElement {
     const el = document.createElement("span");
     el.setAttribute(attr, "");
     el.style.display = "none";
@@ -695,7 +695,7 @@ function oaSubtitle(state: OaState, available: boolean): string {
 }
 
 function buildOaRow(state: OaState, compact = false, retry?: () => void): HTMLElement {
-    if (onThisPage(state)) return hiddenPart("data-flora-oa-row");
+    if (onThisPage(state)) return hiddenOaPart("data-flora-oa-row");
     const oa = typeof state === "string" ? null : state;
     const available = !!oa?.isOa;
     const locations = oaLocations(oa);
@@ -1528,8 +1528,6 @@ function buildIndicatorPill(options: IndicatorPillOptions, slot?: StackSlot): HT
     let pubpeerSegment = buildPubPeerSegment(initialFeedback, pubPeerAnswered(lookups.pubpeer), color);
     pill.appendChild(pubpeerSegment);
 
-    let reviewsSegment = buildReviewSegment(lookups.reviews, color) ?? hiddenPart("data-flora-reviews-segment-slot");
-    pill.appendChild(reviewsSegment);
 
     // Segment 4 — retraction/replication badge (already-resolved inputs).
     const badgeSignal = resolveBadgeSignal(doi, replicationsCount, reproductionsCount);
@@ -1604,15 +1602,7 @@ function buildIndicatorPill(options: IndicatorPillOptions, slot?: StackSlot): HT
 
     let faceOa = lookups.oa;
     let facePubPeer = lookups.pubpeer;
-    let faceReviews = lookups.reviews;
     lookups.subscribe(() => {
-        if (lookups.reviews !== faceReviews) {
-            faceReviews = lookups.reviews;
-            const resolved = buildReviewSegment(lookups.reviews, color) ?? hiddenPart("data-flora-reviews-segment-slot");
-            reviewsSegment.replaceWith(resolved);
-            reviewsSegment = resolved;
-            refreshSegmentStrip(pill);
-        }
         if (lookups.oa !== faceOa) {
             faceOa = lookups.oa;
             const resolved = buildOaSegment(lookups.oa, color);

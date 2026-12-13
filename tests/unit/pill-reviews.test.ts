@@ -6,7 +6,7 @@ vi.mock("../../src/shared/pubpeer-api", () => ({lookupPubPeerForDoi: vi.fn(() =>
 vi.mock("../../src/shared/review-client", () => ({lookupReviewsForDoi: reviews.lookup}));
 
 import {createIndicatorPanel, createIndicatorPill} from "../../src/shared/indicator-pill";
-import {buildReviewRow, buildReviewSegment, type ReviewState} from "../../src/shared/review-row";
+import {buildReviewRow, type ReviewState} from "../../src/shared/review-row";
 import type {ReviewLink} from "../../src/shared/review-sources";
 import type {DoiString} from "../../src/shared/types";
 
@@ -17,7 +17,8 @@ function review(n: number, overrides: Partial<ReviewLink> = {}): ReviewLink {
     return {url: `https://zenodo.org/records/${n}`, source: "prereview", kind: "review", reviewedDoi: DOI, date: null, ...overrides};
 }
 const found = (...list: ReviewLink[]): ReviewState => ({reviews: list, incomplete: false});
-const segmentOf = (pill: HTMLElement) => deep(pill).querySelector<HTMLElement>("[data-flora-reviews-segment]");
+const toggleOf = (row: ParentNode) => row.querySelector<HTMLElement>("[data-flora-reviews-toggle]");
+const listOf = (row: ParentNode) => row.querySelector<HTMLElement>("[data-flora-reviews-list]");
 const subtitleOf = (row: HTMLElement) => row.querySelector("[data-flora-row-sub]")!.textContent;
 
 beforeEach(() => {
@@ -30,41 +31,16 @@ afterEach(() => {
     document.body.innerHTML = "";
 });
 
-describe("the Reviews segment", () => {
-    it("is absent unless a review was found", () => {
-        expect(buildReviewSegment("pending", "#853953")).toBeNull();
-        expect(buildReviewSegment("unavailable", "#853953")).toBeNull();
-        expect(buildReviewSegment("cancelled", "#853953")).toBeNull();
-        expect(buildReviewSegment(found(), "#853953")).toBeNull();
-    });
-
-    it("states the count in its title", () => {
-        const segment = buildReviewSegment(found(review(1), review(2), review(3)), "#853953")!;
-        expect(segment.title).toBe("3 public reviews");
-        expect(segment.textContent).toContain("Reviews");
-        expect(buildReviewSegment(found(review(1)), "#853953")!.title).toBe("1 public review");
-    });
-
-    it("stays out of the pill while pending and appears after PubPeer once reviews land", async () => {
-        let resolve!: (summary: ReviewState) => void;
-        reviews.lookup.mockReturnValue(new Promise((r) => { resolve = r; }));
+describe("the pill face", () => {
+    it("has no Reviews segment, even once reviews are found", async () => {
+        reviews.lookup.mockResolvedValue(found(review(1), review(2), review(3)));
         const pill = createIndicatorPill({doi: DOI});
-        expect(segmentOf(pill)).toBeNull();
-
-        resolve(found(review(1), review(2), review(3)));
-        await vi.waitFor(() => expect(segmentOf(pill)).not.toBeNull());
-        expect(segmentOf(pill)!.title).toBe("3 public reviews");
-        const labels = [...deep(pill).querySelectorAll("[data-flora-segment-label]")].map((l) => l.textContent);
-        expect(labels).toEqual(["DOI", "OA", "PubPeer", "Reviews", "Reps"]);
-    });
-
-    it("stays out of the pill when none are found or the lookup fails", async () => {
-        reviews.lookup.mockResolvedValueOnce(found()).mockRejectedValueOnce(new Error("worker down"));
-        const none = createIndicatorPill({doi: DOI});
-        const failed = createIndicatorPill({doi: DOI});
+        document.body.appendChild(pill);
+        await vi.waitFor(() => expect(reviews.lookup).toHaveBeenCalled());
         await new Promise((r) => setTimeout(r, 0));
-        expect(segmentOf(none)).toBeNull();
-        expect(segmentOf(failed)).toBeNull();
+        const labels = [...deep(pill).querySelectorAll("[data-flora-segment-label]")].map((l) => l.textContent);
+        expect(labels).not.toContain("Reviews");
+        expect(deep(pill).querySelector("[data-flora-reviews-segment], [data-flora-reviews-segment-slot]")).toBeNull();
     });
 });
 
@@ -74,8 +50,10 @@ describe("the Peer reviews row", () => {
         ["cancelled", "Not checked"],
         ["unavailable", "Unavailable"],
         [found(), "No public reviews found"],
-        [found(review(1)), "1 public review"],
-        [found(review(1), review(2)), "2 public reviews"],
+        [found(review(1)), "1 PREreview"],
+        [found(review(1), review(2)), "2 PREreviews"],
+        [found(review(1, {source: "crossref"})), "1 journal review"],
+        [found(review(1, {source: "crossref"}), review(2, {source: "crossref"}), review(3)), "2 journal reviews · 1 PREreview"],
         [{reviews: [], incomplete: true}, "Unavailable"],
     ])("subtitles %j as %s", (state, subtitle) => {
         const row = buildReviewRow(state, DOI, false);
@@ -85,7 +63,7 @@ describe("the Peer reviews row", () => {
 
     it("notes sources it could not check alongside what it found", () => {
         const row = buildReviewRow({reviews: [review(1)], incomplete: true}, DOI, false);
-        expect(subtitleOf(row)).toBe("1 public review");
+        expect(subtitleOf(row)).toBe("1 PREreview");
         expect(row.textContent).toContain("Some sources could not be checked");
         expect(buildReviewRow(found(review(1)), DOI, false).textContent).not.toContain("Some sources could not be checked");
     });
@@ -116,7 +94,17 @@ describe("the Peer reviews row", () => {
         expect(links[2].textContent).toContain("Author response");
         expect(links[3].textContent).toContain("Review document");
         const text = row.textContent!;
-        expect(text.indexOf("PREreview")).toBeLessThan(text.indexOf("Journal peer review"));
+        expect(text.indexOf("PREreview community reviews")).toBeLessThan(text.indexOf("Published by the journal"));
+    });
+
+    it("names the source even when every review comes from the journal", () => {
+        const row = buildReviewRow(found(
+            review(1, {source: "crossref", url: "https://doi.org/10.1/r1"}),
+            review(2, {source: "crossref", kind: "decision", url: "https://doi.org/10.1/r2"}),
+        ), DOI, false);
+        expect(row.textContent).toContain("Published by the journal");
+        expect(row.textContent).not.toContain("PREreview");
+        expect(row.querySelectorAll("a")).toHaveLength(2);
     });
 
     it("labels a review of another version of the paper", () => {
@@ -131,33 +119,54 @@ describe("the Peer reviews row", () => {
         expect(same.textContent).not.toContain("Review of");
     });
 
-    it("shows five reviews and reveals the rest on request", () => {
+    it("shows the count and keeps the list folded behind an arrow", () => {
         const row = buildReviewRow(found(...Array.from({length: 7}, (_, i) => review(i))), DOI, false);
-        expect(row.querySelectorAll("a")).toHaveLength(5);
-        const more = [...row.querySelectorAll("button")].find((b) => b.textContent === "Show 2 more reviews")!;
-        expect(more).toBeDefined();
-        more.click();
-        expect(row.querySelectorAll("a")).toHaveLength(7);
-        expect(row.textContent).not.toContain("more review");
-
-        const six = buildReviewRow(found(...Array.from({length: 6}, (_, i) => review(i))), DOI, false);
-        expect(six.querySelector("button")!.textContent).toBe("Show 1 more review");
+        expect(subtitleOf(row)).toBe("7 PREreviews");
+        const toggle = toggleOf(row)!;
+        expect(toggle.textContent).toBe("▾");
+        expect(toggle.getAttribute("role")).toBe("button");
+        expect(toggle.tabIndex).toBe(0);
+        expect(toggle.getAttribute("aria-expanded")).toBe("false");
+        expect(toggle.getAttribute("aria-controls")).toBe(listOf(row)!.id);
+        expect(listOf(row)!.style.display).toBe("none");
     });
 
-    it("keeps focus in the card when revealing more reviews", async () => {
-        reviews.lookup.mockResolvedValue(found(...Array.from({length: 7}, (_, i) => review(i))));
+    it("unfolds every review on click and folds them again", () => {
+        const row = buildReviewRow(found(...Array.from({length: 7}, (_, i) => review(i))), DOI, false);
+        const toggle = toggleOf(row)!;
+        toggle.click();
+        expect(listOf(row)!.style.display).toBe("flex");
+        expect(toggle.textContent).toBe("▴");
+        expect(toggle.getAttribute("aria-expanded")).toBe("true");
+        expect(listOf(row)!.querySelectorAll("a")).toHaveLength(7);
+        expect(row.textContent).not.toContain("more review");
+        toggle.click();
+        expect(listOf(row)!.style.display).toBe("none");
+        expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    });
+
+    it.each(["Enter", " "])("unfolds from the keyboard with %j", (key) => {
+        const row = buildReviewRow(found(review(1)), DOI, false);
+        toggleOf(row)!.dispatchEvent(new KeyboardEvent("keydown", {key, bubbles: true}));
+        expect(listOf(row)!.style.display).toBe("flex");
+    });
+
+    it.each<ReviewState>(["pending", "unavailable", "cancelled", {reviews: [], incomplete: false}])("has no arrow when there is nothing to list (%j)", (state) => {
+        expect(toggleOf(buildReviewRow(state, DOI, false))).toBeNull();
+    });
+
+    it("keeps focus and the card open when the arrow is used inside the popover", async () => {
+        reviews.lookup.mockResolvedValue(found(review(1), review(2)));
         const pill = createIndicatorPill({doi: DOI});
         document.body.appendChild(pill);
-        await vi.waitFor(() => expect(segmentOf(pill)).not.toBeNull());
         deep(pill).querySelector<HTMLElement>("[role=button]")!.click();
         const root = deep(pill).querySelector<HTMLElement>("[data-flora-popover]")!.shadowRoot!;
-        const more = [...root.querySelectorAll("button")].find((b) => b.textContent === "Show 2 more reviews")!;
-        more.focus();
-        more.click();
-        const links = root.querySelectorAll("[data-flora-reviews-row] a");
-        expect(links).toHaveLength(7);
-        expect(root.activeElement).toBe(links[5]);
-        expect(root.querySelector("[data-flora-reviews-row]")!.isConnected).toBe(true);
+        await vi.waitFor(() => expect(toggleOf(root)).not.toBeNull());
+        const toggle = toggleOf(root)!;
+        toggle.focus();
+        toggle.click();
+        expect(listOf(root)!.style.display).toBe("flex");
+        expect(root.activeElement).toBe(toggle);
         expect(deep(pill).querySelector("[role=button]")!.getAttribute("aria-expanded")).toBe("true");
     });
 
@@ -194,7 +203,7 @@ describe("the reviews lookup in the card", () => {
         await vi.waitFor(() => expect(deep(panel).querySelector("[data-flora-reviews-row]")!.textContent).toContain("Not checked"));
     });
 
-    it("drops the row and segment when review links are turned off", async () => {
+    it("drops the row when review links are turned off", async () => {
         let resolve!: (summary: ReviewState) => void;
         reviews.lookup.mockReturnValue(new Promise((r) => { resolve = r; }));
         const panel = createIndicatorPanel({doi: DOI});
@@ -203,7 +212,6 @@ describe("the reviews lookup in the card", () => {
         resolve({reviews: [], incomplete: false, disabled: true});
         await vi.waitFor(() => expect(row().style.display).toBe("none"));
         expect(row().textContent).toBe("");
-        expect(buildReviewSegment({reviews: [], incomplete: false, disabled: true}, "#853953")).toBeNull();
     });
 
     it("sits after the PubPeer row", () => {

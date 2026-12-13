@@ -17,6 +17,8 @@ export interface ReviewLink {
 const ZENODO_RECORDS = "https://zenodo.org/api/records";
 const CROSSREF_WORKS = "https://api.crossref.org/works";
 const ZENODO_BATCH = 25;
+const ZENODO_PAGE_SIZE = 25;
+const ZENODO_MAX_PAGES = 4;
 const CROSSREF_BATCH = 20;
 
 const zenodoGate = new RequestGate("Zenodo", 1, 2_100);
@@ -70,17 +72,30 @@ function zenodoUrl(hit: ZenodoHit): string | null {
 
 const escapeLucene = (value: string): string => value.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
 
-async function fetchZenodoBatch(batch: DoiString[], result: Map<DoiString, ReviewLink[]>, signal?: AbortSignal): Promise<void> {
+async function fetchZenodoPage(query: string, page: number, signal?: AbortSignal): Promise<{hits: ZenodoHit[]; total: number}> {
     const params = new URLSearchParams({
-        q: `metadata.related_identifiers.identifier:(${batch.map(doi => `"${escapeLucene(doi)}"`).join(" OR ")}) AND metadata.related_identifiers.relation_type.id:reviews`,
+        q: query,
         communities: "prereview-reviews",
-        size: "100",
+        size: String(ZENODO_PAGE_SIZE),
+        page: String(page),
     });
-    const hits = await zenodoGate.fetch(`${ZENODO_RECORDS}?${params}`, {signal: signal ?? null}, async (response) => {
+    return zenodoGate.fetch(`${ZENODO_RECORDS}?${params}`, {signal: signal ?? null}, async (response) => {
         if (!response.ok) throw new Error(`Zenodo HTTP ${response.status}`);
-        const body = await response.json() as {hits?: {hits?: ZenodoHit[]}};
-        return body.hits?.hits ?? [];
+        const body = await response.json() as {hits?: {hits?: ZenodoHit[]; total?: number}};
+        const hits = body.hits?.hits ?? [];
+        return {hits, total: body.hits?.total ?? hits.length};
     }, "low");
+}
+
+async function fetchZenodoBatch(batch: DoiString[], result: Map<DoiString, ReviewLink[]>, signal?: AbortSignal): Promise<void> {
+    const query = `metadata.related_identifiers.identifier:(${batch.map(doi => `"${escapeLucene(doi)}"`).join(" OR ")}) AND metadata.related_identifiers.relation_type.id:reviews`;
+    const hits: ZenodoHit[] = [];
+    for (let page = 1; ; page++) {
+        const answer = await fetchZenodoPage(query, page, signal);
+        hits.push(...answer.hits);
+        if (hits.length >= answer.total || answer.hits.length < ZENODO_PAGE_SIZE) break;
+        if (page === ZENODO_MAX_PAGES) throw new Error(`Zenodo: more than ${ZENODO_MAX_PAGES * ZENODO_PAGE_SIZE} reviews in one batch`);
+    }
 
     for (const hit of hits) {
         const url = zenodoUrl(hit);

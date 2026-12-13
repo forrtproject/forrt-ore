@@ -102,7 +102,7 @@ describe("fetchZenodoReviews", () => {
             'metadata.related_identifiers.identifier:("10.1/a" OR "10.1/b" OR "10.1/c") AND metadata.related_identifiers.relation_type.id:reviews',
         );
         expect(url.searchParams.get("communities")).toBe("prereview-reviews");
-        expect(url.searchParams.get("size")).toBe("100");
+        expect(url.searchParams.get("size")).toBe("25");
         expect(out.size).toBe(3);
     });
 
@@ -123,6 +123,38 @@ function crossrefItem(id: string, reviewType: string | undefined, reviewed: stri
 }
 
 const crossrefBody = (items: unknown[]) => ({message: {items, "total-results": items.length}});
+
+describe("fetchZenodoReviews paging", () => {
+    const pageOf = (n: number, total: number, start: number) => ({
+        hits: {
+            total,
+            hits: Array.from({length: n}, (_, i) => zenodoHit(
+                [reviewsRel(REVIEWED), identicalRel(`https://prereview.org/reviews/${start + i}`)],
+                {doi: `10.5281/zenodo.${start + i}`},
+            )),
+        },
+    });
+
+    it("fetches the next page when Zenodo reports more hits than one page holds", async () => {
+        fetchMock
+            .mockResolvedValueOnce(jsonResponse(pageOf(25, 30, 0)))
+            .mockResolvedValueOnce(jsonResponse(pageOf(5, 30, 25)));
+        const out = await settle(fetchZenodoReviews([doi(REVIEWED)]));
+        expect(fetchMock).toHaveBeenCalledTimes(2);
+        const pages = fetchMock.mock.calls.map(call => new URL(String(call[0])).searchParams.get("page"));
+        expect(pages).toEqual(["1", "2"]);
+        expect(out.get(doi(REVIEWED))).toHaveLength(30);
+    });
+
+    it("throws instead of answering incompletely when the hits exceed the page cap", async () => {
+        fetchMock.mockImplementation(async (url: string) => {
+            const page = Number(new URL(url).searchParams.get("page"));
+            return jsonResponse(pageOf(25, 500, (page - 1) * 25));
+        });
+        await expect(settle(fetchZenodoReviews([doi(REVIEWED)]))).rejects.toThrow(/Zenodo/);
+        expect(fetchMock).toHaveBeenCalledTimes(4);
+    });
+});
 
 describe("review source query safety", () => {
     it("escapes quotes and backslashes in the Zenodo phrase query", async () => {
