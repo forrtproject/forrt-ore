@@ -99,4 +99,44 @@ describe("lookupReviewsForDoi", () => {
         expect(((await a) as DOMException).name).toBe("AbortError");
         expect(((await b) as DOMException).name).toBe("AbortError");
     });
+
+    it("rejects only the waiter whose DOI the worker left out", async () => {
+        send.mockResolvedValue({type: "FLORA_REVIEWS_RESULT", results: {"10.1234/a": summary("10.1234/a")}});
+
+        const a = lookupReviewsForDoi(doi("10.1234/a"));
+        const b = lookupReviewsForDoi(doi("10.1234/b"));
+        const settled = Promise.allSettled([a, b]);
+        await vi.advanceTimersByTimeAsync(60);
+
+        const [first, second] = await settled;
+        expect(first).toEqual({status: "fulfilled", value: summary("10.1234/a")});
+        expect(second.status).toBe("rejected");
+    });
+
+    it("keeps a batch queued outside any scan alive when a later scan is cancelled", async () => {
+        send.mockImplementation(() => new Promise(() => {}));
+        const outside = lookupReviewsForDoi(doi("10.1234/a"));
+        let settled = false;
+        outside.then(() => { settled = true; }, () => { settled = true; });
+        beginCancellableWork();
+        await vi.advanceTimersByTimeAsync(60);
+        cancelWork();
+        await vi.advanceTimersByTimeAsync(0);
+
+        expect(send).toHaveBeenCalledTimes(1);
+        expect(settled).toBe(false);
+    });
+
+    it("lets a caller opt out of the scan's cancellation", async () => {
+        beginCancellableWork();
+        send.mockImplementation(async (msg: {dois: string[]}) => ({
+            type: "FLORA_REVIEWS_RESULT",
+            results: Object.fromEntries(msg.dois.map(d => [d, summary(d)])),
+        }));
+        const independent = lookupReviewsForDoi(doi("10.1234/a"), null);
+        cancelWork();
+        await vi.advanceTimersByTimeAsync(60);
+
+        expect(await independent).toEqual(summary("10.1234/a"));
+    });
 });

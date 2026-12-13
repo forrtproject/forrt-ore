@@ -12,7 +12,7 @@ const REVIEW_SVG =
     + `stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="display:block;">`
     + `<path d="M2.5 1.5h5l2 2v7h-7z"/><path d="M4 6l1.3 1.3L8 4.8"/></svg>`;
 
-const PREPRINT_DOI = /^10\.(?:1101|48550|31234|31219|21203|20944)\/|^10\.2139\/ssrn|^10\.1590\/scielopreprints/i;
+const PREPRINT_DOI = /^10\.1101\/\d|^10\.(?:48550|31234|31219|21203|20944)\/|^10\.2139\/ssrn|^10\.1590\/scielopreprints/i;
 
 const KIND_LABELS: Record<ReviewKind, string> = {
     review: "Review",
@@ -137,6 +137,7 @@ function buildToggle(list: HTMLElement, count: number, compact: boolean): HTMLEl
     const toggle = document.createElement("span");
     toggle.setAttribute("data-flora-reviews-toggle", "");
     toggle.setAttribute("role", "button");
+    toggle.setAttribute("aria-label", "List of reviews");
     toggle.setAttribute("aria-controls", list.id);
     toggle.tabIndex = 0;
     toggle.style.cssText = `font-size:${compact ? "10px" : "10.5px"};font-weight:600;color:${REVIEW_ACCENT};flex-shrink:0;cursor:pointer;user-select:none;border-radius:5px;padding:${compact ? "1px 4px" : "3px 5px"};`;
@@ -172,7 +173,7 @@ export function buildReviewRow(state: ReviewState, originalDoi: DoiString, compa
         return hidden;
     }
     const [subtitle, subtitleShort] = subtitles(state);
-    const retryable = failed(state) || state === "cancelled";
+    const retryable = failed(state) || state === "cancelled" || summary?.incomplete === true;
     const header = buildRow({
         iconHtml: REVIEW_SVG,
         accent: REVIEW_ACCENT,

@@ -195,6 +195,15 @@ describe("openAlexHasSpareCredits", () => {
         expect(await openAlexHasSpareCredits("")).toBe(true);
     });
 
+    it("counts title searches still in flight against the spare credits", async () => {
+        noteOpenAlexResponse(budget(205), "");
+        expect(await openAlexHasSpareCredits("")).toBe(true);
+        expect(await reserveTitleSearch("")).toBe(true);
+        expect(await openAlexHasSpareCredits("")).toBe(false);
+        releaseTitleSearch();
+        expect(await openAlexHasSpareCredits("")).toBe(true);
+    });
+
     it("lets a keyed budget spend down to zero", async () => {
         noteOpenAlexResponse(budget(5), "k");
         expect(await openAlexHasSpareCredits("k")).toBe(true);

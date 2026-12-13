@@ -172,7 +172,8 @@ export async function openAlexHasSpareCredits(key: string): Promise<boolean> {
     await load();
     const s = current(key);
     if (!s) return true;
-    return key ? s.remaining > 0 : s.remaining > OPENALEX_SPARE_CREDITS;
+    const left = s.remaining - pending * OPENALEX_TITLE_SEARCH_CREDITS;
+    return key ? left > 0 : left > OPENALEX_SPARE_CREDITS;
 }
 
 /** When title matching is running on Crossref alone because of the budget: until when, and whose budget. */

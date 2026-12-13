@@ -1202,6 +1202,10 @@ describe("extractDoiFromHref", () => {
     expect(extractDoiFromHref(href)).toBeNull();
   });
 
+  it("keeps the doi param of a linkout that carries no key", () => {
+    expect(extractDoiFromHref("https://example.org/servlet/linkout?doi=10.1177%2F0956797610383437")).toBe("10.1177/0956797610383437");
+  });
+
   it("drops a tracking query string on a doi.org link", () => {
     expect(extractDoiFromHref("https://doi.org/10.1002/job.2278?af=R")).toBe(
       "10.1002/job.2278"

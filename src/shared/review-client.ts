@@ -18,7 +18,7 @@ function flush(): void {
             for (const waiters of batch.values()) for (const w of waiters) w.reject(signal.reason);
             continue;
         }
-        lookupReviewsViaWorker([...batch.keys()], signal ?? undefined).then(
+        lookupReviewsViaWorker([...batch.keys()], signal ?? new AbortController().signal).then(
             summaries => {
                 for (const [doi, waiters] of batch) {
                     const summary = summaries.get(doi);
@@ -35,8 +35,7 @@ function flush(): void {
     }
 }
 
-export function lookupReviewsForDoi(doi: DoiString): Promise<ReviewSummary> {
-    const signal = activeWorkSignal() ?? null;
+export function lookupReviewsForDoi(doi: DoiString, signal: AbortSignal | null = activeWorkSignal() ?? null): Promise<ReviewSummary> {
     return new Promise((resolve, reject) => {
         if (signal?.aborted) { reject(signal.reason); return; }
         let batch = pending.get(signal);

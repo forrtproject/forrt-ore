@@ -574,9 +574,14 @@ for (const link of document.querySelectorAll<HTMLAnchorElement>(".section-nav a"
 const reviewLinksToggle = document.getElementById("review-links-toggle") as HTMLInputElement;
 const reviewLinksStatus = document.getElementById("review-links-status") as HTMLElement;
 
-getSettings().then(({ reviewLinks }) => {
-  reviewLinksToggle.checked = reviewLinks;
-});
+reviewLinksToggle.disabled = true;
+getSettings()
+  .then(({ reviewLinks }) => {
+    reviewLinksToggle.checked = reviewLinks;
+  })
+  .finally(() => {
+    reviewLinksToggle.disabled = false;
+  });
 
 reviewLinksToggle.addEventListener("change", async () => {
   const reviewLinks = reviewLinksToggle.checked;

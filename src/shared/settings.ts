@@ -93,8 +93,14 @@ export async function saveSettings(
   partial: Partial<FloraSettings>
 ): Promise<void> {
   const current = await getSettings();
-  cachedSettings = { ...current, ...partial };
-  await chrome.storage.sync.set({ [STORAGE_KEY]: cachedSettings });
+  const next = { ...current, ...partial };
+  cachedSettings = next;
+  try {
+    await chrome.storage.sync.set({ [STORAGE_KEY]: next });
+  } catch (err) {
+    if (cachedSettings === next) cachedSettings = current;
+    throw err;
+  }
 }
 
 /** Test-only: drop the cached settings so the next read hits storage again. */

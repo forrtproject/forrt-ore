@@ -96,7 +96,7 @@ export function extractDoiFromHref(href: string): DoiString | null {
         if (fromCitedParam) return fromCitedParam;
       }
     }
-    if (url.pathname.endsWith("/servlet/linkout")) return normaliseDOI(params.get("key") ?? "");
+    if (url.pathname.endsWith("/servlet/linkout") && params.has("key")) return normaliseDOI(params.get("key")!);
     for (const key of searchParamKeys(params)) {
       if (key.toLowerCase() === "doi") {
         const fromParam = normaliseDOI(params.get(key) ?? "");

@@ -15,6 +15,22 @@ describe("settings page copy", () => {
     });
 });
 
+describe("the peer review setting", () => {
+    it("can be reached from the section menu", () => {
+        expect(read("src/options/index.html")).toContain('<a href="#sec-reviews">Peer review</a>');
+    });
+
+    it("cannot be clicked before its saved value has loaded", () => {
+        const options = read("src/options/options.ts");
+        expect(options).toContain("reviewLinksToggle.disabled = true;");
+        expect(options).toContain("reviewLinksToggle.disabled = false;");
+    });
+
+    it("tells readers that OpenAlex also receives their API key", () => {
+        expect(read("docs/privacy.html")).toContain("your OpenAlex API key if you set one");
+    });
+});
+
 describe("links to the FLoRA Atlas", () => {
     it("labels and points the settings header and footer links at the Atlas", async () => {
         const {ATLAS_BASE} = await import("../../src/shared/flora-atlas");

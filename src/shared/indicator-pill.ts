@@ -1120,6 +1120,7 @@ interface IndicatorLookups {
     retryOa(): void;
     retryPubPeer(): void;
     retryReviews(): void;
+    startReviews(): void;
     /** Called after every change to either lookup. */
     subscribe(listener: () => void): void;
 }
@@ -1142,6 +1143,7 @@ function startIndicatorLookups(
     // The page notice's Retry may be pressed again while these are still running.
     const retryOaOnce = () => { if (lookups.oa !== "pending") lookups.retryOa(); };
     const retryPubPeerOnce = () => { if (lookups.pubpeer !== "pending") lookups.retryPubPeer(); };
+    let reviewsStarted = false;
     const lookups: IndicatorLookups = {
         oa: oaStatus ? "pending" : null,
         pubpeer: "pending",
@@ -1178,6 +1180,11 @@ function startIndicatorLookups(
                 changed();
             });
         },
+        startReviews: () => {
+            if (reviewsStarted) return;
+            reviewsStarted = true;
+            lookups.retryReviews();
+        },
         subscribe: (listener) => { listeners.push(listener); },
     };
     const loadOa = (request: Promise<OpenAccessStatus | null>): void => {
@@ -1193,7 +1200,6 @@ function startIndicatorLookups(
     if (oaStatus) loadOa(oaStatus);
     if (knownPubPeer === undefined) lookups.retryPubPeer();
     else lookups.pubpeer = knownPubPeer;
-    lookups.retryReviews();
     return lookups;
 }
 
@@ -1245,6 +1251,7 @@ function buildIndicatorRows(opts: IndicatorRowsOptions): HTMLElement {
     let shownOa = lookups.oa;
     let shownPubPeer = lookups.pubpeer;
     let shownRetryAfterMs = lookups.pubpeerRetryAfterMs;
+    lookups.startReviews();
     const buildReviews = (): HTMLElement =>
         buildReviewRow(lookups.reviews, opts.doi, compact, lookups.reviews === "pending" ? undefined : lookups.retryReviews);
     let reviewsRow = buildReviews();

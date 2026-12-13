@@ -143,7 +143,7 @@ export async function lookupReviewsForDois(dois: DoiString[], signal?: AbortSign
         return summaries;
     }
 
-    const expansion = await expandVersions(unique, signal);
+    const {versions: expansion, unchecked} = await expandVersions(unique, signal);
     const versionDois = new Set<DoiString>();
     for (const doi of unique) for (const version of expansion.get(doi) ?? [doi]) versionDois.add(version);
     const all = [...versionDois];
@@ -158,7 +158,7 @@ export async function lookupReviewsForDois(dois: DoiString[], signal?: AbortSign
     for (const doi of unique) {
         const seen = new Set<string>();
         const reviews: ReviewLink[] = [];
-        let incomplete = false;
+        let incomplete = unchecked.has(doi);
         for (const version of expansion.get(doi) ?? [doi]) {
             for (const answers of answered) {
                 const found = answers.get(version);

@@ -49,6 +49,18 @@ describe("settings/domain storage caches", () => {
     });
   });
 
+  it("keeps the last saved settings in the cache when a save is rejected", async () => {
+    (chrome.storage.sync.get as ReturnType<typeof vi.fn>).mockResolvedValue({
+      flora_settings: {email: "test@example.com"},
+    });
+    (chrome.storage.sync.set as ReturnType<typeof vi.fn>).mockRejectedValueOnce(new Error("quota"));
+
+    const {getSettings, saveSettings} = await import("../../src/shared/settings");
+
+    await expect(saveSettings({reviewLinks: false})).rejects.toThrow("quota");
+    await expect(getSettings()).resolves.toMatchObject({reviewLinks: true});
+  });
+
   it("caches blocked-domain reads within a module lifecycle", async () => {
     (chrome.storage.sync.get as ReturnType<typeof vi.fn>).mockResolvedValue({
       flora_blocked_domains: ["example.com"],

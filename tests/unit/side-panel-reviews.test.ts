@@ -5,7 +5,13 @@ import type {ReviewLink} from "../../src/shared/review-sources";
 import {doi, mockResult} from "../helpers";
 
 const lookupReviewsForDoi = vi.fn<(doi: DoiString) => Promise<ReviewSummary>>();
-vi.mock("../../src/shared/review-client", () => ({lookupReviewsForDoi: (d: DoiString) => lookupReviewsForDoi(d)}));
+const lookupSignals: Array<AbortSignal | null | undefined> = [];
+vi.mock("../../src/shared/review-client", () => ({
+    lookupReviewsForDoi: (d: DoiString, signal?: AbortSignal | null) => {
+        lookupSignals.push(signal);
+        return lookupReviewsForDoi(d);
+    },
+}));
 
 const ARTICLE = doi("10.1038/s41562-024-01841-8");
 const PREPRINT = doi("10.1101/2023.06.20.23291651");
@@ -44,6 +50,7 @@ describe("Peer reviews in the side panel", () => {
 
         await vi.waitFor(() => expect(section()).not.toBeNull());
         expect(lookupReviewsForDoi).toHaveBeenCalledWith(ARTICLE);
+        expect(lookupSignals.at(-1), "independent of the page scan's cancellation").toBeNull();
         const text = section()!.textContent!;
         expect(text).toContain("Peer reviews (3)");
         expect(text.indexOf("PREreview community reviews")).toBeLessThan(text.indexOf("Published by the journal"));

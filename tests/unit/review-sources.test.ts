@@ -156,6 +156,34 @@ describe("fetchZenodoReviews paging", () => {
     });
 });
 
+describe("fetchCrossrefReviews paging", () => {
+    const pageOf = (n: number, total: number, start: number) => ({
+        message: {
+            "total-results": total,
+            items: Array.from({length: n}, (_, i) => crossrefItem(`10.1177/x/review${start + i}`, "referee-report", "10.1177/x")),
+        },
+    });
+
+    it("fetches the next page by offset when Crossref reports more records than one page holds", async () => {
+        fetchMock
+            .mockResolvedValueOnce(jsonResponse(pageOf(1000, 1002, 0)))
+            .mockResolvedValueOnce(jsonResponse(pageOf(2, 1002, 1000)));
+        const out = await settle(fetchCrossrefReviews([doi("10.1177/x")], "me@example.org"));
+        const offsets = fetchMock.mock.calls.map(call => new URL(String(call[0])).searchParams.get("offset"));
+        expect(offsets).toEqual(["0", "1000"]);
+        expect(out.get(doi("10.1177/x"))).toHaveLength(1002);
+    });
+
+    it("throws instead of answering incompletely when the records exceed the page cap", async () => {
+        fetchMock.mockImplementation(async (url: string) => {
+            const offset = Number(new URL(url).searchParams.get("offset"));
+            return jsonResponse(pageOf(1000, 50_000, offset));
+        });
+        await expect(settle(fetchCrossrefReviews([doi("10.1177/x")], "me@example.org"))).rejects.toThrow(/Crossref/);
+        expect(fetchMock).toHaveBeenCalledTimes(3);
+    });
+});
+
 describe("review source query safety", () => {
     it("escapes quotes and backslashes in the Zenodo phrase query", async () => {
         fetchMock.mockResolvedValue(jsonResponse(zenodoBody([])));

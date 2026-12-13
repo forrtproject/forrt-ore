@@ -1299,7 +1299,7 @@ export function renderSidePanel(
     const reviewsSlot = document.createElement("div");
     summary.appendChild(reviewsSlot);
     const reviewedDoi = articleDois[0];
-    void lookupReviewsForDoi(reviewedDoi)
+    void lookupReviewsForDoi(reviewedDoi, null)
       .then((found) => {
         if (host.dataset.floraPanelStale === "1" || !reviewsSlot.isConnected || found.reviews.length === 0) return;
         reviewsSlot.replaceWith(buildReviewPanelSection(found, reviewedDoi));

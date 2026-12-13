@@ -38,18 +38,17 @@ async function fetchBatch(batch: DoiString[], key: string, signal?: AbortSignal)
             noteOpenAlexResponse(response, key);
             if (!response.ok) throw new Error(`OpenAlex versions HTTP ${response.status}`);
             const body = await response.json() as {results?: OpenAlexWork[]};
-            return Array.isArray(body.results) ? body.results : [];
+            if (!Array.isArray(body.results)) throw new Error("OpenAlex versions: response has no results");
+            return body.results;
         }, "low");
-        const byDoi = new Map<DoiString, DoiString[]>();
+        const byDoi = new Map<DoiString, Set<DoiString>>();
         for (const work of works) {
-            const all = doisOf(work);
-            for (const doi of all) if (!byDoi.has(doi)) byDoi.set(doi, all);
+            const merged = new Set(doisOf(work));
+            for (const doi of [...merged]) for (const linked of byDoi.get(doi) ?? []) merged.add(linked);
+            for (const doi of merged) byDoi.set(doi, merged);
         }
         const out = new Map<DoiString, DoiString[]>();
-        for (const doi of batch) {
-            const others = byDoi.get(doi) ?? [];
-            out.set(doi, [...new Set([doi, ...others])]);
-        }
+        for (const doi of batch) out.set(doi, [...new Set([doi, ...(byDoi.get(doi) ?? [])])]);
         return out;
     } catch (err) {
         if (signal?.aborted) throw err;
@@ -58,8 +57,14 @@ async function fetchBatch(batch: DoiString[], key: string, signal?: AbortSignal)
     }
 }
 
-export async function expandVersions(dois: DoiString[], signal?: AbortSignal): Promise<Map<DoiString, DoiString[]>> {
+export interface VersionExpansion {
+    versions: Map<DoiString, DoiString[]>;
+    unchecked: Set<DoiString>;
+}
+
+export async function expandVersions(dois: DoiString[], signal?: AbortSignal): Promise<VersionExpansion> {
     const result = new Map<DoiString, DoiString[]>();
+    const unchecked = new Set<DoiString>();
     const unique = [...new Set(dois)];
     const cached = await CACHE.getMany(unique);
     const missing: DoiString[] = [];
@@ -68,12 +73,12 @@ export async function expandVersions(dois: DoiString[], signal?: AbortSignal): P
         if (hit) result.set(doi, hit.versions as DoiString[]);
         else missing.push(doi);
     }
-    if (missing.length === 0) return result;
+    if (missing.length === 0) return {versions: result, unchecked};
 
     const key = ((await getSettings()).openalexKey ?? "").trim();
     if (!(await openAlexHasSpareCredits(key))) {
         for (const doi of missing) result.set(doi, [doi]);
-        return result;
+        return {versions: result, unchecked};
     }
 
     const batches: DoiString[][] = [];
@@ -89,11 +94,12 @@ export async function expandVersions(dois: DoiString[], signal?: AbortSignal): P
                 toCache.push([doi, {versions}]);
             } else {
                 result.set(doi, [doi]);
+                unchecked.add(doi);
             }
         }
     });
     if (toCache.length > 0) await CACHE.setMany(toCache);
-    return result;
+    return {versions: result, unchecked};
 }
 
 export function _resetReviewVersionsForTesting(): void {

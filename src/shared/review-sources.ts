@@ -20,6 +20,8 @@ const ZENODO_BATCH = 25;
 const ZENODO_PAGE_SIZE = 25;
 const ZENODO_MAX_PAGES = 4;
 const CROSSREF_BATCH = 20;
+const CROSSREF_ROWS = 1000;
+const CROSSREF_MAX_PAGES = 3;
 
 const zenodoGate = new RequestGate("Zenodo", 1, 2_100);
 
@@ -134,11 +136,19 @@ async function fetchCrossrefBatch(
     const filter = ["type:peer-review", ...batch.map(doi => `relation.object:${encodeURIComponent(doi)}`)].join(",");
     const mailto = email ? `&mailto=${encodeURIComponent(email)}` : "";
     const gate = email ? crossrefPoliteGate : crossrefPublicGate;
-    const items = await gate.fetch(`${CROSSREF_WORKS}?filter=${filter}&rows=1000${mailto}`, {signal: signal ?? null}, async (response) => {
-        if (!response.ok) throw new Error(`Crossref reviews HTTP ${response.status}`);
-        const body = await response.json() as {message?: {items?: CrossrefItem[]}};
-        return body.message?.items ?? [];
-    }, "low");
+    const items: CrossrefItem[] = [];
+    for (let page = 0; ; page++) {
+        if (page === CROSSREF_MAX_PAGES) throw new Error(`Crossref: more than ${CROSSREF_MAX_PAGES * CROSSREF_ROWS} reviews in one batch`);
+        const url = `${CROSSREF_WORKS}?filter=${filter}&rows=${CROSSREF_ROWS}&offset=${page * CROSSREF_ROWS}${mailto}`;
+        const {pageItems, total} = await gate.fetch(url, {signal: signal ?? null}, async (response) => {
+            if (!response.ok) throw new Error(`Crossref reviews HTTP ${response.status}`);
+            const body = await response.json() as {message?: {items?: CrossrefItem[]; "total-results"?: number}};
+            const pageItems = body.message?.items ?? [];
+            return {pageItems, total: body.message?.["total-results"] ?? pageItems.length};
+        }, "low");
+        items.push(...pageItems);
+        if (items.length >= total || pageItems.length < CROSSREF_ROWS) break;
+    }
 
     for (const item of items) {
         const url = httpsUrl(item.URL);

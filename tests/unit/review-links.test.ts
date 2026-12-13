@@ -24,6 +24,9 @@ function link(partial: Partial<ReviewLink> & {url: string}): ReviewLink {
     return {source: "prereview", kind: "review", reviewedDoi: pre, date: "2024-01-01", ...partial};
 }
 
+const expansion = (versions: Map<DoiString, DoiString[]>, unchecked: DoiString[] = []) =>
+    ({versions, unchecked: new Set(unchecked)});
+
 const answerWith = (map: Record<string, ReviewLink[]>) => async (dois: DoiString[]) =>
     new Map(dois.map(d => [d, map[d] ?? []]));
 
@@ -46,9 +49,16 @@ describe("lookupReviewsForDois", () => {
         _resetReviewLinksForTesting();
         vi.resetAllMocks();
         vi.mocked(getSettings).mockImplementation(async () => settings as never);
-        expand.mockImplementation(async dois => new Map(dois.map(d => [d, d === pub ? [pub, pre] : [d]])));
+        expand.mockImplementation(async dois => expansion(new Map(dois.map(d => [d, d === pub ? [pub, pre] : [d]]))));
         zenodo.mockImplementation(answerWith({}));
         crossref.mockImplementation(answerWith({}));
+    });
+
+    it("marks a DOI incomplete when its other versions could not be looked up", async () => {
+        expand.mockImplementation(async dois => expansion(new Map(dois.map(d => [d, [d]])), [pub]));
+        const result = await lookupReviewsForDois([pub, pre]);
+        expect(result.get(pub)!.incomplete).toBe(true);
+        expect(result.get(pre)!.incomplete).toBe(false);
     });
 
     it("marks a DOI a source did not answer as incomplete and does not throw", async () => {
@@ -108,7 +118,7 @@ describe("lookupReviewsForDois", () => {
 
     it("queries each source once for the union of version DOIs", async () => {
         const other = doi("10.1/other");
-        expand.mockImplementation(async () => new Map([[pub, [pub, pre]], [other, [other, pre]]]));
+        expand.mockImplementation(async () => expansion(new Map([[pub, [pub, pre]], [other, [other, pre]]])));
         await lookupReviewsForDois([pub, other]);
         for (const source of [zenodo, crossref]) {
             expect(source).toHaveBeenCalledTimes(1);
@@ -191,7 +201,7 @@ describe("lookupReviewsForDois", () => {
 
     it("settles a long list as incomplete instead of waiting when Zenodo is paused", async () => {
         const many = Array.from({length: 300}, (_, i) => doi(`10.9/p${i}`));
-        expand.mockImplementation(async dois => new Map(dois.map(d => [d, [d]])));
+        expand.mockImplementation(async dois => expansion(new Map(dois.map(d => [d, [d]]))));
         let calls = 0;
         zenodo.mockImplementation(async dois => {
             if (calls++ > 0) throw new Error("Zenodo rate limited (paused 60s)");

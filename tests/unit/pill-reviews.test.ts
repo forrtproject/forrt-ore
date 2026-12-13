@@ -36,6 +36,7 @@ describe("the pill face", () => {
         reviews.lookup.mockResolvedValue(found(review(1), review(2), review(3)));
         const pill = createIndicatorPill({doi: DOI});
         document.body.appendChild(pill);
+        deep(pill).querySelector<HTMLElement>("[role=button]")!.click();
         await vi.waitFor(() => expect(reviews.lookup).toHaveBeenCalled());
         await new Promise((r) => setTimeout(r, 0));
         const labels = [...deep(pill).querySelectorAll("[data-flora-segment-label]")].map((l) => l.textContent);
@@ -119,12 +120,18 @@ describe("the Peer reviews row", () => {
         expect(same.textContent).not.toContain("Review of");
     });
 
+    it("does not call a Cold Spring Harbor journal article a preprint", () => {
+        const row = buildReviewRow(found(review(1, {reviewedDoi: "10.1101/gr.277335.122" as DoiString})), DOI, false);
+        expect(row.querySelector("a")!.textContent).toContain("Review of another version");
+    });
+
     it("shows the count and keeps the list folded behind an arrow", () => {
         const row = buildReviewRow(found(...Array.from({length: 7}, (_, i) => review(i))), DOI, false);
         expect(subtitleOf(row)).toBe("7 PREreviews");
         const toggle = toggleOf(row)!;
         expect(toggle.textContent).toBe("▾");
         expect(toggle.getAttribute("role")).toBe("button");
+        expect(toggle.getAttribute("aria-label")).toBe("List of reviews");
         expect(toggle.tabIndex).toBe(0);
         expect(toggle.getAttribute("aria-expanded")).toBe("false");
         expect(toggle.getAttribute("aria-controls")).toBe(listOf(row)!.id);
@@ -170,7 +177,9 @@ describe("the Peer reviews row", () => {
         expect(deep(pill).querySelector("[role=button]")!.getAttribute("aria-expanded")).toBe("true");
     });
 
-    it.each<ReviewState>(["unavailable", "cancelled", {reviews: [], incomplete: true}])("offers a Retry when %j", (state) => {
+    it.each<ReviewState>([
+        "unavailable", "cancelled", {reviews: [], incomplete: true}, {reviews: [review(1)], incomplete: true},
+    ])("offers a Retry when %j", (state) => {
         const retry = vi.fn();
         const button = buildReviewRow(state, DOI, false, retry).querySelector("button")!;
         expect(button.textContent).toBe("Retry");
@@ -187,6 +196,25 @@ describe("the Peer reviews row", () => {
 });
 
 describe("the reviews lookup in the card", () => {
+    it("waits for a pill's card to open before looking reviews up", async () => {
+        const pill = createIndicatorPill({doi: DOI});
+        document.body.appendChild(pill);
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(reviews.lookup).not.toHaveBeenCalled();
+
+        const face = deep(pill).querySelector<HTMLElement>("[role=button]")!;
+        face.click();
+        expect(reviews.lookup).toHaveBeenCalledOnce();
+        face.click();
+        face.click();
+        expect(reviews.lookup).toHaveBeenCalledOnce();
+    });
+
+    it("looks reviews up straight away in an always-open panel", () => {
+        createIndicatorPanel({doi: DOI});
+        expect(reviews.lookup).toHaveBeenCalledOnce();
+    });
+
     it("retries a failed lookup from the row", async () => {
         reviews.lookup.mockRejectedValueOnce(new Error("worker down")).mockResolvedValueOnce(found(review(1)));
         const panel = createIndicatorPanel({doi: DOI});
