@@ -164,7 +164,7 @@ describe("the Peer reviews row", () => {
 
     it("caps a long list's height with its own scroll area", () => {
         const row = buildReviewRow(found(...Array.from({length: 30}, (_, i) => review(i))), DOI, false);
-        expect(listOf(row)!.style.maxHeight).not.toBe("");
+        expect(listOf(row)!.style.maxHeight).toBe("240px");
         expect(listOf(row)!.style.overflowY).toBe("auto");
     });
 

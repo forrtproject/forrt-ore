@@ -61,6 +61,19 @@ describe("settings/domain storage caches", () => {
     await expect(getSettings()).resolves.toMatchObject({reviewLinks: true});
   });
 
+  it("reports a failed save that nobody awaits", async () => {
+    (chrome.storage.sync.get as ReturnType<typeof vi.fn>).mockResolvedValue({flora_settings: {}});
+    (chrome.storage.sync.set as ReturnType<typeof vi.fn>).mockRejectedValueOnce(new Error("quota"));
+    const debugError = vi.fn();
+    vi.doMock("../../src/shared/debug", () => ({debugError}));
+
+    const {saveSettings} = await import("../../src/shared/settings");
+    void saveSettings({attachScreenshot: true}).catch(() => undefined);
+
+    await vi.waitFor(() => expect(debugError).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({message: "quota"})));
+    vi.doUnmock("../../src/shared/debug");
+  });
+
   it("does not persist a rejected preference through a save that overlaps it", async () => {
     (chrome.storage.sync.get as ReturnType<typeof vi.fn>).mockResolvedValue({
       flora_settings: {email: "test@example.com"},

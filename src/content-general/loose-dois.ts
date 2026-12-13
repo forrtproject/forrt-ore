@@ -112,7 +112,7 @@ const CHROME_CONTENT = "a,button,img,svg,span";
 interface FallbackSpot {
     anchor: Element;
     before: boolean;
-    insetFrom?: Element;
+    insetTo?: Element;
 }
 
 function fallbackSpot(chrome: Element): FallbackSpot {
@@ -126,20 +126,20 @@ function fallbackSpot(chrome: Element): FallbackSpot {
     }
     let anchor = chrome;
     while (anchor.parentElement && anchor.parentElement !== document.body && isFlexOrGrid(anchor.parentElement)) anchor = anchor.parentElement;
-    return {anchor, before: false, insetFrom: chrome};
+    return {anchor, before: false, insetTo: chrome};
 }
 
-function chromeContentInset(chrome: Element): number {
-    const box = chrome.getBoundingClientRect();
+function chromeContentInset(chrome: Element, row: Element): number {
+    const box = row.getBoundingClientRect();
     for (const el of chrome.querySelectorAll(CHROME_CONTENT)) {
         const r = el.getBoundingClientRect();
         if (r.width === 0) continue;
-        return Math.max(0, getComputedStyle(chrome).direction === "rtl" ? box.right - r.right : r.left - box.left);
+        return Math.max(0, getComputedStyle(row).direction === "rtl" ? box.right - r.right : r.left - box.left);
     }
     return 0;
 }
 
-function placeAtFallback({anchor, before, insetFrom}: FallbackSpot, pill: HTMLElement): void {
+function placeAtFallback({anchor, before, insetTo}: FallbackSpot, pill: HTMLElement): void {
     const existing = before ? anchor.previousElementSibling : anchor.nextElementSibling;
     if (existing?.hasAttribute(FALLBACK_ROW_ATTR)) {
         existing.appendChild(pill);
@@ -147,7 +147,7 @@ function placeAtFallback({anchor, before, insetFrom}: FallbackSpot, pill: HTMLEl
     }
     const row = newLooseRow(pill);
     row.setAttribute(FALLBACK_ROW_ATTR, "");
-    if (insetFrom) row.style.setProperty("padding-inline-start", `${chromeContentInset(insetFrom)}px`, "important");
+    if (insetTo) row.style.setProperty("padding-inline-start", `${chromeContentInset(insetTo, anchor)}px`, "important");
     if (before) anchor.before(row);
     else anchor.after(row);
 }

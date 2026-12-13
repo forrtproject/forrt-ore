@@ -360,6 +360,17 @@ describe("DOIs mentioned only in page chrome", () => {
         expect(document.getElementById("top")!.nextElementSibling).toBe(rowOf());
     });
 
+    it("lines the row up with the nav's content when the nav is not the first item of its flex row", () => {
+        document.body.innerHTML = `<div id="top" style="display:flex"><div>Logo</div><nav>${link}</nav></div><div style="display:grid"><canvas></canvas></div>`;
+        const top = document.getElementById("top")!;
+        const nav = top.querySelector("nav")!;
+        vi.spyOn(top, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 1200, 50));
+        vi.spyOn(nav, "getBoundingClientRect").mockReturnValue(new DOMRect(300, 0, 900, 50));
+        vi.spyOn(nav.querySelector("a")!, "getBoundingClientRect").mockReturnValue(new DOMRect(335, 10, 80, 20));
+        run(new Map([[LOOSE, "other"]]));
+        expect((rowOf() as HTMLElement).style.getPropertyValue("padding-inline-start")).toBe("335px");
+    });
+
     it("keeps the visible nav fallback over a hidden mention in the content", () => {
         document.body.innerHTML = `<nav>${link}</nav><main><h1>T</h1><div id="tab" hidden><p id="cite">Cite ${LOOSE}.</p></div></main>`;
         run(new Map([[LOOSE, "other"]]));

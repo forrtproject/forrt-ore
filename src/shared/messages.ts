@@ -568,8 +568,7 @@ const CANCELLABLE_TYPES = new Set([
 
 export async function safeSendMessage<T = unknown>(message: unknown, requestSignal?: AbortSignal | null): Promise<T | undefined> {
     const record = message as {type?: string};
-    // A caller-supplied signal replaces the scan signal, so a caller with its
-    // own deadline cancels the worker request when it stops waiting.
+    // A caller's signal replaces the scan signal; an explicit null opts out of cancellation entirely.
     const signal = requestSignal === null
         ? undefined
         : requestSignal ?? (CANCELLABLE_TYPES.has(record?.type ?? "") ? activeWorkSignal() : undefined);

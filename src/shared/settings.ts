@@ -99,7 +99,7 @@ export function saveSettings(
     await chrome.storage.sync.set({ [STORAGE_KEY]: next });
     cachedSettings = next;
   });
-  saving = save.catch(() => undefined);
+  saving = save.catch((err) => debugError("Saving settings failed —", err));
   return save;
 }
 
