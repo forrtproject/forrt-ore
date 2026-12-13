@@ -93,6 +93,21 @@ describe("safeSendMessage retry", () => {
         expect(send).toHaveBeenCalledTimes(1);
     });
 
+    it("treats an explicit null signal as no signal, ignoring the scan's", async () => {
+        send.mockImplementation(() => new Promise(() => {}));
+        const {safeSendMessage} = await import("../../src/shared/messages");
+        const {beginCancellableWork, cancelWork} = await import("../../src/shared/work-cancellation");
+        beginCancellableWork();
+        let settled = false;
+        void safeSendMessage({type: "FLORA_REVIEWS", dois: []}, null).finally(() => { settled = true; });
+        cancelWork();
+        await vi.advanceTimersByTimeAsync(0);
+
+        expect(settled).toBe(false);
+        expect(send.mock.calls[0][0]).not.toHaveProperty("requestId");
+        expect(send.mock.calls.some(([m]) => m.type === "FLORA_CANCEL_REQUEST")).toBe(false);
+    });
+
     it("resolves undefined when the extension context is gone", async () => {
         send.mockRejectedValue(new Error("Extension context invalidated."));
         const {safeSendMessage} = await import("../../src/shared/messages");

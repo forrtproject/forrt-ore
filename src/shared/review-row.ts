@@ -1,4 +1,4 @@
-import {buildRow, NO_DATA_SHORT} from "@shared/indicator-pill";
+import {buildRow, NO_DATA_SHORT, POPOVER_REFLOW_EVENT} from "@shared/indicator-pill";
 import type {ReviewSummary} from "@shared/review-links";
 import type {ReviewKind, ReviewLink, ReviewSource} from "@shared/review-sources";
 import type {DoiString} from "@shared/types";
@@ -110,7 +110,7 @@ function buildReviewList(summary: ReviewSummary, originalDoi: DoiString, compact
     const outer = document.createElement("div");
     outer.setAttribute("data-flora-reviews-list", "");
     outer.id = `flora-reviews-${++listIds}`;
-    outer.style.cssText = `display:none;padding:0 0 ${compact ? "2px" : "4px"};`;
+    outer.style.cssText = `display:none;padding:0 0 ${compact ? "2px" : "4px"};max-height:${compact ? "180px" : "240px"};overflow-y:auto;overscroll-behavior:contain;`;
     const indent = document.createElement("span");
     indent.style.cssText = `flex-shrink:0;width:${compact ? "15px" : "20px"};`;
     const column = document.createElement("div");
@@ -153,6 +153,7 @@ function buildToggle(list: HTMLElement, count: number, compact: boolean): HTMLEl
         e.stopPropagation();
         open = !open;
         render();
+        toggle.dispatchEvent(new Event(POPOVER_REFLOW_EVENT, {bubbles: true, composed: true}));
     };
     toggle.addEventListener("click", flip);
     toggle.addEventListener("keydown", (e) => {
@@ -295,12 +296,13 @@ export function buildReviewPanelSection(summary: ReviewSummary, originalDoi: Doi
     label.style.cssText =
         "font-size:14px;font-weight:600;color:#5f6368;text-transform:uppercase;letter-spacing:0.5px;" +
         "border-bottom:1px solid #e8e8e8;padding:10px 16px;";
-    label.textContent = `Peer reviews (${summary.reviews.length})`;
+    const empty = summary.reviews.length === 0;
+    label.textContent = empty ? "Peer reviews" : `Peer reviews (${summary.reviews.length})`;
     section.appendChild(label);
     if (summary.incomplete) {
         const note = document.createElement("div");
-        note.style.cssText = "font-size:11px;color:#5f6368;padding:8px 16px 0;";
-        note.textContent = "Some sources could not be checked";
+        note.style.cssText = `font-size:11px;color:#5f6368;padding:${empty ? "10px 16px 4px" : "8px 16px 0"};`;
+        note.textContent = empty ? "Some sources could not be checked, so reviews may be missing" : "Some sources could not be checked";
         section.appendChild(note);
     }
 

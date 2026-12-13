@@ -68,10 +68,11 @@ describe("expandVersions", () => {
         expect(decodeURIComponent(url.split("filter=doi:")[1].split("&")[0]).split("|")).toHaveLength(50);
     });
 
-    it("returns each DOI alone when spare credits are gone", async () => {
+    it("returns each DOI alone, marked unchecked, when spare credits are gone", async () => {
         noteOpenAlexResponse(new Response("{}", {headers: {"x-ratelimit-remaining": "150", "x-ratelimit-reset": "3600"}}), "");
-        const {versions: out} = await expandVersions([doi("10.1234/a"), doi("10.1234/b")]);
+        const {versions: out, unchecked} = await expandVersions([doi("10.1234/a"), doi("10.1234/b")]);
         expect(fetchMock).not.toHaveBeenCalled();
+        expect([...unchecked]).toEqual(["10.1234/a", "10.1234/b"]);
         expect(out.get(doi("10.1234/a"))).toEqual(["10.1234/a"]);
         expect(out.get(doi("10.1234/b"))).toEqual(["10.1234/b"]);
     });

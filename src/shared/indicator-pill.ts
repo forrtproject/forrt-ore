@@ -1731,6 +1731,8 @@ interface PopoverWiring {
     ensureRows: () => void;
 }
 
+export const POPOVER_REFLOW_EVENT = "flora-popover-reflow";
+
 function wirePopover({wrapper, pill, popover, color, markerMode, ensureRows}: PopoverWiring): void {
     let hideTimeout: ReturnType<typeof setTimeout> | null = null;
     let pinned = false;
@@ -1748,7 +1750,9 @@ function wirePopover({wrapper, pill, popover, color, markerMode, ensureRows}: Po
         popover.style.display = "flex";
         enterTopLayer(popover);
         pill.setAttribute("aria-expanded", "true");
-
+        place();
+    };
+    const place = () => {
         const gap = 8;
         const margin = 4;
         const pillRect = pill.getBoundingClientRect();
@@ -1790,6 +1794,9 @@ function wirePopover({wrapper, pill, popover, color, markerMode, ensureRows}: Po
         popover.style.right = "auto";
         popover.style.bottom = "auto";
     };
+    popover.addEventListener(POPOVER_REFLOW_EVENT, () => {
+        if (popover.style.display !== "none") place();
+    });
     const hide = () => {
         if (pinned) return;
         hideTimeout = setTimeout(() => {

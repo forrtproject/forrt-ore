@@ -354,6 +354,28 @@ describe("DOIs mentioned only in page chrome", () => {
         expect(document.getElementById("cite")!.querySelector(`[data-flora-doi="${cited}"]`)).not.toBeNull();
     });
 
+    it("drops below a flex row that holds the nav instead of becoming a flex item beside it", () => {
+        document.body.innerHTML = `<div id="top" style="display:flex"><nav>${link}</nav><div>Search</div></div><div style="display:grid"><canvas></canvas></div>`;
+        run(new Map([[LOOSE, "other"]]));
+        expect(document.getElementById("top")!.nextElementSibling).toBe(rowOf());
+    });
+
+    it("keeps the visible nav fallback over a hidden mention in the content", () => {
+        document.body.innerHTML = `<nav>${link}</nav><main><h1>T</h1><div id="tab" hidden><p id="cite">Cite ${LOOSE}.</p></div></main>`;
+        run(new Map([[LOOSE, "other"]]));
+        expect(pills()).toHaveLength(1);
+        expect(document.getElementById("tab")!.contains(pills()[0])).toBe(false);
+        expect(document.querySelector("h1")!.nextElementSibling).toBe(rowOf());
+    });
+
+    it("passes over hidden headings and blocks when choosing the fallback spot", () => {
+        document.body.innerHTML =
+            `<nav>${link}</nav><main><div style="display:none"><h1>Old</h1><p>Old</p></div>`
+            + `<p style="visibility:hidden">Ghost</p><p id="body">Body</p></main>`;
+        run(new Map([[LOOSE, "other"]]));
+        expect(document.getElementById("body")!.previousElementSibling).toBe(rowOf());
+    });
+
     it("still pills a DOI in a header that belongs to an article", () => {
         document.body.innerHTML = `<article><header><p id="cite">Cite ${LOOSE}</p></header></article>`;
         run(new Map([[LOOSE, "other"]]));

@@ -61,6 +61,29 @@ describe("settings/domain storage caches", () => {
     await expect(getSettings()).resolves.toMatchObject({reviewLinks: true});
   });
 
+  it("does not persist a rejected preference through a save that overlaps it", async () => {
+    (chrome.storage.sync.get as ReturnType<typeof vi.fn>).mockResolvedValue({
+      flora_settings: {email: "test@example.com"},
+    });
+    let rejectFirst: (err: Error) => void = () => {};
+    const set = chrome.storage.sync.set as ReturnType<typeof vi.fn>;
+    set.mockImplementationOnce(() => new Promise((_, reject) => { rejectFirst = reject; }));
+    set.mockResolvedValue(undefined);
+
+    const {getSettings, saveSettings} = await import("../../src/shared/settings");
+
+    const reviews = saveSettings({reviewLinks: false});
+    const email = saveSettings({email: "new@example.com"});
+    await vi.waitFor(() => expect(set).toHaveBeenCalledTimes(1));
+    rejectFirst(new Error("quota"));
+    await expect(reviews).rejects.toThrow("quota");
+    await email;
+
+    const written = set.mock.calls.at(-1)![0].flora_settings;
+    expect(written).toMatchObject({email: "new@example.com", reviewLinks: true});
+    await expect(getSettings()).resolves.toMatchObject({email: "new@example.com", reviewLinks: true});
+  });
+
   it("caches blocked-domain reads within a module lifecycle", async () => {
     (chrome.storage.sync.get as ReturnType<typeof vi.fn>).mockResolvedValue({
       flora_blocked_domains: ["example.com"],

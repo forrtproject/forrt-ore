@@ -123,6 +123,17 @@ describe("Peer reviews in the side panel", () => {
         expect(chips.every((a) => a.title === date)).toBe(true);
     });
 
+    it("keeps an empty but incomplete result apart from a confirmed no-match", async () => {
+        lookupReviewsForDoi.mockResolvedValue({incomplete: true, reviews: []});
+        await render();
+
+        await vi.waitFor(() => expect(section()).not.toBeNull());
+        expect(section()!.textContent).toContain("Peer reviews");
+        expect(section()!.textContent).not.toContain("(0)");
+        expect(section()!.textContent).toContain("Some sources could not be checked, so reviews may be missing");
+        expect(section()!.querySelectorAll("a")).toHaveLength(0);
+    });
+
     it("says when some sources could not be checked", async () => {
         lookupReviewsForDoi.mockResolvedValue({incomplete: true, reviews: [link({})]});
         await render();

@@ -18,7 +18,7 @@ function flush(): void {
             for (const waiters of batch.values()) for (const w of waiters) w.reject(signal.reason);
             continue;
         }
-        lookupReviewsViaWorker([...batch.keys()], signal ?? new AbortController().signal).then(
+        lookupReviewsViaWorker([...batch.keys()], signal).then(
             summaries => {
                 for (const [doi, waiters] of batch) {
                     const summary = summaries.get(doi);

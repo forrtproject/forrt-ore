@@ -88,24 +88,25 @@ export async function getSettings(): Promise<FloraSettings> {
   }
 }
 
+let saving: Promise<void> = Promise.resolve();
+
 /** Persist settings (merges with existing). */
-export async function saveSettings(
+export function saveSettings(
   partial: Partial<FloraSettings>
 ): Promise<void> {
-  const current = await getSettings();
-  const next = { ...current, ...partial };
-  cachedSettings = next;
-  try {
+  const save = saving.then(async () => {
+    const next = { ...(await getSettings()), ...partial };
     await chrome.storage.sync.set({ [STORAGE_KEY]: next });
-  } catch (err) {
-    if (cachedSettings === next) cachedSettings = current;
-    throw err;
-  }
+    cachedSettings = next;
+  });
+  saving = save.catch(() => undefined);
+  return save;
 }
 
 /** Test-only: drop the cached settings so the next read hits storage again. */
 export function _resetSettingsCacheForTesting(): void {
   cachedSettings = null;
+  saving = Promise.resolve();
 }
 
 /** Returns true if the user has completed initial setup (email provided). */

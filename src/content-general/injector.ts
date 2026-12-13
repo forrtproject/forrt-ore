@@ -1301,7 +1301,8 @@ export function renderSidePanel(
     const reviewedDoi = articleDois[0];
     void lookupReviewsForDoi(reviewedDoi, null)
       .then((found) => {
-        if (host.dataset.floraPanelStale === "1" || !reviewsSlot.isConnected || found.reviews.length === 0) return;
+        if (host.dataset.floraPanelStale === "1" || !reviewsSlot.isConnected) return;
+        if (found.disabled || (found.reviews.length === 0 && !found.incomplete)) return;
         reviewsSlot.replaceWith(buildReviewPanelSection(found, reviewedDoi));
       })
       .catch((err) => {

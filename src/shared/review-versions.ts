@@ -77,7 +77,10 @@ export async function expandVersions(dois: DoiString[], signal?: AbortSignal): P
 
     const key = ((await getSettings()).openalexKey ?? "").trim();
     if (!(await openAlexHasSpareCredits(key))) {
-        for (const doi of missing) result.set(doi, [doi]);
+        for (const doi of missing) {
+            result.set(doi, [doi]);
+            unchecked.add(doi);
+        }
         return {versions: result, unchecked};
     }
 

@@ -162,6 +162,31 @@ describe("the Peer reviews row", () => {
         expect(toggleOf(buildReviewRow(state, DOI, false))).toBeNull();
     });
 
+    it("caps a long list's height with its own scroll area", () => {
+        const row = buildReviewRow(found(...Array.from({length: 30}, (_, i) => review(i))), DOI, false);
+        expect(listOf(row)!.style.maxHeight).not.toBe("");
+        expect(listOf(row)!.style.overflowY).toBe("auto");
+    });
+
+    it("moves the popover when the opened list makes it taller", async () => {
+        reviews.lookup.mockResolvedValue(found(review(1), review(2)));
+        const pill = createIndicatorPill({doi: DOI});
+        document.body.appendChild(pill);
+        const face = deep(pill).querySelector<HTMLElement>("[role=button]")!;
+        const popover = deep(pill).querySelector<HTMLElement>("[data-flora-popover]")!;
+        vi.spyOn(face, "getBoundingClientRect").mockReturnValue(new DOMRect(10, 700, 100, 20));
+        let height = 50;
+        vi.spyOn(popover, "getBoundingClientRect").mockImplementation(() => new DOMRect(0, 0, 200, height));
+        face.click();
+        await vi.waitFor(() => expect(toggleOf(popover.shadowRoot!)).not.toBeNull());
+        const before = popover.style.top;
+
+        height = 400;
+        toggleOf(popover.shadowRoot!)!.click();
+        expect(popover.style.top).not.toBe(before);
+        expect(parseFloat(popover.style.top) + 400).toBeLessThanOrEqual(window.innerHeight);
+    });
+
     it("keeps focus and the card open when the arrow is used inside the popover", async () => {
         reviews.lookup.mockResolvedValue(found(review(1), review(2)));
         const pill = createIndicatorPill({doi: DOI});

@@ -93,8 +93,17 @@ function chromeRoot(source: Element): Element | null {
     return root;
 }
 
+function isVisible(el: Element): boolean {
+    if (typeof el.checkVisibility === "function") return el.checkVisibility({visibilityProperty: true, checkVisibilityCSS: true});
+    if (getComputedStyle(el).visibility === "hidden") return false;
+    for (let at: Element | null = el; at; at = at.parentElement) {
+        if (at.hasAttribute("hidden") || getComputedStyle(at).display === "none") return false;
+    }
+    return true;
+}
+
 function inContentFlow(el: Element): boolean {
-    return !!el.parentElement && !isFlexOrGrid(el.parentElement) && !chromeRoot(el);
+    return !!el.parentElement && !isFlexOrGrid(el.parentElement) && !chromeRoot(el) && isVisible(el);
 }
 
 const CONTENT_BLOCKS = "h2,h3,h4,h5,h6,p,li,blockquote,dd,figcaption,pre";
@@ -115,7 +124,9 @@ function fallbackSpot(chrome: Element): FallbackSpot {
         const block = found.matches("li") ? found.closest("ul, ol") ?? found : found;
         if (inContentFlow(block)) return {anchor: block, before: true};
     }
-    return {anchor: chrome, before: false, insetFrom: chrome};
+    let anchor = chrome;
+    while (anchor.parentElement && anchor.parentElement !== document.body && isFlexOrGrid(anchor.parentElement)) anchor = anchor.parentElement;
+    return {anchor, before: false, insetFrom: chrome};
 }
 
 function chromeContentInset(chrome: Element): number {
@@ -167,7 +178,7 @@ export function injectLooseDoiPills({occurrences, context, pageState, noticed, p
     if (isDocumentEditor()) return 0;
     const article = findArticleTitle(document);
     const onPage = loosePillDoisOnPage();
-    const chosen = new Map<DoiString, {occ: DoiOccurrence; chrome: Element | null}>();
+    const chosen = new Map<DoiString, {occ: DoiOccurrence; chrome: Element | null; rank: number}>();
     for (const occ of occurrences) {
         if (context.get(occ.doi) !== "other") continue;
         if (noticed.has(occ.doi)) continue;
@@ -182,9 +193,10 @@ export function injectLooseDoiPills({occurrences, context, pageState, noticed, p
         if (isComponentDoi(occ.doi, primary)) continue;
 
         const best = chosen.get(occ.doi);
-        if (best && !best.chrome) continue;
+        if (best?.rank === 2) continue;
         const chrome = chromeRoot(occ.source);
-        if (!best || !chrome) chosen.set(occ.doi, {occ, chrome});
+        const rank = chrome ? 1 : isVisible(occ.source) ? 2 : 0;
+        if (!best || rank > best.rank) chosen.set(occ.doi, {occ, chrome, rank});
     }
 
     let placed = 0;
