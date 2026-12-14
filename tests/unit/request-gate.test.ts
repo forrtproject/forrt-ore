@@ -225,4 +225,37 @@ describe("RequestGate", () => {
         expect(cancelled).toEqual(["429", "500"]);
         expect(await gate.fetch("https://x/2", undefined, throwOnError)).toBe("ok");
     });
+    it("serves waiting normal requests before waiting low-priority ones", async () => {
+        const {fetchMock, pending} = deferredFetch();
+        const gate = new RequestGate("Test", 1);
+        const first = gate.fetch("https://x/first", undefined, passThrough);
+        const low = gate.fetch("https://x/low", undefined, passThrough, "low");
+        const normal = gate.fetch("https://x/normal", undefined, passThrough);
+        await Promise.resolve();
+        expect(fetchMock).toHaveBeenCalledTimes(1);
+        pending.shift()!(new Response("ok"));
+        await first;
+        await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+        expect(fetchMock.mock.calls[1][0]).toBe("https://x/normal");
+        pending.shift()!(new Response("ok"));
+        await normal;
+        await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3));
+        expect(fetchMock.mock.calls[2][0]).toBe("https://x/low");
+        pending.shift()!(new Response("ok"));
+        await low;
+    });
+
+    it("drops an aborted low-priority request from the queue", async () => {
+        const {fetchMock, pending} = deferredFetch();
+        const gate = new RequestGate("Test", 1);
+        const first = gate.fetch("https://x/first", undefined, passThrough);
+        const controller = new AbortController();
+        const low = gate.fetch("https://x/low", {signal: controller.signal}, passThrough, "low");
+        controller.abort(new Error("stop"));
+        await expect(low).rejects.toThrow("stop");
+        pending.shift()!(new Response("ok"));
+        await first;
+        await Promise.resolve();
+        expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
 });

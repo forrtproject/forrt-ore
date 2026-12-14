@@ -130,3 +130,18 @@ describe("normaliseDOI", () => {
     expect(normaliseDOI("10.1117/12.818025")).toBe("10.1117/12.818025");
   });
 });
+
+describe("normaliseDOI without a suffix", () => {
+  it.each([
+    "10.1177_15330338261465744",
+    "10.1177",
+    "10.1177/",
+    "1465744",
+  ])("rejects %s", (raw) => {
+    expect(normaliseDOI(raw)).toBeNull();
+  });
+
+  it("keeps the slashed form SAGE lists beside the underscore one", () => {
+    expect(normaliseDOI("10.1177/15330338261465744")).toBe("10.1177/15330338261465744");
+  });
+});

@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+vi.mock("../../src/shared/review-client", () => ({lookupReviewsForDoi: vi.fn(() => new Promise(() => {}))}));
 vi.mock("../../src/shared/pubpeer-api", () => ({
   lookupPubPeerForDoi: vi.fn().mockResolvedValue(null),
 }));

@@ -8,6 +8,7 @@ import { beginDomScanPass, findReferenceEntries } from "../../src/shared/doi-ext
 import { resolveReferenceDois, renderResolvedReferences } from "../../src/content-general/references";
 vi.mock("../../src/shared/google-docs-source", () => ({fetchGoogleDocsText: vi.fn().mockRejectedValue(new Error("offline")), googleDocsExportUrl: (url: string) => url}));
 vi.mock("../../src/shared/doi-validate", () => ({ validateDOIs: vi.fn(async (dois: string[]) => new Map(dois.map((doi) => [doi, !doi.startsWith("10.9999/")]))) }));
+vi.mock("../../src/shared/review-client", () => ({lookupReviewsForDoi: vi.fn(() => new Promise(() => {}))}));
 vi.mock("../../src/shared/pubpeer-api", () => ({ lookupPubPeerForDoi: vi.fn().mockResolvedValue(null) }));
 vi.mock("../../src/shared/settings", () => ({ getSettings: vi.fn().mockResolvedValue({ email: 'test@example.com' }) }));
 vi.mock("../../src/shared/openaccess", () => ({ fetchOpenAccess: vi.fn().mockResolvedValue(null), deferredOpenAccess: () => () => Promise.resolve(null) }));

@@ -4,6 +4,7 @@ import type {AugmentSource} from "./doi-augment";
 import type {OpenAlexLimit} from "./openalex-quota";
 import type {NcbiIdType} from "./pmc-resolve";
 import type {RegisteredReport} from "./registered-reports";
+import type {ReviewSummary} from "./review-links";
 import {debugLog} from "./debug";
 import type {DebugLogEntry, RuntimeErrorInfo} from "./debug";
 
@@ -388,6 +389,37 @@ export async function resolveOpenAlexIdsViaWorker(
     return result;
 }
 
+export interface ReviewLookupRequest {
+    type: "FLORA_REVIEWS";
+    dois: string[];
+}
+
+export interface ReviewLookupResponse {
+    type: "FLORA_REVIEWS_RESULT";
+    results: Record<string, ReviewSummary>;
+    failed?: boolean;
+}
+
+export function isReviewLookupRequest(msg: unknown): msg is ReviewLookupRequest {
+    return (
+        typeof msg === "object" &&
+        msg !== null &&
+        (msg as Record<string, unknown>).type === "FLORA_REVIEWS" &&
+        Array.isArray((msg as Record<string, unknown>).dois)
+    );
+}
+
+export async function lookupReviewsViaWorker(
+    dois: DoiString[],
+    signal?: AbortSignal | null
+): Promise<Map<DoiString, ReviewSummary>> {
+    const response = await safeSendMessage<ReviewLookupResponse>({type: "FLORA_REVIEWS", dois}, signal);
+    if (!response || response.failed) throw new Error("Review lookup failed");
+    const result = new Map<DoiString, ReviewSummary>();
+    for (const [doi, summary] of Object.entries(response.results)) result.set(doi as DoiString, summary);
+    return result;
+}
+
 /** Content script → service worker: resolve Semantic Scholar paper ids to DOIs */
 export interface SemanticScholarResolveRequest {
     type: "FLORA_S2_RESOLVE";
@@ -531,14 +563,15 @@ export const SEND_RETRY_DELAYS_MS = [300, 1000, 3000];
  */
 const CANCELLABLE_TYPES = new Set([
     "FLORA_LOOKUP", "FLORA_CREATE_SET", "FLORA_RET_CHECK", "FLORA_SHEET_FETCH",
-    "FLORA_AUGMENT", "FLORA_PMC_RESOLVE", "FLORA_OPENALEX_RESOLVE", "FLORA_S2_RESOLVE",
+    "FLORA_AUGMENT", "FLORA_PMC_RESOLVE", "FLORA_OPENALEX_RESOLVE", "FLORA_S2_RESOLVE", "FLORA_REVIEWS",
 ]);
 
-export async function safeSendMessage<T = unknown>(message: unknown, requestSignal?: AbortSignal): Promise<T | undefined> {
+export async function safeSendMessage<T = unknown>(message: unknown, requestSignal?: AbortSignal | null): Promise<T | undefined> {
     const record = message as {type?: string};
-    // A caller-supplied signal replaces the scan signal, so a caller with its
-    // own deadline cancels the worker request when it stops waiting.
-    const signal = requestSignal ?? (CANCELLABLE_TYPES.has(record?.type ?? "") ? activeWorkSignal() : undefined);
+    // A caller's signal replaces the scan signal; an explicit null opts out of cancellation entirely.
+    const signal = requestSignal === null
+        ? undefined
+        : requestSignal ?? (CANCELLABLE_TYPES.has(record?.type ?? "") ? activeWorkSignal() : undefined);
     const requestId = signal ? Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-") : undefined;
     const payload = requestId ? {...record, requestId} : message;
     let rejectAbort: ((reason: unknown) => void) | undefined;

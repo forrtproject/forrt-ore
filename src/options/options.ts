@@ -570,3 +570,30 @@ for (const link of document.querySelectorAll<HTMLAnchorElement>(".section-nav a"
     if (target instanceof HTMLDetailsElement) target.open = true;
   });
 }
+
+const reviewLinksToggle = document.getElementById("review-links-toggle") as HTMLInputElement;
+const reviewLinksStatus = document.getElementById("review-links-status") as HTMLElement;
+
+reviewLinksToggle.disabled = true;
+getSettings()
+  .then(({ reviewLinks }) => {
+    reviewLinksToggle.checked = reviewLinks;
+  })
+  .finally(() => {
+    reviewLinksToggle.disabled = false;
+  });
+
+reviewLinksToggle.addEventListener("change", async () => {
+  const reviewLinks = reviewLinksToggle.checked;
+  try {
+    await saveSettings({ reviewLinks });
+  } catch (err) {
+    debugError("Settings: review links save failed —", err);
+    reviewLinksToggle.checked = !reviewLinks;
+    reviewLinksStatus.textContent = "Failed to save — please try again.";
+    reviewLinksStatus.className = "status domain-status error";
+    reviewLinksStatus.hidden = false;
+    return;
+  }
+  reviewLinksStatus.hidden = true;
+});

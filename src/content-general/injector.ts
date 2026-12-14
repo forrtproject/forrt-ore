@@ -20,6 +20,8 @@ import { adoptPanelTab, isTabProgressShown, onTabBusyChange, releasePanelTab, se
 import { plainTitle } from "@shared/plain-title";
 import { isPageTourOpen, onPageTourOpenChange } from "@shared/page-tour";
 import { lookupRegisteredReports, registeredReportDetail, RR_ACCENT, type RegisteredReport } from "@shared/registered-reports";
+import { lookupReviewsForDoi } from "@shared/review-client";
+import { buildReviewPanelSection } from "@shared/review-row";
 
 // The work/progress toast lives in shared so the Scholar content script can
 // drive it without importing this module's article-page rendering.
@@ -1292,6 +1294,22 @@ export function renderSidePanel(
     renderEntrySection(allReproductionEntries, `Reproduction${allReproductionEntries.length !== 1 ? "s" : ""}`);
   }
   renderEntrySection(allOriginalEntries, `Original Paper${allOriginalEntries.length !== 1 ? "s" : ""}`);
+
+  if (articleDois.length > 0) {
+    const reviewsSlot = document.createElement("div");
+    summary.appendChild(reviewsSlot);
+    const reviewedDoi = articleDois[0];
+    void lookupReviewsForDoi(reviewedDoi, null)
+      .then((found) => {
+        if (host.dataset.floraPanelStale === "1" || !reviewsSlot.isConnected) return;
+        if (found.disabled || (found.reviews.length === 0 && !found.incomplete)) return;
+        reviewsSlot.replaceWith(buildReviewPanelSection(found, reviewedDoi));
+      })
+      .catch((err) => {
+        if (!chrome.runtime?.id) return;
+        debugWarn("Side panel: peer review lookup failed —", err);
+      });
+  }
 
   // Include the main article in the Unpaywall lookup. Skip if its DOI already
   // belongs to a replication entry so that entry's placeholder isn't clobbered.

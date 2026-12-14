@@ -19,6 +19,8 @@ import type {DoiString, LookupState, RetractionResponse} from "@shared/types";
 import type {OpenAccessLocation, OpenAccessStatus} from "@shared/openaccess";
 import type {PubPeerFeedback} from "@shared/pubpeer-api";
 import {lookupPubPeerForDoi} from "@shared/pubpeer-api";
+import {lookupReviewsForDoi} from "@shared/review-client";
+import {buildReviewRow, type ReviewState} from "@shared/review-row";
 import {noticePresentation, removeNoticePillsFor} from "@shared/doi-retraction";
 import {atlasDoiUrl} from "@shared/flora-atlas";
 import {lookupRegisteredReport, registeredReportDetail, RR_ACCENT, type RegisteredReport} from "@shared/registered-reports";
@@ -33,7 +35,7 @@ import {showToast} from "@shared/toast";
 import {PILL_ROW_CLASS} from "@shared/pill-row";
 import {backdropColor, blend, contrastRatio, followPageTheme, isDark, type Rgb} from "@shared/backdrop";
 
-const NO_DATA_SHORT = "—";
+export const NO_DATA_SHORT = "—";
 
 export const INDICATOR_PILL_CLASS = "flora-indicator-pill";
 
@@ -563,7 +565,7 @@ function rowActionStyle(color: string, compact = false): string {
 }
 
 /** Build one interactive popover row. `href` present → clickable <a>; absent → inert <div>. */
-function buildRow(opts: {
+export function buildRow(opts: {
     iconHtml: string;
     accent: string;
     available: boolean;
@@ -1114,8 +1116,11 @@ interface IndicatorLookups {
     oa: OaState;
     pubpeer: PubPeerState;
     pubpeerRetryAfterMs: number | null;
+    reviews: ReviewState;
     retryOa(): void;
     retryPubPeer(): void;
+    retryReviews(): void;
+    startReviews(): void;
     /** Called after every change to either lookup. */
     subscribe(listener: () => void): void;
 }
@@ -1138,10 +1143,12 @@ function startIndicatorLookups(
     // The page notice's Retry may be pressed again while these are still running.
     const retryOaOnce = () => { if (lookups.oa !== "pending") lookups.retryOa(); };
     const retryPubPeerOnce = () => { if (lookups.pubpeer !== "pending") lookups.retryPubPeer(); };
+    let reviewsStarted = false;
     const lookups: IndicatorLookups = {
         oa: oaStatus ? "pending" : null,
         pubpeer: "pending",
         pubpeerRetryAfterMs: null,
+        reviews: "pending",
         retryOa: () => {
             lookups.oa = "pending";
             changed();
@@ -1161,6 +1168,22 @@ function startIndicatorLookups(
                 if (lookups.pubpeer === "unavailable") noteOutage(lookups, "pubpeer", retryPubPeerOnce, epoch, anchor);
                 changed();
             });
+        },
+        retryReviews: () => {
+            lookups.reviews = "pending";
+            changed();
+            void lookupReviewsForDoi(doi).then((summary) => {
+                lookups.reviews = summary;
+                changed();
+            }).catch((error) => {
+                lookups.reviews = isAbortError(error) ? "cancelled" : "unavailable";
+                changed();
+            });
+        },
+        startReviews: () => {
+            if (reviewsStarted) return;
+            reviewsStarted = true;
+            lookups.retryReviews();
         },
         subscribe: (listener) => { listeners.push(listener); },
     };
@@ -1228,8 +1251,14 @@ function buildIndicatorRows(opts: IndicatorRowsOptions): HTMLElement {
     let shownOa = lookups.oa;
     let shownPubPeer = lookups.pubpeer;
     let shownRetryAfterMs = lookups.pubpeerRetryAfterMs;
+    lookups.startReviews();
+    const buildReviews = (): HTMLElement =>
+        buildReviewRow(lookups.reviews, opts.doi, compact, lookups.reviews === "pending" ? undefined : lookups.retryReviews);
+    let reviewsRow = buildReviews();
+    let shownReviews = lookups.reviews;
     rows.appendChild(oaRow);
     rows.appendChild(pubpeerRow);
+    rows.appendChild(reviewsRow);
     lookups.subscribe(() => {
         if (lookups.oa !== shownOa) {
             shownOa = lookups.oa;
@@ -1243,6 +1272,12 @@ function buildIndicatorRows(opts: IndicatorRowsOptions): HTMLElement {
             const next = shieldFromPageCss(buildPubPeer());
             replaceIndicatorRow(pubpeerRow, next);
             pubpeerRow = next;
+        }
+        if (lookups.reviews !== shownReviews) {
+            shownReviews = lookups.reviews;
+            const next = shieldFromPageCss(buildReviews());
+            replaceIndicatorRow(reviewsRow, next);
+            reviewsRow = next;
         }
     });
 
@@ -1500,6 +1535,7 @@ function buildIndicatorPill(options: IndicatorPillOptions, slot?: StackSlot): HT
     let pubpeerSegment = buildPubPeerSegment(initialFeedback, pubPeerAnswered(lookups.pubpeer), color);
     pill.appendChild(pubpeerSegment);
 
+
     // Segment 4 — retraction/replication badge (already-resolved inputs).
     const badgeSignal = resolveBadgeSignal(doi, replicationsCount, reproductionsCount);
     pill.appendChild(buildBadgeSegment(badgeSignal, color));
@@ -1695,6 +1731,8 @@ interface PopoverWiring {
     ensureRows: () => void;
 }
 
+export const POPOVER_REFLOW_EVENT = "flora-popover-reflow";
+
 function wirePopover({wrapper, pill, popover, color, markerMode, ensureRows}: PopoverWiring): void {
     let hideTimeout: ReturnType<typeof setTimeout> | null = null;
     let pinned = false;
@@ -1712,7 +1750,9 @@ function wirePopover({wrapper, pill, popover, color, markerMode, ensureRows}: Po
         popover.style.display = "flex";
         enterTopLayer(popover);
         pill.setAttribute("aria-expanded", "true");
-
+        place();
+    };
+    const place = () => {
         const gap = 8;
         const margin = 4;
         const pillRect = pill.getBoundingClientRect();
@@ -1754,6 +1794,9 @@ function wirePopover({wrapper, pill, popover, color, markerMode, ensureRows}: Po
         popover.style.right = "auto";
         popover.style.bottom = "auto";
     };
+    popover.addEventListener(POPOVER_REFLOW_EVENT, () => {
+        if (popover.style.display !== "none") place();
+    });
     const hide = () => {
         if (pinned) return;
         hideTimeout = setTimeout(() => {

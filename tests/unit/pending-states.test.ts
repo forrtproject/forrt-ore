@@ -8,6 +8,7 @@ vi.mock("../../src/shared/settings", () => ({
 }));
 
 const mockLookupPubPeer = vi.fn();
+vi.mock("../../src/shared/review-client", () => ({lookupReviewsForDoi: vi.fn(() => new Promise(() => {}))}));
 vi.mock("../../src/shared/pubpeer-api", () => ({
     lookupPubPeerForDoi: (...a: unknown[]) => mockLookupPubPeer(...a),
 }));

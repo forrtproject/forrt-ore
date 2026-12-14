@@ -4,6 +4,7 @@ import {lookupPubPeerForDoi} from "../../src/shared/pubpeer-api";
 import {renderSidePanel} from "../../src/content-general/injector";
 import type {DoiString, LookupState} from "../../src/shared/types";
 import {mockResult, deep} from "../helpers";
+vi.mock("../../src/shared/review-client", () => ({lookupReviewsForDoi: vi.fn(() => new Promise(() => {}))}));
 vi.mock("../../src/shared/pubpeer-api", () => ({lookupPubPeerForDoi: vi.fn()}));
 vi.mock("../../src/shared/settings", () => ({getSettings: vi.fn().mockResolvedValue({email:"test@example.com"})}));
 const doi = "10.1037/pspp0000136" as DoiString;

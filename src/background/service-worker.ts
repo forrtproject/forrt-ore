@@ -10,11 +10,12 @@ import {RET_COUNT_KEY, RET_MAP_KEY, RET_SYNC_TIME_KEY, RR_MAP_KEY, RR_SYNC_TIME_
 import {getSettings} from "@shared/settings";
 import type {DoiString, ReplicationResult, RetractionResponse} from "@shared/types";
 import type {RegisteredReport, RegisteredReportMap} from "@shared/registered-reports";
-import {LookupResponse, RetractionCheckResponse, RegisteredReportCheckResponse, SheetFetchResponse, AugmentResponse, AugmentRequest, PmcResolveResponse, OpenAlexResolveResponse, SemanticScholarResolveResponse, CreateSetResponse, type ScanState} from "@shared/messages";
-import {isLookupRequest, isRetractionCheckRequest, isRegisteredReportCheckRequest, isSheetFetchRequest, isAugmentRequest, isPmcResolveRequest, isOpenAlexResolveRequest, isSemanticScholarResolveRequest, isDebugEntriesRequest, isStashReportRequest, isTakeReportRequest, isCreateSetRequest, isScanStateMessage, isReferenceDataRequest, type TakeReportResponse, type ReferenceDataResponse, type ReferenceDataStatus} from "@shared/messages";
+import {LookupResponse, RetractionCheckResponse, RegisteredReportCheckResponse, SheetFetchResponse, AugmentResponse, AugmentRequest, PmcResolveResponse, OpenAlexResolveResponse, ReviewLookupResponse, SemanticScholarResolveResponse, CreateSetResponse, type ScanState} from "@shared/messages";
+import {isLookupRequest, isRetractionCheckRequest, isRegisteredReportCheckRequest, isSheetFetchRequest, isAugmentRequest, isPmcResolveRequest, isOpenAlexResolveRequest, isReviewLookupRequest, isSemanticScholarResolveRequest, isDebugEntriesRequest, isStashReportRequest, isTakeReportRequest, isCreateSetRequest, isScanStateMessage, isReferenceDataRequest, type TakeReportResponse, type ReferenceDataResponse, type ReferenceDataStatus} from "@shared/messages";
 import {augmentDOIsDetailed, currentOpenAlexTitleLimit, type AugmentSource} from "@shared/doi-augment";
 import {resolvePmcIds, type NcbiIdType} from "@shared/pmc-resolve";
 import {resolveOpenAlexIds} from "@shared/openalex-resolve";
+import {lookupReviewsForDois} from "@shared/review-links";
 import {resolveSemanticScholarIds} from "@shared/semanticscholar-resolve";
 import {appendDebugEntries, installDebugLogStore, MAX_LOG_ENTRIES} from "@shared/debug-log";
 import {debugError, debugLog, debugWarn, isDebugEnabledAsync, isTestingBuild, type DebugLogEntry, type RuntimeErrorInfo} from "@shared/debug";
@@ -488,6 +489,19 @@ chrome.runtime.onMessage.addListener(
             return true;
         }
 
+        if (isReviewLookupRequest(message)) {
+            run(signal => handleReviewLookup(message.dois as DoiString[], signal))
+                .then(sendResponse)
+                .catch(() =>
+                    sendResponse({
+                        type: "FLORA_REVIEWS_RESULT",
+                        results: {},
+                        failed: true,
+                    } satisfies ReviewLookupResponse)
+                );
+            return true;
+        }
+
         if (isSemanticScholarResolveRequest(message)) {
             run(signal => handleSemanticScholarResolve(message.ids, signal))
                 .then(sendResponse)
@@ -645,6 +659,12 @@ async function handleOpenAlexResolve(ids: string[], signal?: AbortSignal): Promi
     const results: Record<string, string | null> = {};
     for (const [id, doi] of await resolveOpenAlexIds(ids, signal)) results[id] = doi;
     return {type: "FLORA_OPENALEX_RESOLVE_RESULT", results};
+}
+
+async function handleReviewLookup(dois: DoiString[], signal?: AbortSignal): Promise<ReviewLookupResponse> {
+    const results: ReviewLookupResponse["results"] = {};
+    for (const [doi, summary] of await lookupReviewsForDois(dois, signal)) results[doi] = summary;
+    return {type: "FLORA_REVIEWS_RESULT", results};
 }
 
 async function handleSemanticScholarResolve(ids: string[], signal?: AbortSignal): Promise<SemanticScholarResolveResponse> {

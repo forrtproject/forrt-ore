@@ -29,6 +29,7 @@ export interface FloraSettings {
   refreshDataOnStartup: boolean;
   /** Opted in to attaching a screenshot of the page to issue reports. */
   attachScreenshot: boolean;
+  reviewLinks: boolean;
 }
 
 /** Floor for a non-zero cache budget, so a sweep can never squeeze out the
@@ -50,6 +51,7 @@ const DEFAULTS: FloraSettings = {
   offerLogCopyAfterPass: false,
   refreshDataOnStartup: false,
   attachScreenshot: false,
+  reviewLinks: true,
 };
 
 let cachedSettings: FloraSettings | null = null;
@@ -86,18 +88,25 @@ export async function getSettings(): Promise<FloraSettings> {
   }
 }
 
+let saving: Promise<void> = Promise.resolve();
+
 /** Persist settings (merges with existing). */
-export async function saveSettings(
+export function saveSettings(
   partial: Partial<FloraSettings>
 ): Promise<void> {
-  const current = await getSettings();
-  cachedSettings = { ...current, ...partial };
-  await chrome.storage.sync.set({ [STORAGE_KEY]: cachedSettings });
+  const save = saving.then(async () => {
+    const next = { ...(await getSettings()), ...partial };
+    await chrome.storage.sync.set({ [STORAGE_KEY]: next });
+    cachedSettings = next;
+  });
+  saving = save.catch((err) => debugError("Saving settings failed —", err));
+  return save;
 }
 
 /** Test-only: drop the cached settings so the next read hits storage again. */
 export function _resetSettingsCacheForTesting(): void {
   cachedSettings = null;
+  saving = Promise.resolve();
 }
 
 /** Returns true if the user has completed initial setup (email provided). */

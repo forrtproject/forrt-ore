@@ -26,6 +26,11 @@ vi.mock("../../src/shared/pmc-resolve", () => ({
     resolvePmcIds: (...args: unknown[]) => mockResolvePmcIds(...args),
 }));
 
+const mockLookupReviewsForDois = vi.fn();
+vi.mock("../../src/shared/review-links", () => ({
+    lookupReviewsForDois: (...args: unknown[]) => mockLookupReviewsForDois(...args),
+}));
+
 // Mock settings
 vi.mock("../../src/shared/settings", async importOriginal => ({
     ...await importOriginal<typeof import("../../src/shared/settings")>(),
@@ -114,6 +119,7 @@ describe("service-worker", () => {
         cacheSetError = null;
         mockLookupDOIs.mockReset();
         mockResolvePmcIds.mockReset();
+        mockLookupReviewsForDois.mockReset();
         mockStorageSync.mockClear();
         mockRegisteredReportsSync.mockReset().mockResolvedValue(true);
         (chrome.storage.local.get as ReturnType<typeof vi.fn>).mockResolvedValue({});
@@ -898,6 +904,28 @@ describe("service-worker", () => {
 
             const response = await sendPmcResolve(["PMC12638941"]);
             expect(response.results).toEqual({});
+        });
+    });
+
+    describe("review lookup", () => {
+        const sendReviews = (dois: string[]) => new Promise<{type: string; results: Record<string, unknown>; failed?: boolean}>((resolve) => {
+            messageHandler({type: "FLORA_REVIEWS", dois}, {}, resolve as (r: unknown) => void);
+        });
+
+        it("answers with the review summaries keyed by DOI", async () => {
+            const summary = {reviews: [{source: "prereview", url: "https://example.org/r"}], incomplete: false};
+            mockLookupReviewsForDois.mockResolvedValue(new Map([[doi("10.1234/a"), summary]]));
+
+            const response = await sendReviews(["10.1234/a"]);
+
+            expect(mockLookupReviewsForDois).toHaveBeenCalledWith(["10.1234/a"], expect.any(AbortSignal));
+            expect(response).toEqual({type: "FLORA_REVIEWS_RESULT", results: {"10.1234/a": summary}});
+        });
+
+        it("reports failure when the lookup throws", async () => {
+            mockLookupReviewsForDois.mockRejectedValue(new Error("offline"));
+
+            expect(await sendReviews(["10.1234/a"])).toEqual({type: "FLORA_REVIEWS_RESULT", results: {}, failed: true});
         });
     });
 
