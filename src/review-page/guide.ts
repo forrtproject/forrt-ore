@@ -5,7 +5,7 @@ interface ThreadComment {
   user: { login: string; html_url: string };
 }
 
-const ISSUE_API = "https://api.github.com/repos/forrtproject/chromium-extension/issues/295";
+const ISSUE_API = "https://api.github.com/repos/forrtproject/forrt-ore/issues/295";
 const POLL_MS = 120_000;
 const section = document.getElementById("guide") as HTMLElement;
 const q = <T extends HTMLElement>(sel: string): T => section.querySelector(sel) as T;

@@ -4,9 +4,9 @@ compatibility_date = "2026-11-01"
 
 [vars]
 ALLOWED_ORIGINS = "https://staging.forrt.org,https://forrt.org"
-GITHUB_REPO = "forrtproject/chromium-extension"
+GITHUB_REPO = "forrtproject/forrt-ore"
 GITHUB_ISSUE = "295"
-REVIEW_PAGE_URL = "https://staging.forrt.org/chromium-extension/translate/"
+REVIEW_PAGE_URL = "https://staging.forrt.org/forrt-ore/translate/"
 
 [[kv_namespaces]]
 binding = "CONTACTS"

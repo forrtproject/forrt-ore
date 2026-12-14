@@ -1,7 +1,7 @@
 # Translation feedback relay
 
 Cloudflare Worker behind the translation review page,
-https://staging.forrt.org/chromium-extension/translate/ (`docs/translate/`, built from
+https://staging.forrt.org/forrt-ore/translate/ (`docs/translate/`, built from
 `src/review-page/`). It lets reviewers without a GitHub account take part and
 posts on issue #295 as the `ore-translation-feedback` GitHub App.
 
@@ -44,7 +44,7 @@ To delete someone's details on request:
 ## Setup (already done; for a fresh account)
 
 1. **GitHub App** (owner of forrtproject): Issues read and write only, webhook
-   off, installed only on `chromium-extension`. Store its ID and private key
+   off, installed only on `forrt-ore`. Store its ID and private key
    with `npx wrangler secret put GITHUB_APP_ID` and
    `npx wrangler secret put GITHUB_APP_PRIVATE_KEY < key.pem`, then delete the `.pem`.
 2. **Turnstile** widget for `staging.forrt.org` and `forrt.org`, managed mode. Put its secret in

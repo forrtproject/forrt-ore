@@ -20,9 +20,9 @@ const pkcs8 = privateKey.export({ type: "pkcs8", format: "pem" }).toString();
 
 const env: Env = {
   ALLOWED_ORIGINS: "https://forrt.org",
-  GITHUB_REPO: "forrtproject/chromium-extension",
+  GITHUB_REPO: "forrtproject/forrt-ore",
   GITHUB_ISSUE: "295",
-  REVIEW_PAGE_URL: "https://forrt.org/chromium-extension/translate/",
+  REVIEW_PAGE_URL: "https://forrt.org/forrt-ore/translate/",
   GITHUB_APP_ID: "123",
   GITHUB_APP_PRIVATE_KEY: pkcs1,
   TURNSTILE_SECRET: "secret",
@@ -66,7 +66,7 @@ describe("translation feedback worker", () => {
     expect(body).toContain("Portuguese (Portugal) (`pt-PT`)");
     expect(body).toContain("\\*\\*Maria\\*\\* @​x");
     expect(body).toContain("> line one\n> line two");
-    expect(body).toContain("https://forrt.org/chromium-extension/translate/?lang=pt-PT");
+    expect(body).toContain("https://forrt.org/forrt-ore/translate/?lang=pt-PT");
   });
 
   it("signs a GitHub App JWT from PKCS#1 and PKCS#8 keys", async () => {
@@ -151,7 +151,7 @@ describe("translation feedback worker", () => {
       if (url.endsWith("/installation")) return Response.json({ id: 42 });
       if (url.includes("/access_tokens")) return Response.json({ token: "ghs_z", expires_at: new Date(Date.now() + 3600e3).toISOString() });
       if (url.endsWith("/issues/comments/55") && !init?.method) {
-        return Response.json({ body: section, issue_url: "https://api.github.com/repos/forrtproject/chromium-extension/issues/295" });
+        return Response.json({ body: section, issue_url: "https://api.github.com/repos/forrtproject/forrt-ore/issues/295" });
       }
       if (url.endsWith("/issues/comments/55")) return Response.json({});
       if (url.endsWith("/issues/295/comments")) return Response.json({ id: 778, html_url: "https://github.com/c/2" }, { status: 201 });
@@ -171,7 +171,7 @@ describe("translation feedback worker", () => {
       if (url.includes("turnstile")) return Response.json({ success: true });
       if (url.endsWith("/installation")) return Response.json({ id: 42 });
       if (url.includes("/access_tokens")) return Response.json({ token: "ghs_w", expires_at: new Date(Date.now() + 3600e3).toISOString() });
-      if (url.endsWith("/issues/comments/56")) return Response.json({ body: "## French (`fr`)\n- [ ] A", issue_url: "https://api.github.com/repos/forrtproject/chromium-extension/issues/295" });
+      if (url.endsWith("/issues/comments/56")) return Response.json({ body: "## French (`fr`)\n- [ ] A", issue_url: "https://api.github.com/repos/forrtproject/forrt-ore/issues/295" });
       return new Response("", { status: 500 });
     }));
     const res = await worker.fetch(post({ ...valid, confirm: { commentId: 56, items: [0] } }), env);
