@@ -199,6 +199,11 @@ const SEGMENT_PENDING_ATTR = "data-flora-pending";
 const SEGMENT_DIVIDER_ATTR = "data-flora-segment-divider";
 const SEGMENT_STRIP_ATTR = "data-flora-segments";
 const SEGMENT_ACCENT_ATTR = "data-flora-accent";
+const MORE_SEGMENT_ATTR = "data-flora-more-segment";
+const MORE_FG_VAR = "--flora-more-fg";
+const MORE_BG_VAR = "--flora-more-bg";
+const MORE_FAINT = "#f9f0f4";
+const DARK_MORE_BG = "rgba(255,255,255,0.14)";
 
 const TOP_LAYER = typeof HTMLElement !== "undefined" && "showPopover" in HTMLElement.prototype;
 
@@ -327,14 +332,14 @@ function refreshSegmentStrip(strip: HTMLElement): void {
         const prev = i > 0 ? segments[i - 1].hasAttribute(SEGMENT_PRESENT_ATTR) : null;
         const next = i < segments.length - 1 ? segments[i + 1].hasAttribute(SEGMENT_PRESENT_ATTR) : null;
 
-        const start = i === 0 ? "9999px" : present && prev === false ? "4px" : "0";
+        const start = i === 0 ? "9999px" : seg.hasAttribute(MORE_SEGMENT_ATTR) || present && prev === false ? "4px" : "0";
         const end = i === segments.length - 1 ? "9999px" : present && next === false ? "4px" : "0";
         seg.style.setProperty("border-start-start-radius", start);
         seg.style.setProperty("border-end-start-radius", start);
         seg.style.setProperty("border-start-end-radius", end);
         seg.style.setProperty("border-end-end-radius", end);
 
-        const gap = prev === null ? "0" : prev !== present ? "3px" : present ? "0" : "2px";
+        const gap = prev === null ? "0" : seg.hasAttribute(MORE_SEGMENT_ATTR) || prev !== present ? "3px" : present ? "0" : "2px";
         seg.style.setProperty("margin-inline-start", gap, "important");
 
         if (present && prev) strip.insertBefore(makeDivider(), seg);
@@ -376,6 +381,37 @@ function applyMarkerScale(strip: HTMLElement): void {
         label.style.setProperty("opacity", show ? "1" : "0");
         label.style.setProperty("transition", "max-width 0.18s ease, opacity 0.18s ease");
     }
+}
+
+function buildMoreSegment(findings: readonly string[], color: string): HTMLElement {
+    const el = document.createElement("span");
+    el.setAttribute(SEGMENT_ATTR, "");
+    el.setAttribute(MORE_SEGMENT_ATTR, "");
+    el.setAttribute("aria-hidden", "true");
+    el.title = moreFindingsPhrase(findings);
+    el.textContent = `+${findings.length}`;
+    el.style.cssText = `
+    display:inline-flex;align-items:center;flex-shrink:0;
+    padding:3px 8px;white-space:nowrap;line-height:1;
+    font-size:10.5px;font-weight:700;letter-spacing:0.02em;font-variant-numeric:tabular-nums;
+    color:var(${MORE_FG_VAR}, ${color});
+    background:var(${MORE_BG_VAR}, ${MORE_FAINT});
+    text-decoration:none;
+  `;
+    return shieldFromPageCss(el);
+}
+
+function moreFindingsPhrase(findings: readonly string[]): string {
+    const n = findings.length;
+    return `${n} more ${n === 1 ? "finding" : "findings"} in details: ${findings.join(", ")}`;
+}
+
+function popoverOnlyFindings(lookups: IndicatorLookups): string[] {
+    const found: string[] = [];
+    const {reviews, registeredReport} = lookups;
+    if (typeof reviews === "object" && !reviews.disabled && reviews.reviews.length > 0) found.push("peer reviews");
+    if (registeredReport && typeof registeredReport === "object") found.push("Registered Report");
+    return found;
 }
 
 function buildDoiSegment(isAugmented: boolean, provenanceLabel?: string, color = "#853953", stackPosition?: string): HTMLElement {
@@ -1117,10 +1153,12 @@ interface IndicatorLookups {
     pubpeer: PubPeerState;
     pubpeerRetryAfterMs: number | null;
     reviews: ReviewState;
+    registeredReport: RegisteredReportState;
     retryOa(): void;
     retryPubPeer(): void;
     retryReviews(): void;
-    startReviews(): void;
+    retryRegisteredReport(): void;
+    startExtras(): void;
     /** Called after every change to either lookup. */
     subscribe(listener: () => void): void;
 }
@@ -1143,12 +1181,13 @@ function startIndicatorLookups(
     // The page notice's Retry may be pressed again while these are still running.
     const retryOaOnce = () => { if (lookups.oa !== "pending") lookups.retryOa(); };
     const retryPubPeerOnce = () => { if (lookups.pubpeer !== "pending") lookups.retryPubPeer(); };
-    let reviewsStarted = false;
+    let extrasStarted = false;
     const lookups: IndicatorLookups = {
         oa: oaStatus ? "pending" : null,
         pubpeer: "pending",
         pubpeerRetryAfterMs: null,
         reviews: "pending",
+        registeredReport: "pending",
         retryOa: () => {
             lookups.oa = "pending";
             changed();
@@ -1180,10 +1219,21 @@ function startIndicatorLookups(
                 changed();
             });
         },
-        startReviews: () => {
-            if (reviewsStarted) return;
-            reviewsStarted = true;
+        retryRegisteredReport: () => {
+            lookups.registeredReport = "pending";
+            changed();
+            void lookupRegisteredReport(doi)
+                .catch((): RegisteredReportState => "unavailable")
+                .then((state) => {
+                    lookups.registeredReport = state;
+                    changed();
+                });
+        },
+        startExtras: () => {
+            if (extrasStarted) return;
+            extrasStarted = true;
             lookups.retryReviews();
+            lookups.retryRegisteredReport();
         },
         subscribe: (listener) => { listeners.push(listener); },
     };
@@ -1251,7 +1301,7 @@ function buildIndicatorRows(opts: IndicatorRowsOptions): HTMLElement {
     let shownOa = lookups.oa;
     let shownPubPeer = lookups.pubpeer;
     let shownRetryAfterMs = lookups.pubpeerRetryAfterMs;
-    lookups.startReviews();
+    lookups.startExtras();
     const buildReviews = (): HTMLElement =>
         buildReviewRow(lookups.reviews, opts.doi, compact, lookups.reviews === "pending" ? undefined : lookups.retryReviews);
     let reviewsRow = buildReviews();
@@ -1285,23 +1335,18 @@ function buildIndicatorRows(opts: IndicatorRowsOptions): HTMLElement {
         opts.doi, opts.replicationsCount, opts.reproductionsCount
     ), compact));
 
-    let rrRow = buildRegisteredReportRow("pending", compact);
+    const buildRegisteredReport = (): HTMLElement =>
+        buildRegisteredReportRow(lookups.registeredReport, compact, lookups.retryRegisteredReport);
+    let rrRow = buildRegisteredReport();
+    let shownRegisteredReport = lookups.registeredReport;
     rows.appendChild(rrRow);
-    const showRegisteredReport = (state: RegisteredReportState): void => {
-        const next = shieldFromPageCss(buildRegisteredReportRow(state, compact, retryRegisteredReport));
+    lookups.subscribe(() => {
+        if (lookups.registeredReport === shownRegisteredReport) return;
+        shownRegisteredReport = lookups.registeredReport;
+        const next = shieldFromPageCss(buildRegisteredReport());
         replaceIndicatorRow(rrRow, next);
         rrRow = next;
-    };
-    const loadRegisteredReport = (): void => {
-        void lookupRegisteredReport(opts.doi)
-            .catch((): RegisteredReportState => "unavailable")
-            .then(showRegisteredReport);
-    };
-    const retryRegisteredReport = (): void => {
-        showRegisteredReport("pending");
-        loadRegisteredReport();
-    };
-    loadRegisteredReport();
+    });
 
     if (opts.retraction) rows.appendChild(buildNoticeRow(opts.retraction, compact));
     return shieldFromPageCss(rows);
@@ -1319,6 +1364,7 @@ function pillAriaLabel(
     retraction: RetractionResponse | null,
     replications: number | null,
     reproductions: number | null,
+    moreFindings: readonly string[] = [],
 ): string {
     const parts: string[] = [];
     if (retraction) {
@@ -1327,7 +1373,8 @@ function pillAriaLabel(
     const studies = (replications ?? 0) + (reproductions ?? 0);
     if (studies > 0) parts.push(`${studies} replication or reproduction ${studies === 1 ? "study" : "studies"}`);
     const summary = parts.length > 0 ? parts.join(", ") : "no flags yet";
-    return `Open research details for ${doi}: ${summary}. Press Enter for more.`;
+    const more = moreFindings.length > 0 ? ` ${moreFindingsPhrase(moreFindings)}.` : "";
+    return `Open research details for ${doi}: ${summary}.${more} Press Enter for more.`;
 }
 
 const markerUpdates = new WeakMap<HTMLElement, (state: LookupState | undefined, notice: RetractionResponse | null) => void>();
@@ -1407,6 +1454,7 @@ function deferredOa(
 interface StackSlot {
     rowsHost: HTMLElement;
     position: string;
+    onFindings(found: readonly string[]): void;
 }
 
 const rowsHosts = new WeakMap<HTMLElement, HTMLElement>();
@@ -1551,6 +1599,7 @@ function buildIndicatorPill(options: IndicatorPillOptions, slot?: StackSlot): HT
     let markerNotice = retraction;
     let markerComments = initialFeedback?.total_comments ?? 0;
     let markerAnswered: PubPeerAnswered = pubPeerAnswered(lookups.pubpeer);
+    let moreFindings: string[] = [];
     const refreshMarker = () => {
         if (!markerMode) return;
         const pending = markerAnswered === "pending" || markerState === "loading" || markerState === undefined && !markerStudies;
@@ -1566,7 +1615,8 @@ function buildIndicatorPill(options: IndicatorPillOptions, slot?: StackSlot): HT
             markerStudies ? `${markerStudies} linked ${markerStudies === 1 ? "study" : "studies"} in the FLoRA Replication Atlas` : "",
             markerComments ? `${markerComments} PubPeer comments` : "",
             unavailable ? "Some checks unavailable" : pending ? "Checks in progress" : "",
-            status === "empty" ? "No replication evidence or PubPeer comments found" : ""].filter(Boolean).join(". ");
+            status === "empty" ? "No replication evidence or PubPeer comments found" : "",
+            moreFindings.length > 0 ? moreFindingsPhrase(moreFindings) : ""].filter(Boolean).join(". ");
         pill.title = `${summary}. Open paper details`;
         pill.setAttribute("aria-label", `${doi}: ${pill.title}`);
     };
@@ -1594,9 +1644,10 @@ function buildIndicatorPill(options: IndicatorPillOptions, slot?: StackSlot): HT
             if (theme.dark) {
                 pill.style.setProperty(ABSENT_TEXT_VAR, DARK_ABSENT_TEXT);
                 pill.style.setProperty(ABSENT_STRIKE_VAR, DARK_ABSENT_STRIKE);
+                pill.style.setProperty(MORE_FG_VAR, "#fff");
+                pill.style.setProperty(MORE_BG_VAR, DARK_MORE_BG);
             } else {
-                pill.style.removeProperty(ABSENT_TEXT_VAR);
-                pill.style.removeProperty(ABSENT_STRIKE_VAR);
+                for (const prop of [ABSENT_TEXT_VAR, ABSENT_STRIKE_VAR, MORE_FG_VAR, MORE_BG_VAR]) pill.style.removeProperty(prop);
             }
             restingBorder = theme.dark ? DARK_BORDER : `${color}${BORDER_ALPHA}`;
             hoverBorder = theme.dark ? DARK_BORDER_HOVER : `${color}${ABSENT_ALPHA}`;
@@ -1610,6 +1661,16 @@ function buildIndicatorPill(options: IndicatorPillOptions, slot?: StackSlot): HT
     let faceOa = lookups.oa;
     let facePubPeer = lookups.pubpeer;
     lookups.subscribe(() => {
+        const found = popoverOnlyFindings(lookups);
+        if (found.join() !== moreFindings.join()) {
+            moreFindings = found;
+            pill.querySelector(`[${MORE_SEGMENT_ATTR}]`)?.remove();
+            if (found.length > 0) pill.appendChild(buildMoreSegment(found, color));
+            if (slot) slot.onFindings(found);
+            else if (markerMode) refreshMarker();
+            else pill.setAttribute("aria-label", pillAriaLabel(doi, retraction, replicationsCount, reproductionsCount, found));
+            refreshSegmentStrip(pill);
+        }
         if (lookups.oa !== faceOa) {
             faceOa = lookups.oa;
             const resolved = buildOaSegment(lookups.oa, color);
@@ -1654,7 +1715,10 @@ function buildIndicatorPill(options: IndicatorPillOptions, slot?: StackSlot): HT
         for (const attr of ["role", "tabindex", "aria-haspopup", "aria-expanded", "aria-label"]) pill.removeAttribute(attr);
         pill.style.cursor = "inherit";
     }
-    if (typeof options.oaStatus === "function") whenNearViewport(pill, startOa);
+    whenNearViewport(pill, () => {
+        startOa();
+        lookups.startExtras();
+    });
     return shieldFromPageCss(wrapper);
 }
 
@@ -1923,8 +1987,14 @@ export function createStackedIndicatorPill(papers: IndicatorPillOptions[]): HTML
     face.setAttribute("tabindex", "0");
     face.setAttribute("aria-haspopup", "dialog");
     face.setAttribute("aria-expanded", "false");
-    face.setAttribute("aria-label",
-        `${total} papers in this reference: ${papers.map((p) => p.doi).join(", ")}. Press Enter for details.`);
+    const findingsByPaper: (readonly string[])[] = papers.map(() => []);
+    const labelFace = (): void => {
+        const findings = papers.flatMap((p, i) =>
+            findingsByPaper[i].length > 0 ? [` ${p.doi}: ${moreFindingsPhrase(findingsByPaper[i])}.`] : []);
+        face.setAttribute("aria-label",
+            `${total} papers in this reference: ${papers.map((p) => p.doi).join(", ")}.${findings.join("")} Press Enter for details.`);
+    };
+    labelFace();
     face.style.cssText = "display:inline-block;line-height:0;cursor:pointer;border-radius:9999px;";
 
     const popover = createPopover(color, `Open research details for ${total} papers`);
@@ -1959,7 +2029,14 @@ export function createStackedIndicatorPill(papers: IndicatorPillOptions[]): HTML
             "flex:0 0 100%;min-width:0;box-sizing:border-box;padding:8px;scroll-snap-align:start;display:flex;flex-direction:column;";
         track.appendChild(slide);
         slides.push(slide);
-        const pill = buildIndicatorPill({...paper, presentation: "pill"}, {rowsHost: slide, position: `${i + 1}/${total}`});
+        const pill = buildIndicatorPill({...paper, presentation: "pill"}, {
+            rowsHost: slide,
+            position: `${i + 1}/${total}`,
+            onFindings: (found) => {
+                findingsByPaper[i] = found;
+                labelFace();
+            },
+        });
         pill.style.setProperty("top", "0");
         pill.style.setProperty("margin-inline-start", "0", "important");
         face.appendChild(pill);
@@ -2163,7 +2240,7 @@ export function updateIndicatorPillBadges(
             if (strip && retraction) {
                 const next = buildNoticeSegment(retraction, accent);
                 if (noticeSegment) noticeSegment.replaceWith(next);
-                else strip.appendChild(next);
+                else strip.insertBefore(next, strip.querySelector(`[${MORE_SEGMENT_ATTR}]`));
             } else noticeSegment?.remove();
             if (strip) refreshSegmentStrip(strip);
         }

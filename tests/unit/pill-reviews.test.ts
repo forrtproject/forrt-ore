@@ -221,20 +221,6 @@ describe("the Peer reviews row", () => {
 });
 
 describe("the reviews lookup in the card", () => {
-    it("waits for a pill's card to open before looking reviews up", async () => {
-        const pill = createIndicatorPill({doi: DOI});
-        document.body.appendChild(pill);
-        await new Promise((resolve) => setTimeout(resolve, 0));
-        expect(reviews.lookup).not.toHaveBeenCalled();
-
-        const face = deep(pill).querySelector<HTMLElement>("[role=button]")!;
-        face.click();
-        expect(reviews.lookup).toHaveBeenCalledOnce();
-        face.click();
-        face.click();
-        expect(reviews.lookup).toHaveBeenCalledOnce();
-    });
-
     it("looks reviews up straight away in an always-open panel", () => {
         createIndicatorPanel({doi: DOI});
         expect(reviews.lookup).toHaveBeenCalledOnce();
