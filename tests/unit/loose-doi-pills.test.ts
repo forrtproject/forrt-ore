@@ -371,6 +371,15 @@ describe("DOIs mentioned only in page chrome", () => {
         expect((rowOf() as HTMLElement).style.getPropertyValue("padding-inline-start")).toBe("335px");
     });
 
+    it("measures the inset from the edge the row's own direction starts at, not the nav bar's", () => {
+        document.body.innerHTML = `<div id="top" style="display:flex;direction:rtl"><nav>${link}</nav></div><div style="display:grid"><canvas></canvas></div>`;
+        const top = document.getElementById("top")!;
+        vi.spyOn(top, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 1200, 50));
+        vi.spyOn(top.querySelector("a")!, "getBoundingClientRect").mockReturnValue(new DOMRect(335, 10, 80, 20));
+        run(new Map([[LOOSE, "other"]]));
+        expect((rowOf() as HTMLElement).style.getPropertyValue("padding-inline-start")).toBe("335px");
+    });
+
     it("keeps the visible nav fallback over a hidden mention in the content", () => {
         document.body.innerHTML = `<nav>${link}</nav><main><h1>T</h1><div id="tab" hidden><p id="cite">Cite ${LOOSE}.</p></div></main>`;
         run(new Map([[LOOSE, "other"]]));

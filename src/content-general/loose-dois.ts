@@ -134,7 +134,7 @@ function chromeContentInset(chrome: Element, row: Element): number {
     for (const el of chrome.querySelectorAll(CHROME_CONTENT)) {
         const r = el.getBoundingClientRect();
         if (r.width === 0) continue;
-        return Math.max(0, getComputedStyle(row).direction === "rtl" ? box.right - r.right : r.left - box.left);
+        return Math.max(0, getComputedStyle(row.parentElement ?? row).direction === "rtl" ? box.right - r.right : r.left - box.left);
     }
     return 0;
 }
