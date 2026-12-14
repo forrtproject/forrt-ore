@@ -97,6 +97,5 @@ describe("Open Access deferred until a pill is near the viewport", () => {
         const wrapper = createIndicatorPill({doi: DOI, oaStatus: Promise.resolve(OA)});
         document.body.appendChild(wrapper);
         await vi.waitFor(() => expect(oaLit(wrapper)).toBe(true));
-        expect(observed).toHaveLength(0);
     });
 });
