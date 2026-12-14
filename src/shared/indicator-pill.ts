@@ -1454,6 +1454,7 @@ function deferredOa(
 interface StackSlot {
     rowsHost: HTMLElement;
     position: string;
+    onFindings(found: readonly string[]): void;
 }
 
 const rowsHosts = new WeakMap<HTMLElement, HTMLElement>();
@@ -1665,7 +1666,8 @@ function buildIndicatorPill(options: IndicatorPillOptions, slot?: StackSlot): HT
             moreFindings = found;
             pill.querySelector(`[${MORE_SEGMENT_ATTR}]`)?.remove();
             if (found.length > 0) pill.appendChild(buildMoreSegment(found, color));
-            if (markerMode) refreshMarker();
+            if (slot) slot.onFindings(found);
+            else if (markerMode) refreshMarker();
             else pill.setAttribute("aria-label", pillAriaLabel(doi, retraction, replicationsCount, reproductionsCount, found));
             refreshSegmentStrip(pill);
         }
@@ -1985,8 +1987,14 @@ export function createStackedIndicatorPill(papers: IndicatorPillOptions[]): HTML
     face.setAttribute("tabindex", "0");
     face.setAttribute("aria-haspopup", "dialog");
     face.setAttribute("aria-expanded", "false");
-    face.setAttribute("aria-label",
-        `${total} papers in this reference: ${papers.map((p) => p.doi).join(", ")}. Press Enter for details.`);
+    const findingsByPaper: (readonly string[])[] = papers.map(() => []);
+    const labelFace = (): void => {
+        const findings = papers.flatMap((p, i) =>
+            findingsByPaper[i].length > 0 ? [` ${p.doi}: ${moreFindingsPhrase(findingsByPaper[i])}.`] : []);
+        face.setAttribute("aria-label",
+            `${total} papers in this reference: ${papers.map((p) => p.doi).join(", ")}.${findings.join("")} Press Enter for details.`);
+    };
+    labelFace();
     face.style.cssText = "display:inline-block;line-height:0;cursor:pointer;border-radius:9999px;";
 
     const popover = createPopover(color, `Open research details for ${total} papers`);
@@ -2021,7 +2029,14 @@ export function createStackedIndicatorPill(papers: IndicatorPillOptions[]): HTML
             "flex:0 0 100%;min-width:0;box-sizing:border-box;padding:8px;scroll-snap-align:start;display:flex;flex-direction:column;";
         track.appendChild(slide);
         slides.push(slide);
-        const pill = buildIndicatorPill({...paper, presentation: "pill"}, {rowsHost: slide, position: `${i + 1}/${total}`});
+        const pill = buildIndicatorPill({...paper, presentation: "pill"}, {
+            rowsHost: slide,
+            position: `${i + 1}/${total}`,
+            onFindings: (found) => {
+                findingsByPaper[i] = found;
+                labelFace();
+            },
+        });
         pill.style.setProperty("top", "0");
         pill.style.setProperty("margin-inline-start", "0", "important");
         face.appendChild(pill);

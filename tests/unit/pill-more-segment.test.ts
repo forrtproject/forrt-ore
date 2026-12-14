@@ -144,3 +144,21 @@ describe("the +N segment", () => {
         expect(face(wrapper).lastElementChild).toBe(more(wrapper));
     });
 });
+
+describe("a stack of papers in one reference", () => {
+    const OTHER = "10.1234/other" as DoiString;
+
+    it("names the findings on the stack button, keeping its DOI list, and not on the inner pills", async () => {
+        mocks.rr.mockImplementation(async (doi: DoiString) => doi === OTHER ? REPORT : null);
+        const {createStackedIndicatorPill} = await import("../../src/shared/indicator-pill");
+        const wrapper = createStackedIndicatorPill([{doi: DOI}, {doi: OTHER}]);
+        document.body.appendChild(wrapper);
+        const button = wrapper.querySelector<HTMLElement>("[role=button]")!;
+        for (const strip of wrapper.querySelectorAll<HTMLElement>("[data-flora-segments]")) fire(strip);
+        await vi.waitFor(() => expect(button.getAttribute("aria-label")).toContain("Registered Report"));
+
+        expect(button.getAttribute("aria-label")).toBe(
+            `2 papers in this reference: ${DOI}, ${OTHER}. ${OTHER}: 1 more finding in details: Registered Report. Press Enter for details.`);
+        for (const strip of wrapper.querySelectorAll("[data-flora-segments]")) expect(strip.hasAttribute("aria-label")).toBe(false);
+    });
+});
