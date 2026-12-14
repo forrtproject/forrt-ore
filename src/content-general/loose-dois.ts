@@ -11,6 +11,7 @@ import {isComponentDoi, type DoiOccurrence} from "@shared/doi-extractor";
 import type {DoiContext, DoiString, LookupState} from "@shared/types";
 
 export const LOOSE_PILL_ATTR = "data-flora-loose-pill";
+const PUBLISHED_VERSION_NOTE = "#pub_link.pub_jnl";
 
 const pilled = new Set<DoiString>();
 
@@ -191,6 +192,7 @@ export function injectLooseDoiPills({occurrences, context, pageState, noticed, p
         if (occ.doi === primary || isPrefixOfPrimary(occ.doi, primary)) continue;
         // A figure/table DOI of this article is not a separate paper to check.
         if (isComponentDoi(occ.doi, primary)) continue;
+        if (occ.source.closest(PUBLISHED_VERSION_NOTE)) continue;
 
         const best = chosen.get(occ.doi);
         if (best?.rank === 2) continue;

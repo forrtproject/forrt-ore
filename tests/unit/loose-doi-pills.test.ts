@@ -191,6 +191,13 @@ describe("a mention that is a prefix of the primary DOI", () => {
     it("does not skip a DOI that merely shares leading characters", () => {
         expect(runWithPrimary("10.1234/abc" as DoiString, "10.1234/abcd" as DoiString)).toBe(1);
     });
+
+    it("skips the journal version in a medRxiv or bioRxiv Now published in note", () => {
+        const published = "10.1038/s41562-024-01841-8";
+        document.body.innerHTML = `<div id="pub_link" class="pub_jnl">Now published in <i>Nature Human Behaviour</i> doi: `
+            + `<a href="https://doi.org/${published}" target="_blank">${published}</a></div>`;
+        expect(run(new Map([[published as DoiString, "other"]]))).toBe(0);
+    });
 });
 
 describe("related-works widgets", () => {
