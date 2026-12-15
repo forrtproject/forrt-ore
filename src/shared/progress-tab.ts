@@ -216,7 +216,7 @@ function pulse(tab: HTMLElement): void {
 }
 
 function markClear(tab: HTMLElement, dois: string[], standaloneTab: boolean): void {
-    if (isTabBusy(tab)) return;
+    if (isTabBusy(tab) || tab.hasAttribute("data-flora-tab-finding")) return;
     if (!followingVerdicts) {
         followingVerdicts = true;
         onPubPeerVerdict(refreshClearText);
@@ -300,6 +300,11 @@ export function withdrawNothingFound(): void {
     const tab = standalone();
     if (tab?.hasAttribute("data-flora-tab-done")) tab.remove();
     if (panelTab) unmarkClear(panelTab);
+}
+
+export function markTabFinding(tab: HTMLElement): void {
+    tab.setAttribute("data-flora-tab-finding", "");
+    unmarkClear(tab);
 }
 
 export function finishTabProgress(): void {
