@@ -76,6 +76,12 @@ const configs: esbuild.BuildOptions[] = [
     entryPoints: ["src/report-page/index.ts"],
     outfile: "docs/report.js",
   },
+  {
+    ...sharedOptions,
+    entryPoints: ["src/demo/index.ts"],
+    outfile: "docs/demo.js",
+    define: { __ORE_TESTING_BUILD__: "false" },
+  },
 ];
 
 function copyStaticAssets() {

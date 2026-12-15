@@ -33,13 +33,13 @@ const OUT_DIR = path.join(REPO_ROOT, "docs", "img");
 /** Walkthrough step index -> screenshot file name; null for prose-only steps. */
 const WALKTHROUGH_STEPS: (string | null)[] = [
   null, // welcome
-  "scholar-confirmed-doi",
-  "scholar-unconfirmed-doi",
+  "scholar-results",
   "pills-and-side-tab",
   "pill-icons",
   "retractions-and-concerns",
   "meta-report-panel",
   "spreadsheet-detection",
+  null,
   null, // closing
 ];
 

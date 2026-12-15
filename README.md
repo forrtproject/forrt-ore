@@ -1,6 +1,6 @@
 # FORRT ORE — Open Research Extension
 
-**FORRT ORE** (Open Research Extension) is a browser extension for Chrome and Edge that detects academic papers on the web and surfaces what is known about them: replication and reproduction evidence from the [FORRT Replication Database](https://forrt.org/replication-database/), retractions and expressions of concern, PubPeer discussion, and open-access full text.
+**FORRT ORE** (Open Research Extension) is a browser extension for Chrome and Edge that detects academic papers on the web and surfaces what is known about them: replication and reproduction evidence from [FLoRA](https://forrt.org/replication-hub/flora/), retractions and expressions of concern, public peer reviews, Registered Reports, PubPeer discussion, and open-access full text.
 
 When you visit an article page (PubMed, journal websites, preprint servers, etc.) or search on Google Scholar, OpenAlex, Semantic Scholar, PubMed, Europe PMC, Scopus or EBSCOhost, ORE scans for DOIs, looks them up, and shows what it found in an inline pill next to each paper and each reference.
 
@@ -13,6 +13,9 @@ When you visit an article page (PubMed, journal websites, preprint servers, etc.
 - **DOI extraction**: Extracts DOIs from meta tags, JSON-LD, link hrefs, visible text, and HTML tables. Handles word-break characters (zero-width spaces, soft hyphens) and validates DOI suffixes to avoid partial matches from split HTML.
 - **DOI augmentation**: When a page or Scholar result doesn't have a DOI in its HTML, ORE queries [Crossref](https://www.crossref.org/) and [OpenAlex](https://openalex.org/) to resolve the article title to a DOI via fuzzy matching (token-set-ratio > 88%).
 - **DOI popover**: Each DOI pill has a hover popover showing the full DOI string with a copy-to-clipboard button.
+- **Public peer reviews**: Lists PREreview reviews (through Zenodo) and journal-published reviews, editor's decisions and author responses (through Crossref) in the pill's popover, including reviews of other versions such as the preprint. Can be switched off in settings.
+- **Registered Reports**: Marks papers listed in the Database of Published Registered Reports, with their stage and a link to the companion protocol or report where known. A `+1` or `+2` at the end of a pill counts the kinds of finding that show only in the popover: one for peer reviews, however many there are, and one for a Registered Report.
+- **Spreadsheets and documents**: Checks DOIs in Google Sheets (the whole tab) and Excel Online (the rows on screen), and marks references in Google Docs and Word Online.
 - **Clicking badges/links**: Opens the [FORRT replication landing page](https://forrt.org/flora-replication-atlas/) for the relevant DOI(s).
 
 ## Installation
@@ -303,9 +306,13 @@ The full link is a bearer secret: anyone holding it can read the list until it e
 
 ## Data sources & credits
 
-- **Replication / reproduction data** — [FORRT Replication Database](https://forrt.org/replication-database/).
-- **Title → DOI resolution** — [Crossref](https://www.crossref.org/) and [OpenAlex](https://openalex.org/).
+- **Replication / reproduction data** — [FLoRA](https://forrt.org/replication-hub/flora/), the FORRT Library of Reproduction and Replication Attempts. Cite: Wallrich, L., Röseler, L., Hartmann, H., Ashcroft-Jones, S., Doetsch, C., Kaiser, L., … Azevedo, F. (2026). *FORRT Library of Reproduction and Replication Attempts (FLoRA)* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24461022
+- **Matching titles and search results to DOIs** — [Crossref](https://www.crossref.org/), [OpenAlex](https://openalex.org/), [Semantic Scholar](https://www.semanticscholar.org/), the [PubMed Central ID converter](https://pmc.ncbi.nlm.nih.gov/tools/idconv/) (NCBI), and, for the records in their own search results, [Scopus](https://www.scopus.com/) and [EBSCOhost](https://www.ebsco.com/products/ebscohost-research-platform).
+- **Formatted citations** — [Crossref](https://www.crossref.org/) and [DOI content negotiation](https://citation.crosscite.org/).
 - **Retractions** — [Retraction Watch](https://retractionwatch.com/) / The Center for Scientific Integrity, made openly available in partnership with [Crossref](https://gitlab.com/crossref/retraction-watch-data) under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Public peer reviews** — [PREreview](https://prereview.org/), through [Zenodo](https://zenodo.org/), and journal-published reviews registered with [Crossref](https://www.crossref.org/).
+- **Post-publication comments** — [PubPeer](https://pubpeer.com/).
+- **Open-access full text** — [Unpaywall](https://unpaywall.org/) and [PubMed Central](https://pmc.ncbi.nlm.nih.gov/).
 - **Registered Reports** — the [Registered Reports Zotero library](https://www.zotero.org/groups/5937153/registered_reports/library), as exported by [RRDB](https://github.com/LukasRoeseler/RRDB). Cite: Montoya, A. K., Krenzer, W. L. D., Buchanan, E. M., Pronizius, E., Wang, Y. A., Morillo, D., … Armstrong, C. (2026). *Database of Published Registered Reports*. https://doi.org/10.17605/OSF.IO/VUR72
 
 ## License

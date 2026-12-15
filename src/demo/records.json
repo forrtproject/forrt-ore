@@ -1,0 +1,463 @@
+{
+  "10.1177/0956797610383437": {
+    "doi": "10.1177/0956797610383437",
+    "title": "Power Posing",
+    "authors": [
+      {
+        "given": "Dana R.",
+        "family": "Carney"
+      },
+      {
+        "given": "Amy J.C.",
+        "family": "Cuddy"
+      },
+      {
+        "given": "Andy J.",
+        "family": "Yap"
+      }
+    ],
+    "journal": "Psychological Science",
+    "year": 2010,
+    "url": null,
+    "record": {
+      "stats": {
+        "n_replications_total": 3,
+        "n_replications_with_doi": 3,
+        "n_replications_only": 0,
+        "n_unique_replication_dois": 3,
+        "n_reproductions_total": 0,
+        "n_reproductions_with_doi": 0,
+        "n_reproductions_only": 0,
+        "n_originals_total": 0,
+        "n_unique_original_dois": 0
+      },
+      "replications": [
+        {
+          "doi": "10.1177/1948550616652209",
+          "type": "replication",
+          "title": "Embodying Power",
+          "journal": "Social Psychological and Personality Science",
+          "year": 2016,
+          "url": null,
+          "outcome": "failed",
+          "outcome_quote": "Neither body posture nor eye gaze influenced the gambling decision, and contrary to the predictions, adopting an expansive pose reduced feelings of power.",
+          "outcome_quote_source": "abstract",
+          "authors": [
+            {
+              "given": "Katie E.",
+              "family": "Garrison"
+            },
+            {
+              "given": "David",
+              "family": "Tang"
+            },
+            {
+              "given": "Brandon J.",
+              "family": "Schmeichel"
+            }
+          ]
+        },
+        {
+          "doi": "10.1080/23743603.2016.1248081",
+          "type": "replication",
+          "title": "Embodied power, testosterone, and overconfidence as a causal pathway to risk-taking",
+          "journal": "Comprehensive Results in Social Psychology",
+          "year": 2016,
+          "url": null,
+          "outcome": "failed",
+          "outcome_quote": "We were unable to replicate the findings of the original study and subsequently found no evidence for our extended hypotheses.",
+          "outcome_quote_source": "abstract",
+          "authors": [
+            {
+              "given": "Richard",
+              "family": "Ronay"
+            },
+            {
+              "given": "Joshua M.",
+              "family": "Tybur"
+            },
+            {
+              "given": "Dian",
+              "family": "van Huijstee"
+            },
+            {
+              "given": "Margot",
+              "family": "Morssinkhof"
+            }
+          ]
+        },
+        {
+          "doi": "10.1177/0956797614553946",
+          "type": "replication",
+          "title": "Assessing the Robustness of Power Posing",
+          "journal": "Psychological Science",
+          "year": 2015,
+          "url": null,
+          "outcome": "mixed",
+          "outcome_quote": "Consistent with the findings of Carney et al., our results showed a significant effect of power posing on self-reported feelings of power. However, we found no significant effect of power posing on hormonal levels or in any of the three behavioral tasks.",
+          "outcome_quote_source": "abstract",
+          "authors": [
+            {
+              "given": "Eva",
+              "family": "Ranehill"
+            },
+            {
+              "given": "Anna",
+              "family": "Dreber"
+            },
+            {
+              "given": "Magnus",
+              "family": "Johannesson"
+            },
+            {
+              "given": "Susanne",
+              "family": "Leiberg"
+            },
+            {
+              "given": "Sunhae",
+              "family": "Sul"
+            },
+            {
+              "given": "Roberto A.",
+              "family": "Weber"
+            }
+          ]
+        }
+      ],
+      "reproductions": [],
+      "originals": []
+    }
+  },
+  "10.1037/a0021524": {
+    "doi": "10.1037/a0021524",
+    "title": "Feeling the future: Experimental evidence for anomalous retroactive influences on cognition and affect.",
+    "authors": [
+      {
+        "given": "Daryl J.",
+        "family": "Bem"
+      }
+    ],
+    "journal": "Journal of Personality and Social Psychology",
+    "year": 2011,
+    "url": null,
+    "record": {
+      "stats": {
+        "n_replications_total": 7,
+        "n_replications_with_doi": 7,
+        "n_replications_only": 0,
+        "n_unique_replication_dois": 7,
+        "n_reproductions_total": 0,
+        "n_reproductions_with_doi": 0,
+        "n_reproductions_only": 0,
+        "n_originals_total": 0,
+        "n_unique_original_dois": 0
+      },
+      "replications": [
+        {
+          "doi": "10.1037/a0029709",
+          "type": "replication",
+          "title": "Correcting the past: Failures to replicate psi.",
+          "journal": "Journal of Personality and Social Psychology",
+          "year": 2012,
+          "url": null,
+          "outcome": "failed",
+          "outcome_quote": "We failed to replicate that finding.",
+          "outcome_quote_source": "abstract",
+          "authors": [
+            {
+              "given": "Jeff",
+              "family": "Galak"
+            },
+            {
+              "given": "Robyn A.",
+              "family": "LeBoeuf"
+            },
+            {
+              "given": "Leif D.",
+              "family": "Nelson"
+            },
+            {
+              "given": "Joseph P.",
+              "family": "Simmons"
+            }
+          ]
+        },
+        {
+          "doi": "10.1371/journal.pone.0033423",
+          "type": "replication",
+          "title": "Failing the Future: Three Unsuccessful Attempts to Replicate Bem's 'Retroactive Facilitation of Recall' Effect",
+          "journal": "PLoS ONE",
+          "year": 2012,
+          "url": null,
+          "outcome": "failed",
+          "outcome_quote": "All three replication attempts failed to produce significant effects (combined n = 150; combined p = .83, one-tailed) and thus do not support the existence of psychic ability.",
+          "outcome_quote_source": "abstract",
+          "authors": [
+            {
+              "given": "Stuart J.",
+              "family": "Ritchie"
+            },
+            {
+              "given": "Richard",
+              "family": "Wiseman"
+            },
+            {
+              "given": "Christopher C.",
+              "family": "French"
+            }
+          ]
+        },
+        {
+          "doi": "10.1371/journal.pone.0335330",
+          "type": "replication",
+          "title": "Metascientific replication project with the advanced meta-experimental protocol of the transparent psi project procedures for testing the precognitive effect claimed by Bem",
+          "journal": "PLOS One",
+          "year": 2025,
+          "url": null,
+          "outcome": "failed",
+          "outcome_quote": "In short, none of the three replication studies was able to detect the precognitive effect (53.1%) reported by Bem [ 35 ]—neither with exploratory (PCH-based) nor confirmatory analyses.",
+          "outcome_quote_source": "discussion",
+          "authors": [
+            {
+              "given": "Jan",
+              "family": "Walleczek"
+            },
+            {
+              "given": "Nikolaus",
+              "family": "von Stillfried"
+            },
+            {
+              "given": "Stefan",
+              "family": "Schmidt"
+            },
+            {
+              "given": "Marc",
+              "family": "Wittmann"
+            },
+            {
+              "given": "Karolina A.",
+              "family": "Kirmse"
+            },
+            {
+              "given": "Jorge",
+              "family": "Moll"
+            },
+            {
+              "given": "Zoltan",
+              "family": "Kekecs"
+            }
+          ]
+        },
+        {
+          "doi": "10.1037/cns0000005",
+          "type": "replication",
+          "title": "Failure to replicate retrocausal recall.",
+          "journal": "Psychology of Consciousness: Theory, Research, and Practice",
+          "year": 2014,
+          "url": null,
+          "outcome": "failed",
+          "outcome_quote": "We found no evidence for retroactive facilitation of recall and no correlations of the difference score with any personality measures.",
+          "outcome_quote_source": "abstract",
+          "authors": [
+            {
+              "given": "Imants",
+              "family": "Barušs"
+            },
+            {
+              "given": "Vanille",
+              "family": "Rabier"
+            }
+          ]
+        },
+        {
+          "doi": "10.31275/20211903",
+          "type": "replication",
+          "title": "Two Replication Studies of a Time-Reversed (Psi) Priming Task and the Role of Expectancy in Reaction Times",
+          "journal": "Journal of Scientific Exploration",
+          "year": 2021,
+          "url": null,
+          "outcome": "failed",
+          "outcome_quote": "In sum, the pre-registered confirmatory hypotheses were not supported.",
+          "outcome_quote_source": "abstract",
+          "authors": [
+            {
+              "given": "Marilyn",
+              "family": "Schlitz"
+            },
+            {
+              "given": "Daryl",
+              "family": "Bem"
+            },
+            {
+              "given": "David",
+              "family": "Marcusson-Clavertz"
+            },
+            {
+              "given": "Etzel",
+              "family": "Cardena"
+            },
+            {
+              "given": "Jennifer",
+              "family": "Lyke"
+            },
+            {
+              "given": "Raman",
+              "family": "Grover"
+            },
+            {
+              "given": "Susan",
+              "family": "Blackmore"
+            },
+            {
+              "given": "Patrizio",
+              "family": "Tressoldi"
+            },
+            {
+              "given": "Serena",
+              "family": "Roney-Dougal"
+            },
+            {
+              "given": "Dick",
+              "family": "Bierman"
+            },
+            {
+              "given": "Jacob",
+              "family": "Jolij"
+            },
+            {
+              "given": "Eva",
+              "family": "Lobach"
+            },
+            {
+              "given": "Glenn",
+              "family": "Hartelius"
+            },
+            {
+              "given": "Arnaud",
+              "family": "Delorme"
+            }
+          ]
+        },
+        {
+          "doi": "10.1177/1745691612463078",
+          "type": "replication",
+          "title": "An Agenda for Purely Confirmatory Research",
+          "journal": "Perspectives on Psychological Science",
+          "year": 2012,
+          "url": null,
+          "outcome": "failed",
+          "outcome_quote": "It is clear that the evidence in favor of H0 increases as more participants are tested and the number of sessions increases. With the default prior, the data are 16.6 times more likely under H0 than under H1; with the \"knowledge-based prior\" from Bem, Utts, and Johnson (2011), the data are 6.2 times more likely under H0 than under H1",
+          "outcome_quote_source": "p. 636",
+          "authors": [
+            {
+              "given": "Eric-Jan",
+              "family": "Wagenmakers"
+            },
+            {
+              "given": "Ruud",
+              "family": "Wetzels"
+            },
+            {
+              "given": "Denny",
+              "family": "Borsboom"
+            },
+            {
+              "given": "Han L. J.",
+              "family": "van der Maas"
+            },
+            {
+              "given": "Rogier A.",
+              "family": "Kievit"
+            }
+          ]
+        },
+        {
+          "doi": "10.12688/f1000research.27169.2",
+          "type": "replication",
+          "title": "Examining implicit beliefs in a replication attempt of a time-reversed priming task",
+          "journal": "F1000Research",
+          "year": 2021,
+          "url": "https://f1000research.com/articles/10-5/v2/pdf",
+          "outcome": "failed",
+          "outcome_quote": "Overall the study failed to replicate Bem's original findings. None of the hypotheses were verified except for Hypothesis IV of an interaction between participant-experimenter interaction and IAT effects.",
+          "outcome_quote_source": "discussion",
+          "authors": [
+            {
+              "given": "Marilyn",
+              "family": "Schlitz"
+            },
+            {
+              "given": "Arnaud",
+              "family": "Delorme"
+            }
+          ]
+        }
+      ],
+      "reproductions": [],
+      "originals": []
+    }
+  },
+  "10.1177/0956797611432497": {
+    "doi": "10.1177/0956797611432497",
+    "title": "Is It Light or Dark? Recalling Moral Behavior Changes Perception of Brightness",
+    "authors": [
+      {
+        "given": "Pronobesh",
+        "family": "Banerjee"
+      },
+      {
+        "given": "Promothesh",
+        "family": "Chatterjee"
+      },
+      {
+        "given": "Jayati",
+        "family": "Sinha"
+      }
+    ],
+    "journal": "Psychological Science",
+    "year": 2012,
+    "url": null,
+    "record": {
+      "stats": {
+        "n_replications_total": 1,
+        "n_replications_with_doi": 1,
+        "n_replications_only": 0,
+        "n_unique_replication_dois": 1,
+        "n_reproductions_total": 0,
+        "n_reproductions_with_doi": 0,
+        "n_reproductions_only": 0,
+        "n_originals_total": 0,
+        "n_unique_original_dois": 0
+      },
+      "replications": [
+        {
+          "doi": "10.1027/1864-9335/a000191",
+          "type": "replication",
+          "title": "Does Recalling Moral Behavior Change the Perception of Brightness?",
+          "journal": "Social Psychology",
+          "year": 2014,
+          "url": "https://osf.io/seqgd",
+          "outcome": "failed",
+          "outcome_quote": "We replicated the methods of these two original studies with four high-powered replication studies (two online and two in the laboratory). Our results did not differ significantly from zero, 9 out of 10 of the effects were significantly smaller than the originally reported effects, and the effects were not consistently moderated by individual difference measures of potential discrepancies between the original and the replication samples.",
+          "outcome_quote_source": "abstract",
+          "authors": [
+            {
+              "given": "Mark J.",
+              "family": "Brandt"
+            },
+            {
+              "given": "Hans",
+              "family": "IJzerman"
+            },
+            {
+              "given": "Irene",
+              "family": "Blanken"
+            }
+          ]
+        }
+      ],
+      "reproductions": [],
+      "originals": []
+    }
+  }
+}
