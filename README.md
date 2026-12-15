@@ -1,6 +1,6 @@
 # FORRT ORE — Open Research Extension
 
-**FORRT ORE** (Open Research Extension) is a browser extension for Chrome and Edge that detects academic papers on the web and surfaces what is known about them: replication and reproduction evidence from the [FORRT Replication Database](https://forrt.org/replication-database/), retractions and expressions of concern, PubPeer discussion, and open-access full text.
+**FORRT ORE** (Open Research Extension) is a browser extension for Chrome and Edge that detects academic papers on the web and surfaces what is known about them: replication and reproduction evidence from [FLoRA](https://forrt.org/replication-hub/flora/), retractions and expressions of concern, PubPeer discussion, and open-access full text.
 
 When you visit an article page (PubMed, journal websites, preprint servers, etc.) or search on Google Scholar, OpenAlex, Semantic Scholar, PubMed, Europe PMC, Scopus or EBSCOhost, ORE scans for DOIs, looks them up, and shows what it found in an inline pill next to each paper and each reference.
 
@@ -303,9 +303,12 @@ The full link is a bearer secret: anyone holding it can read the list until it e
 
 ## Data sources & credits
 
-- **Replication / reproduction data** — [FORRT Replication Database](https://forrt.org/replication-database/).
+- **Replication / reproduction data** — [FLoRA](https://forrt.org/replication-hub/flora/), the FORRT Library of Reproduction and Replication Attempts. Cite: https://doi.org/10.5281/zenodo.24461022
 - **Title → DOI resolution** — [Crossref](https://www.crossref.org/) and [OpenAlex](https://openalex.org/).
 - **Retractions** — [Retraction Watch](https://retractionwatch.com/) / The Center for Scientific Integrity, made openly available in partnership with [Crossref](https://gitlab.com/crossref/retraction-watch-data) under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Public peer reviews** — [PREreview](https://prereview.org/), through [Zenodo](https://zenodo.org/), and journal-published reviews registered with [Crossref](https://www.crossref.org/).
+- **Post-publication comments** — [PubPeer](https://pubpeer.com/).
+- **Open-access full text** — [Unpaywall](https://unpaywall.org/) and [PubMed Central](https://pmc.ncbi.nlm.nih.gov/).
 - **Registered Reports** — the [Registered Reports Zotero library](https://www.zotero.org/groups/5937153/registered_reports/library), as exported by [RRDB](https://github.com/LukasRoeseler/RRDB). Cite: Montoya, A. K., Krenzer, W. L. D., Buchanan, E. M., Pronizius, E., Wang, Y. A., Morillo, D., … Armstrong, C. (2026). *Database of Published Registered Reports*. https://doi.org/10.17605/OSF.IO/VUR72
 
 ## License
