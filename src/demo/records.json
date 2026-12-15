@@ -289,8 +289,8 @@
               "family": "Bem"
             },
             {
-              "given": null,
-              "family": "David"
+              "given": "David",
+              "family": "Marcusson-Clavertz"
             },
             {
               "given": "Etzel",
@@ -438,8 +438,8 @@
           "year": 2014,
           "url": "https://osf.io/seqgd",
           "outcome": "failed",
-          "outcome_quote": "We replicated the methods of these two original studies with four high-powered replication studies (two online and two in the laboratory). Our results did not differ significantly from zero, 9 out of 10 of the effects were significantly smaller than the originally reported effects, and the effects were not consistently moderated by individual difference measures of potential discrepancies between the original and the replication samples. || Our results did not differ significantly from zero, 9 out of 10 of the effects were significantly smaller than the originally reported effects, and the effects were not consistently moderated by individual difference measures of potential discrepancies between the original and the replication samples.",
-          "outcome_quote_source": "abstract || abstract",
+          "outcome_quote": "We replicated the methods of these two original studies with four high-powered replication studies (two online and two in the laboratory). Our results did not differ significantly from zero, 9 out of 10 of the effects were significantly smaller than the originally reported effects, and the effects were not consistently moderated by individual difference measures of potential discrepancies between the original and the replication samples.",
+          "outcome_quote_source": "abstract",
           "authors": [
             {
               "given": "Mark J.",

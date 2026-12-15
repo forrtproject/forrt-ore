@@ -23,6 +23,10 @@ describe("the website demo's data", () => {
             const parsed = ReplicationResultSchema.parse(record);
             expect(PAPERS.has(doi)).toBe(true);
             expect(parsed.record.stats.n_replications_total).toBe(parsed.record.replications.length);
+            for (const {authors, outcome_quote, outcome_quote_source} of parsed.record.replications) {
+                for (const {given, family} of authors ?? []) expect(given && family).toBeTruthy();
+                expect(`${outcome_quote}${outcome_quote_source}`).not.toContain("||");
+            }
         }
     });
 

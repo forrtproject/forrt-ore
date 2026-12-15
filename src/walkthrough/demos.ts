@@ -19,16 +19,14 @@ import type {
 } from "@shared/types";
 import type {OpenAccessStatus} from "@shared/openaccess";
 import type {PubPeerFeedback} from "@shared/pubpeer-api";
-import type {ReviewLink} from "@shared/review-sources";
-import type {RegisteredReport} from "@shared/registered-reports";
-import type {RegisteredReportCheckResponse, ReviewLookupResponse} from "@shared/messages";
 import {TOUR_REQUEST_KEY} from "@shared/tour-sample";
+import {paper, SPEECH_REPORT} from "../demo/data";
+import {workerAnswer} from "../demo/fixtures";
 
 const POWER_POSING = "10.1177/0956797610383437" as DoiString;
 const EGO_DEPLETION = "10.1037/0022-3514.74.5.1252" as DoiString;
 const RETRACTED = "10.1016/S0140-6736(20)31180-6" as DoiString;
 const CONCERNED = "10.1073/pnas.1521072112" as DoiString;
-const REVIEWED_REPORT = "10.1177/25152459231162567" as DoiString;
 
 const OA_AVAILABLE: OpenAccessStatus = {
     isOa: true,
@@ -36,15 +34,6 @@ const OA_AVAILABLE: OpenAccessStatus = {
     locations: [
         {url: "https://example.org/power-posing.pdf", label: "Publisher", version: "published", isPdf: true},
         {url: "https://osf.io/example", label: "OSF Preprints", version: "submitted", isPdf: false},
-    ],
-};
-
-const REVIEWED_REPORT_OA: OpenAccessStatus = {
-    isOa: true,
-    url: "https://journals.sagepub.com/doi/pdf/10.1177/25152459231162567",
-    locations: [
-        {url: "https://journals.sagepub.com/doi/pdf/10.1177/25152459231162567", label: "Publisher", version: "published", isPdf: true},
-        {url: "https://osf.io/q8t2k", label: "PsyArXiv", version: "submitted", isPdf: false},
     ],
 };
 
@@ -82,40 +71,6 @@ function pubpeerFeedback(doi: string): PubPeerFeedback | null {
         users: "",
         url: `https://pubpeer.com/publications/${fixture.thread}`,
     };
-}
-
-const REVIEW_DOCUMENTS: Array<[path: string, kind: ReviewLink["kind"]]> = [
-    ["v1/review1", "review"], ["v1/review2", "review"], ["v1/decision1", "decision"],
-    ["v2/decision1", "decision"],
-    ["v3/review1", "review"], ["v3/review2", "review"], ["v3/response1", "response"], ["v3/decision1", "decision"],
-    ["v4/decision1", "decision"],
-];
-
-const REVIEW_FIXTURES: Record<string, ReviewLink[]> = {
-    [REVIEWED_REPORT]: REVIEW_DOCUMENTS.map(([path, kind]) => ({
-        url: `https://doi.org/${REVIEWED_REPORT}/${path}`,
-        source: "crossref",
-        kind,
-        reviewedDoi: REVIEWED_REPORT,
-        date: "2023-07-21",
-    })),
-};
-
-const REGISTERED_REPORT_FIXTURES: Record<string, RegisteredReport> = {
-    [REVIEWED_REPORT]: {key: "QXF7ZCJ5", stage: null},
-};
-
-function workerFixture(message: unknown): ReviewLookupResponse | RegisteredReportCheckResponse | null {
-    const {type, dois = []} = (message ?? {}) as {type?: string; dois?: string[]};
-    if (type === "FLORA_REVIEWS") return {
-        type: "FLORA_REVIEWS_RESULT",
-        results: Object.fromEntries(dois.map((doi) => [doi, {reviews: REVIEW_FIXTURES[doi] ?? [], incomplete: false}])),
-    };
-    if (type === "FLORA_RR_CHECK") return {
-        type: "FLORA_RR_CHECK_RESULT",
-        results: Object.fromEntries(dois.map((doi) => [doi, REGISTERED_REPORT_FIXTURES[doi] ?? null])),
-    };
-    return null;
 }
 
 type StorageKeys = string | string[] | Record<string, unknown> | null | undefined;
@@ -212,7 +167,7 @@ export function installOfflineFixtures(): void {
         const send = chrome.runtime.sendMessage.bind(chrome.runtime) as (...args: unknown[]) => Promise<unknown>;
         Object.assign(chrome.runtime, {
             sendMessage: (...args: unknown[]) => {
-                const answer = workerFixture(args[0]);
+                const answer = workerAnswer(args[0]);
                 return answer ? Promise.resolve(answer) : send(...args);
             },
         });
@@ -261,7 +216,7 @@ export function installOfflineFixtures(): void {
                 },
             },
             runtime: {
-                sendMessage: (message: unknown) => Promise.resolve(workerFixture(message) ?? undefined),
+                sendMessage: (message: unknown) => Promise.resolve(workerAnswer(message)),
                 lastError: null,
                 id: "tour",
             },
@@ -502,8 +457,8 @@ const DEMOS: Record<string, DemoBuilder> = {
     "scholar-panel": (slot) => slot.appendChild(scholarPanel(POWER_POSING, false)),
     "scholar-panel-searched": (slot) => slot.appendChild(scholarPanel(EGO_DEPLETION, true)),
     "article-pill": (slot) => slot.appendChild(articlePill(POWER_POSING, {replications: 3})),
-    "pill-pinned": (slot) => slot.appendChild(pinnedPill(REVIEWED_REPORT, {oa: REVIEWED_REPORT_OA})),
-    "pill-more": (slot) => slot.appendChild(articlePill(REVIEWED_REPORT, {oa: REVIEWED_REPORT_OA})),
+    "pill-pinned": (slot) => slot.appendChild(pinnedPill(SPEECH_REPORT, {oa: paper(SPEECH_REPORT).oa})),
+    "pill-more": (slot) => slot.appendChild(articlePill(SPEECH_REPORT, {oa: paper(SPEECH_REPORT).oa})),
     "pill-no-signals": (slot) => slot.appendChild(articlePill(
         "10.1000/quiet.example" as DoiString, {oa: OA_NONE}
     )),

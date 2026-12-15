@@ -10,7 +10,12 @@
 
   function readReference(item) {
     const html = [...item.childNodes]
-      .map((node) => (node.nodeName === "CITE" ? `<i>${escapeHtml(node.textContent)}</i>` : escapeHtml(node.textContent)))
+      .map((node) => {
+        const text = escapeHtml(node.textContent);
+        if (node.nodeName === "CITE") return `<i>${text}</i>`;
+        if (node.nodeName === "A") return `<a href="${escapeHtml(node.href)}">${text}</a>`;
+        return text;
+      })
       .join("");
     return { text: tidy(item.textContent), html: `<p>${tidy(html)}</p>` };
   }

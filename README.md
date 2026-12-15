@@ -14,7 +14,7 @@ When you visit an article page (PubMed, journal websites, preprint servers, etc.
 - **DOI augmentation**: When a page or Scholar result doesn't have a DOI in its HTML, ORE queries [Crossref](https://www.crossref.org/) and [OpenAlex](https://openalex.org/) to resolve the article title to a DOI via fuzzy matching (token-set-ratio > 88%).
 - **DOI popover**: Each DOI pill has a hover popover showing the full DOI string with a copy-to-clipboard button.
 - **Public peer reviews**: Lists PREreview reviews (through Zenodo) and journal-published reviews, editor's decisions and author responses (through Crossref) in the pill's popover, including reviews of other versions such as the preprint. Can be switched off in settings.
-- **Registered Reports**: Marks papers listed in the Database of Published Registered Reports, with their stage and a link to the companion protocol or report where known. A `+1` or `+2` at the end of a pill counts peer reviews and a Registered Report found inside.
+- **Registered Reports**: Marks papers listed in the Database of Published Registered Reports, with their stage and a link to the companion protocol or report where known. A `+1` or `+2` at the end of a pill counts the kinds of finding that show only in the popover: one for peer reviews, however many there are, and one for a Registered Report.
 - **Spreadsheets and documents**: Checks DOIs in Google Sheets (the whole tab) and Excel Online (the rows on screen), and marks references in Google Docs and Word Online.
 - **Clicking badges/links**: Opens the [FORRT replication landing page](https://forrt.org/flora-replication-atlas/) for the relevant DOI(s).
 
