@@ -16,7 +16,7 @@ import { hideWorkIndicator, showWorkIndicator } from "@shared/progress-toast";
 import { ensureFocusStyle, FLORA_OWNED_SELECTOR, FLORA_UI_SELECTOR, pinSvgs } from "@shared/flora-ui";
 import { atlasDoiUrl, bindAtlasLink } from "@shared/flora-atlas";
 import { hasCustomTabTop, positionTabOnRightEdge, saveCustomTabTop } from "@shared/tab-position";
-import { adoptPanelTab, isTabProgressShown, onTabBusyChange, releasePanelTab, setTabLabel } from "@shared/progress-tab";
+import { adoptPanelTab, isTabProgressShown, markTabFinding, onTabBusyChange, releasePanelTab, setTabLabel } from "@shared/progress-tab";
 import { plainTitle } from "@shared/plain-title";
 import { isPageTourOpen, onPageTourOpenChange } from "@shared/page-tour";
 import { lookupRegisteredReports, registeredReportDetail, RR_ACCENT, type RegisteredReport } from "@shared/registered-reports";
@@ -1303,6 +1303,7 @@ export function renderSidePanel(
       .then((found) => {
         if (host.dataset.floraPanelStale === "1" || !reviewsSlot.isConnected) return;
         if (found.disabled || (found.reviews.length === 0 && !found.incomplete)) return;
+        if (found.reviews.length > 0) markTabFinding(tab);
         reviewsSlot.replaceWith(buildReviewPanelSection(found, reviewedDoi));
       })
       .catch((err) => {
@@ -1557,6 +1558,7 @@ export function renderSidePanel(
     void lookupRegisteredReports(rrDois)
       .then((reports) => {
         if (host.dataset.floraPanelStale === "1") return;
+        if (rrDois.some((doi) => reports.get(doi))) markTabFinding(tab);
         const article = articleDois[0] ? reports.get(articleDois[0]) : null;
         if (article && rrSlot.isConnected) rrSlot.replaceWith(buildRegisteredReportBanner(article));
         for (const [doi, rows] of rrTagRows) {
