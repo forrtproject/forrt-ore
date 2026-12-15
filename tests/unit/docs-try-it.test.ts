@@ -27,12 +27,14 @@ function expectSelected(selected: string): void {
 describe("the website's Try it tabs", () => {
     let scrolledNear: (isIntersecting: boolean) => void;
     const disconnect = vi.fn();
+    const observe = vi.fn();
 
     beforeEach(() => {
         disconnect.mockClear();
+        observe.mockClear();
         vi.stubGlobal("IntersectionObserver", class {
             disconnect = disconnect;
-            observe = vi.fn();
+            observe = observe;
             constructor(callback: (entries: object[], observer: object) => void) {
                 scrolledNear = (isIntersecting) => callback([{isIntersecting}], this);
             }
@@ -49,6 +51,7 @@ describe("the website's Try it tabs", () => {
     it("replaces the still picture and loads nothing until the section is near", () => {
         expect(document.querySelector<HTMLElement>(".demo")!.hidden).toBe(false);
         expect(document.querySelector<HTMLElement>(".demo-still")!.hidden).toBe(true);
+        expect(observe.mock.calls).toEqual([[document.querySelector(".demo")]]);
         scrolledNear(false);
         expect(document.querySelector("iframe")).toBeNull();
         expect(disconnect).not.toHaveBeenCalled();
