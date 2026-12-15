@@ -57,6 +57,13 @@ describe("the walkthrough's offline fixtures", () => {
         for (const doi of dois) expect([...PAPERS.keys()]).toContain(doi.toLowerCase());
     });
 
+    it("answers each paper with its own citation", async () => {
+        for (const [doi, {citation}] of PAPERS) {
+            const response = await fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}/transform`);
+            expect(await response.text()).toBe(citation);
+        }
+    });
+
     it("answers review and Registered Report lookups without reaching the worker", async () => {
         const reviewed = "10.1177/25152459231162567";
         const other = "10.1177/0956797610383437";
