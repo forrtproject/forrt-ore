@@ -8,6 +8,8 @@ describe("the walkthrough's offline fixtures", () => {
     const realLocal = chrome.storage.local;
     const realSync = chrome.storage.sync;
     const realFetch = globalThis.fetch;
+    const realSendMessage = chrome.runtime.sendMessage;
+    let sendMessage: ReturnType<typeof vi.fn>;
     let local: {get: ReturnType<typeof vi.fn>; set: ReturnType<typeof vi.fn>; remove: ReturnType<typeof vi.fn>};
     let sync: {get: ReturnType<typeof vi.fn>; set: ReturnType<typeof vi.fn>};
 
@@ -16,6 +18,8 @@ describe("the walkthrough's offline fixtures", () => {
         sync = {get: vi.fn().mockResolvedValue({}), set: vi.fn().mockResolvedValue(undefined)};
         chrome.storage.local = {...local} as never;
         chrome.storage.sync = sync as never;
+        sendMessage = vi.fn().mockResolvedValue("from the worker");
+        chrome.runtime.sendMessage = sendMessage as never;
         _resetPubPeerCacheForTesting();
         installOfflineFixtures();
     });
@@ -24,6 +28,7 @@ describe("the walkthrough's offline fixtures", () => {
         chrome.storage.local = realLocal;
         chrome.storage.sync = realSync;
         globalThis.fetch = realFetch;
+        chrome.runtime.sendMessage = realSendMessage;
         _resetPubPeerCacheForTesting();
     });
 
@@ -40,6 +45,23 @@ describe("the walkthrough's offline fixtures", () => {
         const {feedbacks} = await response.json() as {feedbacks: Array<{url: string}>};
         expect(feedbacks.length).toBeGreaterThan(0);
         for (const {url} of feedbacks) expect(isPubPeerThreadUrl(url)).toBe(true);
+    });
+
+    it("answers review and Registered Report lookups without reaching the worker", async () => {
+        const reviewed = "10.1177/25152459231162567";
+        const other = "10.1177/0956797610383437";
+        const reviews = await chrome.runtime.sendMessage({type: "FLORA_REVIEWS", dois: [reviewed, other]});
+        const reports = await chrome.runtime.sendMessage({type: "FLORA_RR_CHECK", dois: [reviewed, other]});
+        expect(reviews.results[reviewed].reviews).toHaveLength(9);
+        expect(reviews.results[other].reviews).toHaveLength(0);
+        expect(reports.results).toEqual({[reviewed]: {key: "QXF7ZCJ5", stage: null}, [other]: null});
+        expect(sendMessage).not.toHaveBeenCalled();
+    });
+
+    it("passes every other message on to the worker", async () => {
+        const message = {type: "FLORA_OTHER"};
+        expect(await chrome.runtime.sendMessage(message)).toBe("from the worker");
+        expect(sendMessage).toHaveBeenCalledWith(message);
     });
 
     it("tells local listeners about its own writes, as Chrome would", async () => {

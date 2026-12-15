@@ -334,6 +334,13 @@ body {
   color: var(--white);
 }
 
+.icon-more {
+  background: var(--primary-faint);
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+}
+
 .icon-warning {
   background: var(--warning);
   color: var(--white);

@@ -6,7 +6,7 @@
     <title>FORRT ORE: Check Replications, Retractions &amp; PubPeer for Any Paper — Free Browser Extension</title>
     <meta
       name="description"
-      content="Free Chrome, Edge and Firefox extension from FORRT. See whether a paper has been replicated or retracted, read its PubPeer comments and find a free full text — on Google Scholar, PubMed, publisher sites and Google Sheets."
+      content="Free Chrome, Edge and Firefox extension from FORRT. See whether a paper has been replicated or retracted, read its public peer reviews and PubPeer comments and find a free full text — on Google Scholar, PubMed, publisher sites and Google Sheets."
     />
     <link rel="canonical" href="https://forrt.org/forrt-ore/" />
     <link rel="icon" href="img/forrt-logo.svg" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="FORRT ORE — the Open Research Extension" />
     <meta
       property="og:description"
-      content="A free browser extension that shows replications, retractions, PubPeer discussion and open-access copies for every paper you read."
+      content="A free browser extension that shows replications, retractions, public peer reviews, PubPeer discussion and open-access copies for every paper you read."
     />
     <meta property="og:url" content="https://forrt.org/forrt-ore/" />
     <meta property="og:image" content="https://forrt.org/forrt-ore/img/og-card.png" />
@@ -30,7 +30,7 @@
     <meta name="twitter:title" content="FORRT ORE — the Open Research Extension" />
     <meta
       name="twitter:description"
-      content="A free browser extension that shows replications, retractions, PubPeer discussion and open-access copies for every paper you read."
+      content="A free browser extension that shows replications, retractions, public peer reviews, PubPeer discussion and open-access copies for every paper you read."
     />
     <meta name="twitter:image" content="https://forrt.org/forrt-ore/img/og-card.png" />
     <script type="application/ld+json">
@@ -40,7 +40,7 @@
         "name": "FORRT ORE — Open Research Extension",
         "alternateName": ["FORRT ORE", "Open Research Extension"],
         "url": "https://forrt.org/forrt-ore/",
-        "description": "A free browser extension that shows replications and reproductions, retractions and expressions of concern, Registered Reports, PubPeer comments and open-access copies for the papers you search for and read.",
+        "description": "A free browser extension that shows replications and reproductions, retractions and expressions of concern, public peer reviews, Registered Reports, PubPeer comments and open-access copies for the papers you search for and read.",
         "applicationCategory": "BrowserApplication",
         "applicationSubCategory": "Research tool",
         "operatingSystem": "Chrome, Microsoft Edge, Firefox",
@@ -55,7 +55,7 @@
         "isAccessibleForFree": true,
         "license": "https://github.com/forrtproject/forrt-ore/blob/main/license",
         "codeRepository": "https://github.com/forrtproject/forrt-ore",
-        "keywords": "replication, reproducibility, retractions, Retraction Watch, PubPeer, open access, Unpaywall, Google Scholar, PubMed, Registered Reports, open science",
+        "keywords": "replication, reproducibility, retractions, Retraction Watch, peer review, PREreview, PubPeer, open access, Unpaywall, Google Scholar, PubMed, Registered Reports, open science",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "publisher": {
           "@type": "Organization",
@@ -84,6 +84,7 @@
         </span>
       </a>
       <div class="topnav">
+        <a href="#try-it">Try it</a>
         <a href="#what-you-see">What you see</a>
         <a href="#where">Where it works</a>
         <a href="#install">Install</a>
@@ -101,14 +102,16 @@
             FORRT ORE — the Open Research Extension — is a free browser
             extension that spots the papers on the
             page you are looking at and tells you what is known about them — replications and reproductions,
-            retractions and expressions of concern, PubPeer discussion, and free
-            full text.
+            retractions and expressions of concern, public peer reviews,
+            Registered Reports, PubPeer discussion, and free full text.
           </p>
           <div class="btn-row">
             <a class="btn" data-browser="chrome" href="https://chromewebstore.google.com/detail/forrt-ore-%E2%80%94-open-research/ffncppfcjjciahcjbpefhokklfcagodc?utm_source=item-share-cb">Add to Chrome</a>
             <a class="btn" data-browser="firefox" href="https://github.com/forrtproject/forrt-ore/releases/latest/download/flora-extension-firefox.xpi">Add to Firefox</a>
+            <a class="btn btn-ghost" href="#try-it">Try it here first</a>
             <a class="btn btn-ghost" href="#install">Installation guide</a>
           </div>
+          <p class="installs"><strong>1,000+</strong> all-time installs from the Chrome Web Store</p>
           <script>
             (() => {
               const browser = /\bFirefox\//.test(navigator.userAgent) ? "firefox" : "chrome";
@@ -128,6 +131,42 @@
     </header>
 
     <main>
+      <section id="try-it">
+        <div class="wrap">
+          <h2>Try it here</h2>
+          <p class="muted">
+            These are the extension's own pills, report and warning card, running on three sample pages. Nothing to
+            install. The papers and the findings are real, saved on 15 December 2026.
+          </p>
+          <div class="demo" hidden>
+            <div class="demo-tabs" role="tablist" aria-label="Sample pages">
+              <button type="button" role="tab" id="demo-tab-article" aria-controls="demo-article" aria-selected="true">Article</button>
+              <button type="button" role="tab" id="demo-tab-search" aria-controls="demo-search" aria-selected="false" tabindex="-1">Search results</button>
+              <button type="button" role="tab" id="demo-tab-sheet" aria-controls="demo-sheet" aria-selected="false" tabindex="-1">Spreadsheet</button>
+            </div>
+            <div class="demo-view" role="tabpanel" id="demo-article" aria-labelledby="demo-tab-article" data-title="Sample article page with ORE">
+              <p class="demo-hint">Point at a pill, or tap it, to see what is known about that paper. Then open the FORRT ORE tab at the edge of the page for the full report. Once installed, ORE also shows PubPeer comments inside that report.</p>
+            </div>
+            <div class="demo-view" role="tabpanel" id="demo-search" aria-labelledby="demo-tab-search" data-title="Sample search results with ORE" hidden>
+              <p class="demo-hint">Each result gets its own panel. Compare the three papers before you open any of them.</p>
+            </div>
+            <div class="demo-view" role="tabpanel" id="demo-sheet" aria-labelledby="demo-tab-sheet" data-title="Sample spreadsheet with ORE" hidden>
+              <p class="demo-hint">ORE read the DOIs in this sheet and found two papers to look at. Choose “Go to row” to find them.</p>
+            </div>
+          </div>
+          <figure class="shot demo-still">
+            <img
+              src="img/pills-and-side-tab.webp" width="1220" height="786" loading="lazy"
+              alt="A journal article page with an ORE pill next to the DOI and the ORE tab at the edge of the page"
+            />
+          </figure>
+          <div class="btn-row demo-next">
+            <a class="btn" href="#install">Install ORE</a>
+            <span>It works the same way on the pages you read.</span>
+          </div>
+        </div>
+      </section>
+
       <section id="what-you-see">
         <div class="wrap">
           <h2>What you see</h2>
@@ -137,23 +176,103 @@
             around as results arrive.
           </p>
 
-          <h3>One pill, four signals</h3>
-          <p>
-            Left to right: whether the DOI was read off the page or found by
-            search, whether a free full text exists, whether the paper is
-            discussed on PubPeer, and how many replications or reproductions are
-            on record. A dimmed segment can mean nothing was found, or that the
-            check is pending or unavailable. Point at the pill to read each
-            status and available action; click to keep it open.
-          </p>
-          <figure class="shot plain wide">
-            <img
-              src="img/pill-icons.webp" width="1220" height="894" loading="lazy" decoding="async"
-              alt="The indicator pill shown closed with every signal, closed with none, and open as a panel of rows"
-            />
-          </figure>
+          <h3>Everything ORE checks</h3>
+          <div class="cards">
+            <div class="card">
+              <h3>Replications</h3>
+              <p>Attempts to replicate or reproduce the study, and how they turned out.</p>
+            </div>
+            <div class="card">
+              <h3>Retractions</h3>
+              <p>Retractions and expressions of concern, linked to the notice.</p>
+            </div>
+            <div class="card">
+              <h3>Public peer reviews</h3>
+              <p>Reviews from PREreview, and reviews published by the journal.</p>
+            </div>
+            <div class="card">
+              <h3>Registered Reports</h3>
+              <p>Whether the study's plan was peer reviewed before the results were known.</p>
+            </div>
+            <div class="card">
+              <h3>PubPeer comments</h3>
+              <p>How many comments there are, with a link to the discussion.</p>
+            </div>
+            <div class="card">
+              <h3>Free full text</h3>
+              <p>Legal open-access copies, with the best version first.</p>
+            </div>
+            <div class="card">
+              <h3>Citations</h3>
+              <p>Copy the DOI, or a formatted reference in the style you chose.</p>
+            </div>
+            <div class="card">
+              <h3>Missing DOIs</h3>
+              <p>If a paper has no DOI on the page, ORE looks for it by title.</p>
+            </div>
+          </div>
 
-          <div class="feature flip">
+          <div class="feature">
+            <div>
+              <h3>One pill, every signal</h3>
+              <p>
+                Left to right: whether the DOI was read off the page or found by
+                search, whether a free full text exists, whether the paper is
+                discussed on PubPeer, and how many replications or reproductions are
+                on record. A dimmed segment can mean nothing was found, or that the
+                check is pending or unavailable.
+              </p>
+              <p>
+                A <strong>+1</strong> or <strong>+2</strong> at the end means there
+                is more inside: public peer reviews, a Registered Report, or both.
+                Point at the pill to read each status and available action; click to
+                keep it open.
+              </p>
+            </div>
+            <figure class="shot plain">
+              <img
+                src="img/pill-icons.webp" width="1220" height="1132" loading="lazy" decoding="async"
+                alt="The indicator pill shown closed with four signals, closed with none, closed with a +2 at the end, and open as a panel of rows that includes peer reviews and a Registered Report"
+              />
+            </figure>
+          </div>
+
+          <div class="feature flip" id="peer-reviews">
+            <div>
+              <h3>Public peer reviews</h3>
+              <p>
+                When a paper's reviews are public, ORE lists them in the pill
+                and links to each one. It finds community reviews on
+                <a href="https://prereview.org/">PREreview</a>, and the reviews,
+                editor's decisions and author responses that some journals
+                publish alongside the article.
+              </p>
+              <p>
+                ORE also looks for other versions of the paper, so a review of
+                the preprint can show up on the published article. Those are
+                labelled “Review of the preprint”.
+              </p>
+              <p>
+                You can switch peer review links off in the settings.
+              </p>
+              <h3 class="feature-next">Registered Reports</h3>
+              <p>
+                In a Registered Report, the study plan is peer reviewed before
+                the results are known. ORE marks papers listed in the
+                <a href="https://www.zotero.org/groups/5937153/registered_reports/library">Database of Published Registered Reports</a>.
+                Where the database says so, it also shows whether the paper is
+                the Stage 1 protocol or the Stage 2 report, and links the two.
+              </p>
+            </div>
+            <figure class="shot plain narrow">
+              <img
+                src="img/peer-reviews.webp" width="960" height="1566" loading="lazy" decoding="async"
+                alt="An open ORE pill listing nine review documents published by the journal, including reviews, editor's decisions and an author response, with a Registered Report entry below"
+              />
+            </figure>
+          </div>
+
+          <div class="feature">
             <div>
               <h3>On the article, and on every reference</h3>
               <p>
@@ -166,19 +285,20 @@
             <figure class="shot">
               <img
                 src="img/retractions-and-concerns.webp" width="1220" height="404" loading="lazy" decoding="async"
-                alt="An article page with ORE pills next to the title and each reference, one showing a retraction flag"
+                alt="ORE pills for a retracted paper and for a paper with an expression of concern, each ending in a warning label"
               />
             </figure>
           </div>
 
-          <div class="feature">
+          <div class="feature flip">
             <div>
               <h3>The Meta Report panel</h3>
               <p>
                 A draggable ORE tab sits at the edge of the page. Open it for
                 the full picture: every known replication and reproduction
-                colour-coded by outcome, retraction and concern notices, and
-                which of the paper's references have their own entry in the
+                colour-coded by outcome, retraction and concern notices, public
+                peer reviews, Registered Report status, and which of the
+                paper's references have their own entry in the
                 FLoRA Replication Atlas or a PubPeer thread. If the paper you
                 are reading is itself a replication, the panel shows the
                 original study instead.
@@ -204,8 +324,8 @@
         <div class="wrap">
           <h2>Where it works</h2>
           <p class="muted">
-            ORE runs on any page that mentions papers. Three places get
-            purpose-built treatment.
+            ORE runs on most pages that mention papers. Search results, spreadsheets
+            and documents get purpose-built treatment.
           </p>
 
           <div class="feature">
@@ -213,8 +333,9 @@
               <h3>Search results: Google Scholar, Scopus, PubMed and more</h3>
               <p>
                 Each search result gets a panel with its DOI, a one-click citation in
-                the style you chose, open-access status, PubPeer comment count
-                and replication count. A DOI printed on the page is shown plain;
+                the style you chose, open-access status, PubPeer comment count,
+                public peer reviews, replication count and Registered Report
+                status. A DOI printed on the page is shown plain;
                 hover it and the panel says it was found there.
               </p>
               <p>
@@ -237,32 +358,42 @@
             </div>
             <figure class="shot">
               <img
-                src="img/scholar-unconfirmed-doi.webp" width="1220" height="472" loading="lazy" decoding="async"
-                alt="A Google Scholar result with an ORE panel showing a DOI matched by title"
+                src="img/scholar-results.webp" width="1220" height="862" loading="lazy" decoding="async"
+                alt="Two Google Scholar results, each with an ORE panel listing the DOI, open access, PubPeer, peer reviews, replications and Registered Report"
               />
               <figcaption>
-                A result whose DOI was found by search. A DOI read off the page
-                carries no underline.
+                The first DOI was read off the page. The second has a dotted
+                underline because it was found by search.
               </figcaption>
             </figure>
           </div>
 
           <div class="feature flip">
             <div>
-              <h3>Google Sheets</h3>
+              <h3>Google Sheets and Excel Online</h3>
               <p>
                 Open a spreadsheet of papers — a screening sheet, a reading list, a
-                reference export — and the whole sheet is scanned, including
-                rows below the fold, with a summary of what was found.
+                reference export — and ORE shows a summary of what it found. In
+                Google Sheets it checks the whole tab, including rows you have
+                not scrolled to. Excel Online only draws the rows on screen, so
+                ORE checks those; scroll to cover the rest.
+              </p>
+              <p>
                 Retracted papers and expressions of concern are named
                 individually and linked to their notices, and the popup opens
                 for them even when nothing in the sheet has replication data.
               </p>
+              <h3 class="feature-next">Google Docs and Word Online</h3>
+              <p>
+                As you write, each reference with a DOI gets a small marker.
+                Open it for the same details as a pill, so you can spot a
+                retracted paper before you submit.
+              </p>
             </div>
             <figure class="shot">
               <img
-                src="img/spreadsheet-detection.webp" width="1220" height="1110" loading="lazy" decoding="async"
-                alt="A Google Sheet of papers with an ORE card reporting replication data for three DOIs"
+                src="img/spreadsheet-detection.webp" width="1220" height="1230" loading="lazy" decoding="async"
+                alt="A Google Sheet of papers with an ORE card naming a retracted paper and an expression of concern, and counting replications"
               />
             </figure>
           </div>
@@ -298,17 +429,23 @@
 
           <div class="feature">
             <div>
-              <h3>Per-site switches</h3>
+              <h3>Snooze, hide or turn off</h3>
               <p>
-                The toolbar popup hides ORE on the current page, disables it
-                for the whole domain, or reports a placement problem on that
-                site. Disabled domains are remembered in your settings.
+                Click the ORE icon in your browser's toolbar to open this popup.
+                From there you can:
               </p>
+              <ul>
+                <li><strong>Snooze</strong> ORE for 15 minutes, an hour or until tomorrow, on one site or everywhere</li>
+                <li><strong>Turn it off</strong> on a site until you turn it back on</li>
+                <li><strong>Hide it</strong> on the current page until you reload</li>
+                <li><strong>Report an issue</strong>, with a screenshot if you choose</li>
+                <li><strong>Tour the page</strong> to see what each part of ORE does</li>
+              </ul>
             </div>
-            <figure class="shot">
+            <figure class="shot narrow">
               <img
-                src="img/popup.webp" width="600" height="938" loading="lazy" decoding="async"
-                alt="The ORE toolbar popup with options to disable on a domain, hide on the page, report an issue, or open settings"
+                src="img/popup.webp" width="600" height="838" loading="lazy" decoding="async"
+                alt="The ORE toolbar popup with options to snooze, turn off on this site, hide on this page, report an issue, take a tour, or open settings"
               />
             </figure>
           </div>
@@ -317,18 +454,23 @@
             <div>
               <h3>Settings</h3>
               <p>
-                Set or remove the API contact email sent to Crossref, OpenAlex,
-                Unpaywall and NCBI, choose your citation style — copied with its italics
-                intact, so it pastes into Word or Google Docs correctly
-                formatted — cap how much cache is kept, manage the domain
-                blocklist, and mute PubPeer commenters you would rather not
-                see.
+                Choose your citation style. References are copied with their
+                italics intact, so they paste into Word or Google Docs
+                correctly formatted. You can also:
               </p>
+              <ul>
+                <li>set or remove your contact email, and add an OpenAlex key</li>
+                <li>turn peer review links on or off</li>
+                <li>choose where ORE runs, by site category or single site</li>
+                <li>mute PubPeer commenters you would rather not see</li>
+                <li>refresh the retraction and Registered Reports lists</li>
+                <li>limit how much lookup data is kept on your computer</li>
+              </ul>
             </div>
             <figure class="shot">
               <img
-                src="img/settings.webp" width="1220" height="843" loading="lazy" decoding="async"
-                alt="The settings page showing the email setup card and citation style options"
+                src="img/settings.webp" width="2200" height="1520" loading="lazy" decoding="async"
+                alt="The settings page showing the contact email and OpenAlex key options, with links to the other settings"
               />
             </figure>
           </div>
@@ -356,10 +498,9 @@
               The welcome tour opens after installation. Near the end it asks
               for your citation style and an optional contact email; choose
               <strong>Skip to setup</strong> to go straight there.
-              ORE needs the email for title-to-DOI matching and Unpaywall lookups.
-              Existing DOI, replication, retraction and PubPeer checks work
-              without it. The address accompanies Crossref, OpenAlex, Unpaywall and
-              NCBI requests.
+              The email turns on Unpaywall's open-access lookups and makes title
+              matching faster; every other check works without it. It is sent
+              only to Crossref, Unpaywall and NCBI.
             </li>
           </ol>
           <h3>Manual install</h3>
@@ -401,14 +542,18 @@
           <p>
             ORE has no accounts, no analytics and no tracking. What leaves
             your browser includes paper identifiers, article titles and the contact email you
-            entered in settings, which goes to Crossref, OpenAlex, Unpaywall and NCBI
-            as the address they ask for. On an article page, the address of that
+            entered in settings, which goes to Crossref, Unpaywall and NCBI
+            as the address they ask for. To find public peer reviews, ORE sends
+            paper DOIs to Zenodo, Crossref and OpenAlex; you can switch this off
+            in settings. On an article page, the address of that
             page goes to PubPeer with the comment lookup for the paper.
             Retractions are checked entirely on
             your own machine against a list downloaded once a week, so no
-            DOI is ever sent anywhere to ask “was this retracted?”. A link to a
-            long list of papers in the Atlas stores that list encrypted on your
-            device, under a key carried only in the link and never sent to FORRT.
+            DOI is ever sent anywhere to ask “was this retracted?”. When ORE
+            makes a link to a long list of papers in the Atlas, it encrypts the
+            list on your device, and FORRT stores the encrypted copy for 30 days.
+            The key is only in the link and is never sent to FORRT, so FORRT
+            cannot read the list.
           </p>
           <div class="btn-row" style="margin-top: 1.5rem">
             <a class="btn btn-ghost" href="privacy.html">Read the full privacy policy</a>
@@ -482,7 +627,10 @@
                   <a href="https://www.crossref.org/">Crossref</a>,
                   <a href="https://openalex.org/">OpenAlex</a>,
                   <a href="https://www.semanticscholar.org/">Semantic Scholar</a> and the
-                  PubMed Central ID converter (NCBI)
+                  <a href="https://pmc.ncbi.nlm.nih.gov/tools/idconv/"
+                    >PubMed Central ID converter</a
+                  >
+                  (NCBI)
                 </td>
               </tr>
               <tr>
@@ -547,7 +695,7 @@
             <div class="card">
               <h3>A pill is in the wrong place</h3>
               <p>
-                Use “Report an issue on this domain” in the toolbar popup, or
+                Use “Report an issue” in the toolbar popup, or
                 <a
                   href="https://github.com/forrtproject/forrt-ore/issues/new"
                   >open an issue</a
@@ -576,9 +724,10 @@
             <div class="card">
               <h3>Nothing appears at all</h3>
               <p>
-                Check that an email is set in Settings, that the domain is not
-                on your blocklist, and that the page actually names a DOI or a
-                paper title.
+                Check that ORE is not snoozed, that the site is not turned off
+                in Settings, and that the page actually names a DOI or a paper
+                title. If only open access is missing, add an email in
+                Settings.
               </p>
             </div>
           </div>
@@ -612,5 +761,7 @@
         </div>
       </div>
     </footer>
+    <script src="references.js"></script>
+    <script src="try-it.js"></script>
   </body>
 </html>
