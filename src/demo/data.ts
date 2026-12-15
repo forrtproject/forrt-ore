@@ -9,6 +9,7 @@ export const POWER_POSING = "10.1177/0956797610383437" as DoiString;
 export const FEELING_FUTURE = "10.1037/a0021524" as DoiString;
 export const LIGHT_OR_DARK = "10.1177/0956797611432497" as DoiString;
 export const SPEECH_REPORT = "10.1177/25152459231162567" as DoiString;
+export const VISUAL_MEMORY = "10.1111/j.1467-9280.2005.01612.x" as DoiString;
 export const HYDROXYCHLOROQUINE = "10.1016/s0140-6736(20)31180-6" as DoiString;
 
 export interface DemoPaper {
@@ -69,6 +70,11 @@ export const PAPERS: ReadonlyMap<string, DemoPaper> = new Map<string, DemoPaper>
             reviewedDoi: SPEECH_REPORT,
             date: "2023-07-21",
         })),
+    }],
+    [VISUAL_MEMORY, {
+        title: "Visual Memory Decay Is Deterministic",
+        citation: "Gold, J. M., Murray, R. F., Sekuler, A. B., Bennett, P. J., & Sekuler, R. (2005). Visual Memory Decay Is Deterministic. Psychological Science. https://doi.org/10.1111/j.1467-9280.2005.01612.x",
+        oa: CLOSED,
     }],
     [HYDROXYCHLOROQUINE, {
         title: "Hydroxychloroquine or chloroquine with or without a macrolide for treatment of COVID-19: a multinational registry analysis",

@@ -594,11 +594,6 @@ body {
   margin-bottom: 6px;
 }
 
-.mock-paper-meta {
-  font-size: 11.5px;
-  color: #1558b0;
-}
-
 /* ══════════ ARTICLE MOCK ══════════ */
 
 .mock-article {
@@ -626,13 +621,18 @@ body {
   margin-bottom: 0.6rem;
 }
 
-/* The pill sits on its own line below the DOI, as most publisher adapters
-   place it — after the title/DOI block rather than inline within it. */
+.mock-article-pill {
+  margin-inline-start: -6px;
+  margin-bottom: 0.4rem;
+}
+
+.mock-article-authors {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin-bottom: 0.3rem;
+}
+
 .mock-article-doi {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.15rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11.5px;
   color: #1558b0;

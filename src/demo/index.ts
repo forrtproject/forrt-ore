@@ -1,43 +1,14 @@
 import {createIndicatorPanel, createIndicatorPill} from "@shared/indicator-pill";
-import type {DoiContext, DoiString, LookupState, RetractionResponse} from "@shared/types";
-import type {PubPeerFeedback} from "@shared/pubpeer-api";
-import {removeSheetsModal, renderSheetsModal, renderSidePanel} from "../content-general/injector";
-import {
-    feedback, FEELING_FUTURE, HYDROXYCHLOROQUINE, LIGHT_OR_DARK, lookupState, paper, POWER_POSING, RECORDS,
-    replicationCount, SPEECH_REPORT,
-} from "./data";
+import type {DoiString} from "@shared/types";
+import {removeSheetsModal} from "../content-general/injector";
 import {installDemoFixtures} from "./fixtures";
-
-const REFERENCES = [FEELING_FUTURE, LIGHT_OR_DARK, SPEECH_REPORT, HYDROXYCHLOROQUINE];
-
-function indicatorOptions(doi: DoiString) {
-    const {oa, notice} = paper(doi);
-    return {doi, oaStatus: Promise.resolve(oa), retraction: notice ?? null, replicationsCount: replicationCount(doi)};
-}
-
-function notices(dois: readonly DoiString[]): RetractionResponse[] {
-    return dois.flatMap((doi) => paper(doi).notice ?? []);
-}
+import {indicatorOptions, renderSampleReport, renderSampleSheetCard} from "./views";
 
 function mountArticle(view: HTMLElement): void {
     for (const slot of view.querySelectorAll<HTMLElement>("[data-pill]")) {
         slot.appendChild(createIndicatorPill(indicatorOptions(slot.dataset.pill as DoiString)));
     }
-    const article = feedback(POWER_POSING);
-    const pageState = new Map<DoiString, LookupState>();
-    const context = new Map<DoiString, DoiContext>();
-    const referenceFeedback = new Map<DoiString, PubPeerFeedback>();
-    for (const doi of [POWER_POSING, ...REFERENCES]) {
-        pageState.set(doi, lookupState(doi));
-        context.set(doi, doi === POWER_POSING ? "article" : "reference");
-        const thread = feedback(doi);
-        if (thread && doi !== POWER_POSING) referenceFeedback.set(doi, thread);
-    }
-    renderSidePanel(
-        article ? [article] : [],
-        REFERENCES.map((doi) => ({doi, title: paper(doi).title})),
-        pageState, context, referenceFeedback, notices(REFERENCES),
-    );
+    renderSampleReport();
     document.querySelector('#flora-pubpeer-panel [title="Download this report as a PDF"]')?.remove();
 }
 
@@ -59,14 +30,9 @@ function mountSheet(view: HTMLElement): void {
     };
     const open = (): void => {
         reopen.hidden = true;
-        renderSheetsModal(
-            [...rows.keys()].flatMap((doi) => {
-                const result = RECORDS.get(doi);
-                return result ? [{doi, result}] : [];
-            }),
-            notices([...rows.keys()]),
+        renderSampleSheetCard(
+            new Map([...rows].map(([doi, row]) => [doi, row.rowIndex])),
             {onDismiss: closed, onSnooze: closed},
-            {gid: "0", byDoi: new Map([...rows].map(([doi, row]) => [doi, row.rowIndex]))},
         );
     };
     reopen.addEventListener("click", open);
