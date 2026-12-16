@@ -1,11 +1,14 @@
-name: Assign new issues
+name: Assign new issues and pull requests
 
 on:
   issues:
     types: [opened]
+  pull_request_target:
+    types: [opened]
 
 permissions:
   issues: write
+  pull-requests: write
 
 jobs:
   assign:
