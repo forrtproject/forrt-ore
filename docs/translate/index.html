@@ -15,7 +15,7 @@
   <body>
     <header class="top">
       <div class="top-inner">
-        <a class="brand" href="../">
+        <a class="brand" href="./">
           <img src="../img/forrt-logo.svg" alt="" />
           <span><strong>FORRT ORE</strong> translations</span>
         </a>
@@ -133,7 +133,12 @@
         <label>Part <select id="area"><option value="">All parts</option></select></label>
         <label class="grow">Search <input id="search" type="search" placeholder="Find English or translated text" /></label>
       </section>
-      <p class="status review-only" hidden><span id="progress"></span> · <span id="count"></span></p>
+      <p class="status review-only" hidden><span id="progress"></span> · <span id="count"></span><span id="save-status"></span></p>
+      <div id="unsent" class="unsent" role="status" hidden>
+        <p id="unsent-text"></p>
+        <button type="button" class="btn btn-primary" id="unsent-retry">Try again</button>
+        <button type="button" class="btn btn-ghost" id="unsent-download">Download a copy</button>
+      </div>
 
       <div id="list" class="review-only" aria-live="polite" hidden></div>
     </main>

@@ -16,6 +16,24 @@ let reviewerName = (): string => "";
 const picked = new Set<number>();
 let checklistComment: ThreadComment | null = null;
 let lastLoad = 0;
+let restored = false;
+
+const picksKey = (): string => `ore-translation-guide-${lang}`;
+
+function savedPicks(): string[] {
+  try { return JSON.parse(localStorage.getItem(picksKey()) ?? "[]") as string[]; } catch { return []; }
+}
+
+function savePicks(): boolean {
+  const labelOf = labelsOf(q(".guide-body"));
+  try {
+    if (picked.size) localStorage.setItem(picksKey(), JSON.stringify([...picked].map(labelOf)));
+    else localStorage.removeItem(picksKey());
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 async function loadThread(): Promise<ThreadComment[]> {
   try {
@@ -88,6 +106,12 @@ function renderChecklist(comment: ThreadComment): HTMLElement {
   const done = boxes.filter((b) => b.checked || b.hasAttribute("checked")).length;
   q<HTMLElement>(".guide-progress i").style.width = boxes.length ? `${Math.round((done / boxes.length) * 100)}%` : "0";
   q(".guide-progress-text").textContent = `${done} of ${boxes.length} checks confirmed`;
+  if (!restored) {
+    const labelOf = labelsOf(body);
+    const saved = new Set(savedPicks());
+    boxes.forEach((_, i) => { if (saved.has(labelOf(i))) picked.add(i); });
+    restored = true;
+  }
   boxes.forEach((box, i) => {
     if (box.checked || box.hasAttribute("checked")) { picked.delete(i); return; }
     box.disabled = false;
@@ -96,6 +120,7 @@ function renderChecklist(comment: ThreadComment): HTMLElement {
     box.addEventListener("change", () => {
       if (box.checked) picked.add(i); else picked.delete(i);
       updateBar();
+      savePicks();
     });
   });
   updateBar();
@@ -160,8 +185,12 @@ function send(): void {
     onSent: () => {
       picked.clear();
       updateBar();
+      savePicks();
       setTimeout(() => void refresh(), 3000);
     },
+    onFailed: () => savePicks()
+      ? "Your feedback is saved in this browser, so you can close this page and send it later."
+      : "This browser isn't saving your feedback: copy it before you close this page.",
   });
 }
 

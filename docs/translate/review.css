@@ -120,6 +120,9 @@ kbd { border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4p
 @media (max-width: 600px) { .form-pair { grid-template-columns: 1fr; gap: 0; } }
 
 /* Quick-check list */
+.unsent { background: #fff; border: 1px solid var(--bad); border-radius: 8px; padding: 0.8rem 1rem; margin: 0.8rem 0; display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; }
+.unsent[hidden] { display: none; }
+.unsent p { margin: 0; flex: 1 1 300px; }
 .quick-bar { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 0.8rem 1rem; margin-bottom: 0.8rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
 .quick-bar p { margin: 0; flex: 1 1 300px; font-size: 0.92rem; color: var(--ink-soft); }
 .quick-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.8rem; align-items: baseline; background: #fff; border-bottom: 1px solid var(--rule); padding: 0.45rem 0.8rem; font-size: 0.95rem; }

@@ -9,6 +9,7 @@ import {
   formatMessage, formsToMessage, hasChoices, messageArguments, messageForms, styleIssues, translationIssues, type MessageForm, type StyleRule,
 } from "@shared/i18n-format";
 import { guideUnsent, startGuide } from "./guide";
+import { ReviewStore, type LocalEntry, type LocalState } from "./store";
 import { EMAIL, messageDraft, openSend, rememberEmail, savedEmail } from "./relay";
 
 interface SourceEntry { message: string; context?: string; where: string[]; html?: boolean }
@@ -16,8 +17,6 @@ interface TranslationEntry {
   message: string; source: string; status: "machine" | "auto" | "reviewed"; by?: string; note?: string;
   review?: 1 | 2 | 3; reviewReason?: string;
 }
-interface LocalEntry { message: string; source: string; approved: boolean; note?: string }
-interface LocalState { reviewer: string; entries: Record<string, LocalEntry>; sent?: Record<string, string> }
 type Glossary = Record<string, Record<string, string>>;
 interface LanguageInfo {
   name: string; nativeName: string; rules: string[]; avoid?: StyleRule[]; draft: boolean; reviewed?: number; auto?: number; total?: number;
@@ -89,28 +88,43 @@ let tr: Record<string, TranslationEntry> = {};
 let glossary: Glossary = {};
 let state: LocalState = { reviewer: "", entries: {} };
 
-const storageKey = (): string => `ore-translation-review-${lang}`;
-
-function loadState(): void {
-  try {
-    const raw = localStorage.getItem(storageKey());
-    state = raw ? (JSON.parse(raw) as LocalState) : { reviewer: "", entries: {} };
-  } catch {
-    state = { reviewer: "", entries: {} };
-  }
-  state.entries ??= {};
-}
+const storageKey = `ore-translation-review-${lang}`;
+const store = new ReviewStore(storageKey);
 
 let saveTimer: number | undefined;
+let saveFailed = false;
+function saveNow(): boolean {
+  clearTimeout(saveTimer);
+  const saved = store.save(state);
+  if (saved) state = saved;
+  saveFailed = !saved;
+  showSaveStatus(!!saved);
+  showUnsent();
+  return !!saved;
+}
+
 function saveState(): void {
   clearTimeout(saveTimer);
-  saveTimer = window.setTimeout(() => {
-    try {
-      localStorage.setItem(storageKey(), JSON.stringify(state));
-    } catch {
-      // Storage full or blocked: the download still works for this session.
-    }
-  }, 200);
+  saveTimer = window.setTimeout(saveNow, 200);
+}
+
+const timeOf = (date: Date): string => date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+
+function showSaveStatus(saved: boolean): void {
+  $<HTMLElement>("#save-status").textContent = saved && Object.keys(state.entries).length
+    ? ` · Saved in this browser at ${new Date().toLocaleTimeString(undefined, { timeStyle: "short" })}`
+    : "";
+}
+
+function showUnsent(): void {
+  const pending = !!state.sendFailed && unsentIds().length > 0;
+  $<HTMLElement>("#unsent").hidden = !pending && !saveFailed;
+  $<HTMLElement>("#unsent-text").textContent = saveFailed
+    ? "This browser isn't saving your work. Press Download before you close this page so nothing is lost."
+    : pending
+      ? `Your review could not be sent (last tried ${timeOf(new Date(state.sendFailed!))}). Your work is saved in this browser, so you can close this page and send it later.`
+      : "";
+  $<HTMLButtonElement>("#unsent-retry").hidden = !pending;
 }
 
 async function fetchJson<T>(path: string): Promise<T> {
@@ -605,10 +619,17 @@ function sendReview(): void {
     payload: (f) => ({ language: lang, ...f, entries }),
     onSent: (name) => {
       state.sent ??= {};
-      for (const id of ids) state.sent[id] = snapshot(localOf(id)!);
+      for (const id of ids) state.sent[id] = snapshot(entries[id]);
+      delete state.sendFailed;
       if (name !== state.reviewer.trim()) rememberName(name);
-      saveState();
+      saveNow();
       updateProgress();
+    },
+    onFailed: () => {
+      state.sendFailed = new Date().toISOString();
+      return saveNow()
+        ? "Your work is saved in this browser, so you can close this page and send it later."
+        : "This browser isn't saving your work: press Download before you close this page.";
     },
   });
 }
@@ -762,7 +783,8 @@ async function start(): Promise<void> {
   }
   if (!requestedLang || !Object.hasOwn(LANGUAGES, lang)) { showLanding(); return; }
   setMode(true);
-  state.reviewer = savedName();
+  state = store.load();
+  state.reviewer = savedName() || state.reviewer;
   showReviewer();
   let skipped = false;
   try { skipped = sessionStorage.getItem(NAME_SKIPPED_KEY) === "1"; } catch { /* ask again next visit */ }
@@ -798,10 +820,6 @@ async function start(): Promise<void> {
     listEl.replaceChildren(box);
     return;
   }
-  const typed = $<HTMLDialogElement>("#name-dialog").open ? "" : state.reviewer;
-  loadState();
-  state.reviewer = savedName() || typed || state.reviewer;
-  showReviewer();
   for (const a of [...new Set(Object.keys(en).map(area))].sort()) {
     const opt = el("option", "", a);
     opt.value = a;
@@ -811,6 +829,7 @@ async function start(): Promise<void> {
   if (!draft) { showNoDraft(); return; }
   render();
   updateProgress();
+  showUnsent();
 }
 
 $<HTMLFormElement>("#name-form").addEventListener("submit", saveReviewer);
@@ -828,6 +847,8 @@ searchInput.addEventListener("input", () => {
 });
 $<HTMLButtonElement>("#download").addEventListener("click", download);
 $<HTMLButtonElement>("#send-review").addEventListener("click", sendReview);
+$<HTMLButtonElement>("#unsent-retry").addEventListener("click", sendReview);
+$<HTMLButtonElement>("#unsent-download").addEventListener("click", download);
 const fileInput = $<HTMLInputElement>("#load-file");
 $<HTMLButtonElement>("#load").addEventListener("click", () => fileInput.click());
 fileInput.addEventListener("change", () => {
@@ -836,12 +857,20 @@ fileInput.addEventListener("change", () => {
   fileInput.value = "";
 });
 window.addEventListener("beforeunload", (event) => {
-  clearTimeout(saveTimer);
-  try { localStorage.setItem(storageKey(), JSON.stringify(state)); } catch { /* ignore */ }
+  if (requestedLang) saveNow();
   if (unsentIds().length || guideUnsent() || messageDraft()) {
     event.preventDefault();
     event.returnValue = "";
   }
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (requestedLang && document.visibilityState === "hidden") saveNow();
+});
+window.addEventListener("storage", (event) => {
+  if (event.key !== storageKey || !requestedLang) return;
+  saveNow();
+  updateProgress();
 });
 
 void start();

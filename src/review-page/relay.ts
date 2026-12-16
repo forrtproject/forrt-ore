@@ -2,6 +2,7 @@ export const RELAY = "https://ore-translation-feedback.translation-feedback-work
 const TURNSTILE_SITEKEY = "0x4AAAAAAGHA58g-Hyf0_z7d";
 export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const EMAIL_KEY = "ore-translation-reviewer-email";
+const MESSAGE_KEY = `ore-translation-message-${new URLSearchParams(location.search).get("lang") ?? ""}`;
 
 export function savedEmail(): string {
   try { return localStorage.getItem(EMAIL_KEY) ?? ""; } catch { return ""; }
@@ -28,6 +29,7 @@ export interface SendOptions {
   path: "/review" | "/feedback";
   payload: (fields: { name: string; email: string; message: string; website: string; turnstileToken: string }) => unknown;
   onSent: (name: string) => void;
+  onFailed: () => string;
 }
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
@@ -51,6 +53,12 @@ function showError(text: string): void {
   const e = $("send-error");
   e.hidden = !text;
   e.textContent = text;
+}
+
+function rememberMessage(text: string): void {
+  try {
+    if (text) localStorage.setItem(MESSAGE_KEY, text); else localStorage.removeItem(MESSAGE_KEY);
+  } catch { /* the message still applies for this visit */ }
 }
 
 export function messageDraft(): string {
@@ -101,10 +109,11 @@ async function submit(event: SubmitEvent): Promise<void> {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(current.payload({ name, email, message, website: $<HTMLInputElement>("send-website").value, turnstileToken: token })),
-    });
+    }).catch(() => { throw new Error("The server could not be reached."); });
     const data = (await res.json().catch(() => ({}))) as { error?: string };
     if (!res.ok) throw new Error(data.error || "This could not be sent. Please try again.");
     $<HTMLTextAreaElement>("send-message").value = "";
+    rememberMessage("");
     $("send-done-text").textContent = current.doneText;
     $<HTMLFormElement>("send-form").hidden = true;
     $("send-done").hidden = false;
@@ -112,7 +121,8 @@ async function submit(event: SubmitEvent): Promise<void> {
     rememberEmail(email);
     current.onSent(name);
   } catch (err) {
-    showError((err as Error).message || "This could not be sent. Please try again.");
+    const reason = (err as Error).message.replace(/ Your work is still saved in this browser; please try again later\.$/, "");
+    showError(`${reason} ${current.onFailed()}`);
   } finally {
     button.disabled = false;
     token = "";
@@ -120,6 +130,8 @@ async function submit(event: SubmitEvent): Promise<void> {
   }
 }
 
+try { $<HTMLTextAreaElement>("send-message").value = localStorage.getItem(MESSAGE_KEY) ?? ""; } catch { /* start empty */ }
+$("send-message").addEventListener("input", () => rememberMessage(messageDraft()));
 $<HTMLFormElement>("send-form").addEventListener("submit", (e) => void submit(e));
 $("send-cancel").addEventListener("click", () => $<HTMLDialogElement>("send-dialog").close());
 $("send-close").addEventListener("click", () => $<HTMLDialogElement>("send-dialog").close());
