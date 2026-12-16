@@ -1,0 +1,21 @@
+name: Assign new issues and pull requests
+
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  assign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: pozil/auto-assign-issue@d6e511896e5f1d2408e74db74416647d8ff80c8c # v4.1.0
+        with:
+          assignees: Keegan-Vaz
+          abortIfPreviousAssignees: true
+          failsIfUsersCannotBeAssigned: true
