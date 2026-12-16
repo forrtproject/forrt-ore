@@ -536,12 +536,10 @@
     "reviewReason": "Revised in AI review (replaced technical 'Auflösbarkeit' with 'Gültigkeit'); please check."
   },
   "page.refs.comments": {
-    "by": "anthropic/claude-sonnet-5.5",
     "message": "{count, plural, one {# Kommentar} other {# Kommentare}}",
     "source": "{count, plural, one {# comment} other {# comments}}",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Explicit short-label constraint; verify fit on reference rows."
+    "status": "reviewed",
+    "by": "Keegan Vaz"
   },
   "page.refs.heading": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -558,20 +556,16 @@
     "review": 1
   },
   "page.refs.replicationsTag": {
-    "by": "anthropic/claude-sonnet-5.5",
     "message": "{count, plural, one {# Replikation} other {# Replikationen}}",
     "source": "{count, plural, one {# Replication} other {# Replications}}",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Small tag with explicit length constraint; verify fit."
+    "status": "reviewed",
+    "by": "Keegan Vaz"
   },
   "page.refs.reproductionsTag": {
-    "by": "anthropic/claude-sonnet-5.5",
     "message": "{count, plural, one {# Reproduktion} other {# Reproduktionen}}",
     "source": "{count, plural, one {# Reproduction} other {# Reproductions}}",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Small tag with explicit length constraint; verify fit."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "page.refs.showFewer": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -698,12 +692,10 @@
     "review": 1
   },
   "page.sheets.headlineConcern": {
-    "by": "anthropic/claude-sonnet-5.5",
-    "message": "{count, plural, one {# Artikel} other {# Artikel}} mit Expression of Concern",
+    "message": "{count, plural, one {{count} Artikel mit einer Expression of Concern} other {{count} Artikel mit einer Expression of Concern}}",
     "source": "{count, plural, one {# paper} other {# papers}} with an expression of concern",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Scientific concern status and untranslated terminology require careful review."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "page.sheets.headlineReplications": {
     "message": "Replikationsdaten gefunden",
@@ -712,12 +704,10 @@
     "by": "Alyssa Columbus"
   },
   "page.sheets.headlineRetracted": {
-    "by": "anthropic/claude-sonnet-5.5",
     "message": "{count, plural, one {# zurückgezogener Artikel} other {# zurückgezogene Artikel}} in diesem Tabellenblatt",
     "source": "{count, plural, one {# retracted paper} other {# retracted papers}} in this sheet",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Retraction status claim; verify terminology against English-retention rule."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "page.sheets.hide": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -1248,12 +1238,10 @@
     "reviewReason": "Has number or variant forms"
   },
   "pill.oa.versionsShort": {
-    "by": "anthropic/claude-sonnet-5.5",
     "message": "{count, plural, one {# Version} other {# Versionen}}",
     "source": "{count, plural, one {# version} other {# versions}}",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Explicit tight space constraint requires checking plural forms fit."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "pill.oa.viewPdf": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -1372,12 +1360,10 @@
     "reviewReason": "Check technical terminology and suspended hyphen formatting."
   },
   "pill.reps.replicationsRecorded": {
-    "by": "anthropic/claude-sonnet-5.5",
     "message": "{count, plural, one {# Replikation erfasst} other {# Replikationen erfasst}}",
     "source": "{count, plural, one {# replication recorded} other {# replications recorded}}",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Reports recorded replication evidence; verify meaning and count wording."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "pill.reps.replicationsTitle": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -1387,12 +1373,10 @@
     "review": 1
   },
   "pill.reps.reproductionsRecorded": {
-    "by": "anthropic/claude-sonnet-5.5",
     "message": "{count, plural, one {# Reproduktion erfasst} other {# Reproduktionen erfasst}}",
     "source": "{count, plural, one {# reproduction recorded} other {# reproductions recorded}}",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Reports recorded reproduction evidence; verify terminology and count wording."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "pill.reps.reproductionsTitle": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -1528,12 +1512,10 @@
     "by": "Alyssa Columbus"
   },
   "pill.stack.ariaLabel": {
-    "by": "codex-review",
     "message": "{count, plural, one {# Artikel} other {# Artikel}} in dieser Literaturangabe: {dois}. Für Details die Eingabetaste drücken.",
     "source": "{count, plural, one {# paper} other {# papers}} in this reference: {dois}. Press Enter for details.",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Keyboard instruction must accurately describe accessible interaction."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "pill.stack.next": {
     "by": "codex-review",
@@ -1543,12 +1525,10 @@
     "review": 1
   },
   "pill.stack.popoverLabel": {
-    "by": "claude-review",
     "message": "Open-Research-Details zu {count, plural, one {# Artikel} other {# Artikeln}} öffnen",
     "source": "Open research details for {count, plural, one {# paper} other {# papers}}",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Ambiguous English; translation interprets Open as both category and action."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "pill.stack.position": {
     "by": "codex-review",
@@ -1572,20 +1552,16 @@
     "review": 1
   },
   "pill.status.notChecked": {
-    "by": "anthropic/claude-sonnet-5.5",
     "message": "Nicht geprüft",
     "source": "Not checked",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Compact panel has explicit brevity constraint; verify fit."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "pill.status.unavailable": {
-    "by": "anthropic/claude-sonnet-5.5",
     "message": "Nicht verfügbar",
     "source": "Unavailable",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Compact panel has explicit brevity constraint; verify fit."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.block.sub": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -1617,20 +1593,16 @@
     "reviewReason": "Revised in AI review ('Debug aktiv' for natural status chip); please check."
   },
   "popup.debug.hintOff": {
-    "by": "anthropic/claude-sonnet-5.5",
     "message": "Zeigt den Fortschritt von ORE auf jeder Seite an und fügt Problemberichten ein detailliertes Protokoll hinzu.",
     "source": "Shows ORE's progress on each page and adds a detailed log to issue reports.",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Describes detailed log inclusion in issue reports, a data-handling claim."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.debug.hintOn": {
-    "by": "anthropic/claude-sonnet-5.5",
     "message": "Aktiv. Seite neu laden, um den Fortschritt von ORE zu sehen und ein detailliertes Protokoll aufzuzeichnen.",
     "source": "On. Reload the page to see ORE's progress and record a detailed log.",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Reload instruction and log recording claim require careful verification."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.debug.offerCopyLog": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -1669,12 +1641,10 @@
     "review": 1
   },
   "popup.findings.articleNone": {
-    "by": "codex-review",
     "message": "Keine Replikationen, Retractions oder PubPeer-Kommentare gefunden",
     "source": "No replications, retractions or PubPeer comments found",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Reports absence of replication and retraction findings; review scientific implications."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.findings.checked": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -1691,12 +1661,10 @@
     "review": 1
   },
   "popup.findings.checkingCount": {
-    "by": "ai-review",
     "message": "Prüfung läuft ({count})…",
     "source": "Checking {count}…",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Revised in AI review (number-neutral phrasing to avoid singular/plural verb mismatch); please check."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.findings.checkingProgress": {
     "by": "codex-review",
@@ -1706,44 +1674,34 @@
     "review": 1
   },
   "popup.findings.concern": {
-    "by": "anthropic/claude-sonnet-5.5",
     "message": "Expression of Concern",
     "source": "Expression of concern",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Scientific warning status; verify untranslated terminology is appropriate."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.findings.label": {
-    "by": "ai-review",
     "message": "Hinweise auf dieser Seite",
     "source": "Findings on this page",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Revised in AI review (replaced 'Befunde' with 'Hinweise' for extension detections); please check."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.findings.none": {
-    "by": "ai-review",
     "message": "keine Hinweise",
     "source": "no findings",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Revised in AI review (replaced 'Befunde' with 'Hinweise' for extension detections); please check."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.findings.originals": {
-    "by": "ai-review",
     "message": "Replikation von {count, plural, one {# Originalstudie} other {# Originalstudien}}",
     "source": "Replicates {count, plural, one {# original study} other {# original studies}}",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Revised in AI review (noun phrase avoids implying successful replication); please check."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.findings.othersConcern": {
-    "by": "ai-review",
     "message": "{count} mit Expression of Concern",
     "source": "{count} with an expression of concern",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Revised in AI review (dropped singular 'einer' so wording fits plural counts); verify scientific terminology."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.findings.othersPubpeer": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -1760,12 +1718,10 @@
     "review": 1
   },
   "popup.findings.othersRetracted": {
-    "by": "anthropic/claude-sonnet-5.5",
     "message": "{count} zurückgezogen",
     "source": "{count} retracted",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Retraction status requires careful review and consistent English terminology."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.findings.othersUnavailable": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -1799,12 +1755,10 @@
     "reviewReason": "Check disciplinary terminology distinguishing reproduction from replication."
   },
   "popup.findings.retracted": {
-    "by": "anthropic/claude-sonnet-5.5",
     "message": "Zurückgezogen",
     "source": "Retracted",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Retraction status requires careful review and consistent English terminology."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.findings.scopeArticle": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -1843,12 +1797,10 @@
     "review": 1
   },
   "popup.findings.withFindings": {
-    "by": "ai-review",
     "message": "{count} mit Hinweisen",
     "source": "{count} with findings",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Revised in AI review (replaced 'Befunde' with 'Hinweise' for extension detections); please check."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.footerLabel": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -1957,12 +1909,10 @@
     "review": 1
   },
   "popup.status.blockedReload": {
-    "message": "{domain} blockiert – zum Anwenden Seite neu laden",
+    "message": "{domain} blockiert – Seite neu laden, um die Änderung zu übernehmen",
     "source": "Blocked {domain} — reload to apply",
-    "status": "machine",
-    "by": "anthropic/claude-sonnet-5.5",
-    "review": 3,
-    "reviewReason": "Reload instruction must clearly convey how to apply the change."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.status.debugOff": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -1972,12 +1922,10 @@
     "review": 1
   },
   "popup.status.debugOn": {
-    "by": "anthropic/claude-sonnet-5.5",
-    "message": "Debug-Modus ein – Seite neu laden, um den Fortschritt von ORE zu sehen",
+    "message": "Debug-Modus aktiviert – Seite neu laden, um den Fortschritt von ORE anzuzeigen",
     "source": "Debug mode on — reload the page to see ORE's progress",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Required reload instruction; verify action and resulting progress display."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.status.hidden": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -1987,12 +1935,10 @@
     "review": 1
   },
   "popup.status.logNotAttached": {
-    "by": "ai-review",
-    "message": "Protokoll konnte nicht angehängt werden – in den Einstellungen abrufen",
+    "message": "Protokoll konnte nicht angehängt werden – Protokoll aus den Einstellungen abrufen",
     "source": "Couldn't attach the log — grab it from Settings",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Revised in AI review (restored clear infinitive instruction); please check."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.status.nothingOnPage": {
     "by": "ai-review",
@@ -2017,12 +1963,10 @@
     "review": 1
   },
   "popup.status.resumed": {
-    "by": "ai-review",
-    "message": "Auf {domain} fortgesetzt – zum Anwenden Seite neu laden",
+    "message": "Auf {domain} fortgesetzt – Seite neu laden, um die Änderung zu übernehmen",
     "source": "Resumed on {domain} — reload to apply",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Revised in AI review (aligned reload phrasing with blockedReload/unblocked); please check."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.status.sampleFailed": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -2032,28 +1976,22 @@
     "review": 1
   },
   "popup.status.startFailed": {
-    "by": "ai-review",
-    "message": "ORE konnte nicht gestartet werden – Fehler in den Einstellungen melden",
+    "message": "ORE konnte nicht gestartet werden – Problem über die Einstellungen melden",
     "source": "ORE couldn't start — see Settings to report it",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Revised in AI review (clearer infinitive reporting instruction); please check."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.status.stillBlocked": {
     "message": "{domain} bleibt deaktiviert, da eine übergeordnete Domain oder eine Website-Kategorie blockiert ist – Blockierung in den Einstellungen ändern",
     "source": "{domain} is still turned off by a blocked parent domain or site category — edit it in Settings",
-    "status": "machine",
-    "by": "ai-review",
-    "review": 3,
-    "reviewReason": "Revised in AI review (replaced nominalized ending with infinitive instruction and clear target); please check."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.status.unblocked": {
-    "message": "{domain} freigegeben – zum Anwenden Seite neu laden",
+    "message": "{domain} freigegeben – Seite neu laden, um die Änderung zu übernehmen",
     "source": "Unblocked {domain} — reload to apply",
-    "status": "machine",
-    "by": "anthropic/claude-sonnet-5.5",
-    "review": 3,
-    "reviewReason": "Reload instruction must clearly convey how to apply the change."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.subtitle": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -2063,12 +2001,10 @@
     "review": 1
   },
   "popup.tourHelp.checkingText": {
-    "by": "ai-review",
-    "message": "Die Tour startet, sobald ORE mit der Prüfung fertig ist.",
+    "message": "Die Tour startet, sobald ORE die Prüfungen abgeschlossen hat.",
     "source": "The tour starts as soon as ORE has finished.",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Revised in AI review (clarified what ORE must finish); please check."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.tourHelp.checkingTitle": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -2078,12 +2014,10 @@
     "review": 1
   },
   "popup.tourHelp.noPillsText": {
-    "by": "ai-review",
-    "message": "Die Tour erklärt die Markierungen von ORE. Sie lässt sich an einem Beispielartikel ausprobieren (der Artikel öffnet sich in einem neuen Tab).",
+    "message": "Die Tour zeigt die Markierungen von ORE. Die Tour anhand eines Beispielartikels ausprobieren (öffnet sich in einem neuen Tab).",
     "source": "The tour points out ORE's pills. Try it on a sample article (opens in a new tab).",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Revised in AI review (clarified that the sample article opens in a new tab); please check."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.tourHelp.noPillsTitle": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -2100,12 +2034,10 @@
     "review": 1
   },
   "popup.tourHelp.notRunningText": {
-    "by": "codex-review",
-    "message": "Der Tab war vermutlich schon geöffnet, bevor ORE installiert oder aktualisiert wurde. Den Tab neu laden oder einen Beispielartikel öffnen.",
+    "message": "Der Tab war vermutlich bereits geöffnet, bevor ORE installiert oder aktualisiert wurde. Seite neu laden oder ORE anhand eines Beispielartikels ausprobieren.",
     "source": "The tab was probably open before ORE was installed or updated. Reload it, or try a sample article.",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Troubleshooting instructions must accurately identify the tab and recovery actions."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.tourHelp.notRunningTitle": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -2122,12 +2054,10 @@
     "review": 1
   },
   "popup.tourHelp.pausedText": {
-    "by": "ai-review",
-    "message": "ORE ist hier ausgeblendet, pausiert oder ausgeschaltet. Oben wieder einschalten oder einen Beispielartikel öffnen.",
+    "message": "ORE ist hier ausgeblendet, pausiert oder ausgeschaltet. ORE oben wieder einschalten oder anhand eines Beispielartikels ausprobieren.",
     "source": "It's hidden, snoozed or turned off here. Turn it back on above, or try a sample article.",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Revised in AI review (aligned 'ausgeschaltet'/'einschalten' with popup controls); please check."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.tourHelp.pausedTitle": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -2144,12 +2074,10 @@
     "review": 1
   },
   "popup.tourHelp.unavailableText": {
-    "by": "ai-review",
-    "message": "Die Tour an einem Beispielartikel ausprobieren (der Artikel öffnet sich in einem neuen Tab).",
+    "message": "Die Tour anhand eines Beispielartikels ausprobieren (der Artikel öffnet sich in einem neuen Tab).",
     "source": "Try the tour on a sample article (opens in a new tab).",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Revised in AI review (clarified that the sample article opens in a new tab); please check."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.tourHelp.unavailableTitle": {
     "by": "ai-review",
@@ -2160,13 +2088,10 @@
     "reviewReason": "Revised in AI review (clarified internal browser pages); please check."
   },
   "popup.tourPage": {
-    "by": "codex-review",
     "message": "Tour starten",
-    "note": "Shortened to fit the 300px popup footer.",
     "source": "Tour this page",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Drops this-page scope, potentially obscuring distinction from the sample tour."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "popup.troubleshooting": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -2211,28 +2136,22 @@
     "review": 1
   },
   "progress.tab.clearSummary": {
-    "by": "codex-review",
     "message": "{count, plural, one {Keine Hinweise zu diesem Artikel – # Artikel geprüft: keine Retractions, Expressions of Concern, Replikationen oder Reproduktionen.} other {Keine Hinweise auf dieser Seite – # Artikel geprüft: keine Retractions, Expressions of Concern, Replikationen oder Reproduktionen.}}",
     "source": "{count, plural, one {No flags for this paper — Checked # paper: no retractions, concerns, replications or reproductions.} other {No flags on this page — Checked # papers: no retractions, concerns, replications or reproductions.}}",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Claims absence of scientific flags; terminology and scope need careful review."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "progress.tab.clearSummaryPubPeer": {
-    "by": "codex-review",
     "message": "{count, plural, one {Keine Hinweise zu diesem Artikel – # Artikel geprüft: keine Retractions, Expressions of Concern, Replikationen, Reproduktionen oder PubPeer-Kommentare.} other {Keine Hinweise auf dieser Seite – # Artikel geprüft: keine Retractions, Expressions of Concern, Replikationen, Reproduktionen oder PubPeer-Kommentare.}}",
     "source": "{count, plural, one {No flags for this paper — Checked # paper: no retractions, concerns, replications, reproductions or PubPeer comments.} other {No flags on this page — Checked # papers: no retractions, concerns, replications, reproductions or PubPeer comments.}}",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Claims absence of scientific flags and comments; verify scope and terminology."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "progress.toast.defaultLabel": {
-    "by": "codex-review",
-    "message": "ORE fragt Daten zu den Artikeln auf dieser Seite ab…",
+    "message": "ORE sucht nach Informationen zu den Artikeln auf dieser Seite…",
     "source": "ORE is looking up the papers on this page…",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Explicit data-query wording merits checking against actual data-handling behavior."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "progress.toast.dismiss": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -2242,12 +2161,10 @@
     "review": 1
   },
   "progress.toast.doneIn": {
-    "by": "ai-review",
     "message": "Fertig nach {duration}",
     "source": "Done in {duration}",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Revised in AI review ('nach' instead of 'in' so duration reads as elapsed time, not ETA); please check."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "progress.toast.settling": {
     "by": "codex-review",
@@ -2264,12 +2181,11 @@
     "review": 1
   },
   "pubpeer.comment.authorResponse": {
-    "by": "ai-review",
-    "message": "Antwort der Autorinnen und Autoren",
+    "message": "Antwort von Autorin oder Autor",
     "source": "Author response",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Revised in AI review (paired forms per style guide instead of abstract 'Autorenschaft'); check badge length."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke",
+    "note": "Mehrzahl => Einzahl"
   },
   "pubpeer.comment.editorResponse": {
     "by": "codex-review",
@@ -2287,12 +2203,10 @@
     "review": 1
   },
   "report.colophon.caveat": {
-    "by": "ai-review",
     "message": "Replikationsergebnisse sind ein Ausgangspunkt für die Beurteilung, kein Urteil.",
     "source": "Replication evidence is a starting point for judgement, not a verdict.",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Revised in AI review (replaced 'Belege aus Replikationen' and removed added qualifiers); please check."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "report.colophon.compiled": {
     "by": "ai-review",
@@ -2303,12 +2217,10 @@
     "reviewReason": "Revised in AI review (fixed article agreement across named sources); please check."
   },
   "report.notice.concern": {
-    "by": "anthropic/claude-sonnet-5.5",
     "message": "Zu diesem Artikel liegt eine Expression of Concern vor.",
     "source": "This article has an expression of concern.",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Scientific concern status requires careful terminology review."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "report.notice.read": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -2318,12 +2230,10 @@
     "review": 1
   },
   "report.notice.retracted": {
-    "by": "anthropic/claude-sonnet-5.5",
     "message": "Dieser Artikel wurde zurückgezogen.",
     "source": "This article has been retracted.",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Retraction status requires careful review against required English terminology."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "report.pdf.compiled": {
     "by": "ai-review",
@@ -2419,13 +2329,10 @@
     "reviewReason": "Check field-specific terminology and distinction from replications."
   },
   "report.tag.concern": {
-    "by": "codex-review",
-    "message": "Bedenken",
-    "note": "„Bedenken“ ist das kurze Label für eine Expression of Concern; der vollständige Fachbegriff bleibt in den Details erhalten.",
+    "message": "Expression of Concern",
     "source": "Concern",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Space-constrained scientific status; Bedenken may obscure formal expression of concern."
+    "status": "reviewed",
+    "by": "Irene Sophia Plank"
   },
   "report.tag.inAtlas": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -2459,12 +2366,10 @@
     "reviewReason": "Check terminology distinguishing reproduction from replication."
   },
   "report.tag.retracted": {
-    "by": "anthropic/claude-sonnet-5.5",
     "message": "Zurückgezogen",
     "source": "Retracted",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Retraction status requires careful review; English terminology rule may apply."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "report.title": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -2547,12 +2452,10 @@
     "review": 1
   },
   "search.retry.unavailable": {
-    "by": "anthropic/claude-sonnet-5.5",
     "message": "{number, select, plural {{list} sind nicht verfügbar.} other {{list} ist nicht verfügbar.}}",
     "source": "{number, select, plural {{list} are unavailable.} other {{list} is unavailable.}}",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Single list item Prüfungen auf Retractions requires plural verb agreement."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "search.stage.augmenting": {
     "by": "ai-review",
@@ -2571,12 +2474,10 @@
     "reviewReason": "Revised in AI review (replaced technical 'Auflösung' with 'Gültigkeit'); please check."
   },
   "search.stage.lookingUp": {
-    "by": "ai-review",
-    "message": "{count, plural, one {# DOI} other {# verschiedene DOIs}} gefunden – Abfrage läuft…",
+    "message": "{count, plural, one {{count} DOI gefunden – Abfrage läuft…} other {{count} verschiedene DOIs gefunden – Abfrage läuft…}}",
     "source": "Found {count, plural, one {# unique DOI} other {# unique DOIs}} — looking them up…",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Revised in AI review (replaced misleading 'eindeutige' with distinct-count wording); please check."
+    "status": "reviewed",
+    "by": "Irene Sophia Plank"
   },
   "search.stage.markingUp": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -2595,12 +2496,10 @@
     "reviewReason": "Has number or variant forms"
   },
   "search.stage.resolving": {
-    "by": "ai-review",
     "message": "{count, plural, one {DOI für # {site}-Eintrag wird ermittelt…} other {DOIs für # {site}-Einträge werden ermittelt…}}",
     "source": "Resolving {count, plural, one {# {site} record} other {# {site} records}} to DOIs…",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Revised in AI review (replaced awkward 'zu DOIs aufgelöst' with natural lookup phrasing); please check."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "settings.blocklist.add": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -2638,12 +2537,10 @@
     "review": 1
   },
   "settings.blocklist.intro": {
-    "by": "anthropic/claude-sonnet-5.5",
-    "message": "ORE läuft standardmäßig auf allen Websites. Hier können Domains hinzugefügt werden, um zu verhindern, dass ORE sie durchsucht.",
+    "message": "ORE ist standardmäßig auf allen Websites aktiv. Hier Domains hinzufügen, um sie von der Prüfung auszuschließen.",
     "source": "ORE runs on all websites by default. Add domains here to prevent it from scanning them.",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Describes scanning scope and how to prevent scanning."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "settings.blocklist.invalid": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -2689,20 +2586,16 @@
     "reviewReason": "Check Leistung versus Performance for this settings section."
   },
   "settings.cache.hint": {
-    "by": "anthropic/claude-sonnet-5.5",
-    "message": "Wie viele Abfragedaten ORE auf diesem Computer speichert",
+    "message": "Menge der Abfragedaten, die ORE auf diesem Computer speichert",
     "source": "How much lookup data ORE keeps on this computer",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Makes a claim about local data storage."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "settings.cache.intro": {
-    "by": "ai-review",
-    "message": "ORE speichert Abfrageergebnisse auf diesem Computer, damit Seiten bei erneuten Besuchen schneller laden. Mindestens <strong>10</strong> MB; für unbegrenzten Speicher <strong>0</strong> eingeben. Die Einstellungen, das Diagnoseprotokoll und die Retraction-Liste zählen nicht dazu.",
+    "message": "ORE speichert Abfrageergebnisse auf diesem Computer, damit Seiten bei erneuten Besuchen schneller geladen werden. Mindestens <strong>10</strong> MB; für eine unbegrenzte Speichermenge <strong>0</strong> eingeben. Die Einstellungen, das Diagnoseprotokoll und die Retraction-Liste werden dabei nicht mitgerechnet.",
     "source": "ORE keeps lookup results on this computer so repeat visits load faster. Minimum <strong>10</strong> MB; enter <strong>0</strong> for no limit. Your settings, the diagnostic log and the retraction list do not count towards it.",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Revised in AI review (smoothed numeric instruction and aligned Retraction-Liste with glossary); verify storage claims."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "settings.cache.label": {
     "by": "anthropic/claude-sonnet-5.5",
@@ -2783,12 +2676,10 @@
     "review": 1
   },
   "settings.citation.sourceText": {
-    "by": "codex-review",
     "message": "Literaturangaben stammen von <a href=\"https://api.crossref.org\" target=\"_blank\" rel=\"noopener\">Crossref</a>, ersatzweise von doi.org, und werden nur auf Anforderung abgerufen. Das Beispiel unten ist eine solche Anfrage.",
     "source": "Citations come from <a href=\"https://api.crossref.org\" target=\"_blank\" rel=\"noopener\">Crossref</a>, with doi.org as a fallback, and are fetched only when you ask for one. The sample below is one such request.",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Describes external requests, fallback sources, and when data is fetched."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "settings.citation.title": {
     "by": "codex-review",
@@ -2833,12 +2724,10 @@
     "review": 1
   },
   "settings.commenters.intro": {
-    "by": "codex-review",
-    "message": "Kommentare unter diesen Anzeigenamen werden im Bericht von ORE ausgeblendet. FORRT ist standardmäßig stummgeschaltet, da der Bericht bereits die Replikationsdaten von FLoRA zeigt. Einen Namen unten entfernen, um die zugehörigen Kommentare wieder anzuzeigen.",
+    "message": "Kommentare unter diesen Anzeigenamen werden im Bericht von ORE ausgeblendet. Kommentare von FORRT werden standardmäßig ausgeblendet, da der Bericht bereits die Replikationsdaten von FLoRA enthält. Einen Namen unten entfernen, um die zugehörigen Kommentare wieder anzuzeigen.",
     "source": "Comments by these display names are hidden in ORE's report. FORRT is muted by default because the report already shows FLoRA's replication data. Remove a name below to see its comments again.",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Explains filtering defaults, replication-data rationale, and instructions for restoring comments."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "settings.commenters.label": {
     "by": "ai-review",
@@ -2900,36 +2789,28 @@
     "review": 1
   },
   "settings.data.failedBoth": {
-    "by": "codex-review",
     "message": "Retractions und Registered Reports konnten nicht heruntergeladen werden – die bisherige Kopie wird weiterverwendet.",
     "source": "Couldn't download retractions or Registered Reports — the previous copy is still in use.",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Claims failed downloads leave previously stored reference data in use."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "settings.data.failedRegisteredReports": {
-    "by": "anthropic/claude-sonnet-5.5",
     "message": "Registered Reports konnten nicht heruntergeladen werden – die bisherige Kopie wird weiterverwendet.",
     "source": "Couldn't download Registered Reports — the previous copy is still in use.",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Claims failed download leaves previously stored reference data in use."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "settings.data.failedRetractions": {
-    "by": "codex-review",
     "message": "Retractions konnten nicht heruntergeladen werden – die bisherige Kopie wird weiterverwendet.",
     "source": "Couldn't download retractions — the previous copy is still in use.",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Claims failed download leaves previously stored reference data in use."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "settings.data.intro": {
-    "by": "codex-review",
     "message": "ORE gleicht Artikel mit einer lokalen Kopie der Datenbank von <a href=\"https://retractionwatch.com/\" target=\"_blank\" rel=\"noopener\">Retraction Watch</a> und der Bibliothek für <a href=\"https://www.zotero.org/groups/5937153/registered_reports\" target=\"_blank\" rel=\"noopener\">Registered Reports</a> ab. Beide werden wöchentlich im Hintergrund aktualisiert; die Aktualisierung kann auch sofort oder bei jedem Start des Browsers erfolgen.",
     "source": "ORE checks papers against a local copy of the <a href=\"https://retractionwatch.com/\" target=\"_blank\" rel=\"noopener\">Retraction Watch</a> database and the <a href=\"https://www.zotero.org/groups/5937153/registered_reports\" target=\"_blank\" rel=\"noopener\">Registered Reports</a> library. Both are refreshed weekly in the background; refresh them now, or every time the browser starts.",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "Describes local data storage, background refreshes, and configurable download timing."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "settings.data.loading": {
     "by": "codex-review",
@@ -2968,12 +2849,10 @@
     "reviewReason": "Revised in AI review (replaced '&amp;' with 'und'); please check."
   },
   "settings.data.startupOff": {
-    "by": "anthropic/claude-sonnet-5.5",
     "message": "Beide Listen werden wöchentlich aktualisiert.",
     "source": "Both lists will be refreshed weekly.",
-    "status": "machine",
-    "review": 3,
-    "reviewReason": "States the automatic reference-data refresh schedule."
+    "status": "reviewed",
+    "by": "Jasmin Dönicke"
   },
   "settings.data.startupOn": {
     "by": "anthropic/claude-sonnet-5.5",

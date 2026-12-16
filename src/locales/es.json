@@ -2,18 +2,14 @@
   "editor.docs.refreshUnavailable": {
     "message": "ORE: no se puede actualizar el documento completo. El informe sigue mostrando los resultados de la última verificación completada y puede no reflejar los cambios recientes. Se volverá a intentar automáticamente.",
     "source": "ORE: Full-document refresh unavailable. The report retains the last successful scan and may miss recent edits. Retrying automatically.",
-    "status": "machine",
-    "by": "ai-review",
-    "review": 2,
-    "reviewReason": "Long status message; replaced awkward 'análisis correcto' and clarified previous results remain shown"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "editor.docs.scanUnavailable": {
-    "message": "ORE: no se puede analizar el documento completo. Solo se verificaron las páginas visibles. Se volverá a intentar automáticamente.",
+    "message": "ORE: No se puede analizar el documento completo. Solo se verificaron las páginas visibles. Se volverá a intentar automáticamente.",
     "source": "ORE: Full-document scan unavailable. Only visible pages have been checked. Retrying automatically.",
-    "status": "machine",
-    "by": "ai-review",
-    "review": 2,
-    "reviewReason": "Aligned verb tense with pan-Hispanic preterite used across catalog"
+    "status": "reviewed",
+    "by": "Julio Núñez Abarca"
   },
   "editor.title.googleDocFallback": {
     "message": "Documento de Google",
@@ -43,12 +39,10 @@
     "by": "Lusnelli"
   },
   "notice.error.openFailedCopied": {
-    "message": "No se pudo abrir el formulario de incidencias: el enlace está en su portapapeles.",
+    "message": "No se pudo abrir el formulario de incidencias: el enlace está en el portapapeles.",
     "source": "Couldn't open the issue form — the link is on your clipboard.",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Check natural phrasing of clipboard clause"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "notice.error.report": {
     "message": "Notificar",
@@ -60,10 +54,8 @@
   "notice.feedback.accept": {
     "message": "Enviar opinión",
     "source": "Give feedback",
-    "status": "machine",
-    "by": "ai-review",
-    "review": 2,
-    "reviewReason": "Removed possessive 'su' from button label"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "notice.feedback.close": {
     "message": "Cerrar",
@@ -89,18 +81,14 @@
   "notice.feedback.title": {
     "message": "¿Qué tal funciona ORE?",
     "source": "How is ORE working for you?",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Lost 'for you'; check tone"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "notice.updated.message": {
     "message": "ORE se actualizó: vuelva a cargar esta página para ejecutar las verificaciones.",
     "source": "ORE was updated — reload this page to run checks.",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Check 'ejecutar las verificaciones' naturalness"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "notice.updated.reload": {
     "message": "Recargar",
@@ -112,10 +100,8 @@
   "page.comments.allHidden": {
     "message": "Todos los comentarios de aquí son de personas que ocultó en Configuración.",
     "source": "Every comment here is from a commenter you've hidden in Settings.",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Check 'de aquí' and 'personas que ocultó' phrasing"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.comments.heading": {
     "message": "Comentarios",
@@ -127,10 +113,8 @@
   "page.comments.loadFailed": {
     "message": "No se pudieron cargar los comentarios en PubPeer aquí.",
     "source": "PubPeer comments couldn't be loaded here.",
-    "status": "machine",
-    "by": "ai-review",
-    "review": 2,
-    "reviewReason": "Smoothed word order"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.comments.loading": {
     "message": "Cargando comentarios…",
@@ -177,10 +161,8 @@
   "page.comments.unavailableText": {
     "message": "No se pudo verificar si existe un debate. La demás información disponible se muestra arriba.",
     "source": "Discussion status could not be checked. Other available findings are shown above.",
-    "status": "machine",
-    "by": "ai-review",
-    "review": 2,
-    "reviewReason": "Clarified discussion check and avoided ambiguous 'resultados'"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.comments.unavailableTitle": {
     "message": "PubPeer no disponible",
@@ -233,18 +215,14 @@
   "page.list.and": {
     "message": "{first} y {last}",
     "source": "{first} and {last}",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Spanish 'y' becomes 'e' before i-/hi- words"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.notice.viewConcern": {
     "message": "Ver el aviso de expresión de preocupación",
     "source": "View the expression-of-concern notice",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Check 'aviso de expresión de preocupación' phrasing"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.notice.viewRetraction": {
     "message": "Ver el aviso de retractación",
@@ -360,26 +338,20 @@
   "page.panel.moreOriginals": {
     "message": "{count, plural, one {Mostrar # artículo original más} many {Mostrar # artículos originales más} other {Mostrar # artículos originales más}}",
     "source": "{count, plural, one {Show # more original paper} other {Show # more original papers}}",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Check word order 'artículos originales más'"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.panel.moreReplications": {
     "message": "{count, plural, one {Mostrar # replicación más} many {Mostrar # replicaciones más} other {Mostrar # replicaciones más}}",
     "source": "{count, plural, one {Show # more replication} other {Show # more replications}}",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Has number or variant forms"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.panel.moreReproductions": {
     "message": "{count, plural, one {Mostrar # reproducción más} many {Mostrar # reproducciones más} other {Mostrar # reproducciones más}}",
     "source": "{count, plural, one {Show # more reproduction} other {Show # more reproductions}}",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Has number or variant forms"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.panel.openInFlora": {
     "message": "Abrir en FLoRA",
@@ -398,10 +370,8 @@
   "page.panel.originalsHeading": {
     "message": "{count, plural, one {Artículo original} many {Artículos originales} other {Artículos originales}} ({count})",
     "source": "{count, plural, one {Original Paper} other {Original Papers}} ({count})",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Has number or variant forms"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.panel.pdfFailed": {
     "message": "No se pudo crear el PDF",
@@ -413,50 +383,38 @@
   "page.panel.replicationsHeading": {
     "message": "{count, plural, one {Replicación} many {Replicaciones} other {Replicaciones}} ({count})",
     "source": "{count, plural, one {Replication} other {Replications}} ({count})",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Has number or variant forms"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.panel.reproductionsHeading": {
     "message": "{count, plural, one {Reproducción} many {Reproducciones} other {Reproducciones}} ({count})",
     "source": "{count, plural, one {Reproduction} other {Reproductions}} ({count})",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Has number or variant forms"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.panel.untitled": {
     "message": "Desconocido",
     "source": "Unknown",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Masculine 'Desconocido' must agree with implied noun"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.progress.augmentingRefs": {
     "message": "Completando {count, plural, one {# referencia} many {# referencias} other {# referencias}} sin DOI…",
     "source": "Augmenting {count, plural, one {# reference} other {# references}} without a DOI…",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "'Completando' for augmenting; check meaning"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.progress.exportingSheet": {
     "message": "Exportando esta pestaña…",
     "source": "Exporting this sheet tab…",
-    "status": "machine",
-    "by": "ai-review",
-    "review": 2,
-    "reviewReason": "Simplified clunky 'pestaña de la hoja'"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.progress.foundDois": {
     "message": "{count, plural, one {Se encontró # DOI} many {Se encontraron # DOI} other {Se encontraron # DOI}} en esta página",
     "source": "Found {count, plural, one {# DOI} other {# DOIs}} on this page",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Has number or variant forms"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.progress.generatingReport": {
     "message": "Generando el informe…",
@@ -475,66 +433,50 @@
   "page.progress.lookupDois": {
     "message": "Buscando {count, plural, one {# DOI} many {# DOI} other {# DOI}} en FLoRA…",
     "source": "Looking up {count, plural, one {# DOI} other {# DOIs}} in FLoRA…",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Has number or variant forms"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.progress.lookupRefs": {
     "message": "Buscando {count, plural, one {# referencia} many {# referencias} other {# referencias}} en FLoRA…",
     "source": "Looking up {count, plural, one {# reference} other {# references}} in FLoRA…",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Has number or variant forms"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.progress.markingUp": {
     "message": "Marcando la página…",
     "source": "Marking up the page…",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "'Marcando la página' for marking up; check sense"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.progress.markingUpRefs": {
     "message": "Marcando {count, plural, one {# referencia} many {# referencias} other {# referencias}}…",
     "source": "Marking up {count, plural, one {# reference} other {# references}}…",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "'Marcando' references; check sense"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.progress.pubpeer": {
     "message": "Consultando PubPeer para {count, plural, one {# artículo} many {# artículos} other {# artículos}}…",
     "source": "Checking PubPeer for {count, plural, one {# paper} other {# papers}}…",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Has number or variant forms"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.progress.resolvingRefs": {
     "message": "Identificando referencias sin DOI…",
     "source": "Resolving references without a DOI…",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "'Identificando' for resolving; acceptable but check"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.progress.retractionsDois": {
     "message": "Buscando retractaciones en {count, plural, one {# DOI} many {# DOI} other {# DOI}}…",
     "source": "Checking {count, plural, one {# DOI} other {# DOIs}} for retractions…",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Has number or variant forms"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.progress.retractionsRefs": {
     "message": "Buscando retractaciones en {count, plural, one {# referencia} many {# referencias} other {# referencias}}…",
     "source": "Checking {count, plural, one {# reference} other {# references}} for retractions…",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Has number or variant forms"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.progress.scanning": {
     "message": "Buscando DOI en esta página…",
@@ -546,26 +488,20 @@
   "page.progress.validating": {
     "message": "Comprobando la validez de {count, plural, one {# DOI} many {# DOI} other {# DOI}}…",
     "source": "Checking {count, plural, one {# DOI} other {# DOIs}} resolve…",
-    "status": "machine",
-    "by": "ai-review",
-    "review": 2,
-    "reviewReason": "Has number or variant forms; replaced literal 'se resuelve'"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.refs.comments": {
     "message": "{count, plural, one {# comentario} many {# comentarios} other {# comentarios}}",
     "source": "{count, plural, one {# comment} other {# comments}}",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Has number or variant forms"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.refs.heading": {
     "message": "Referencias con etiquetas ({count})",
     "source": "References with Tags ({count})",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Tags as 'etiquetas' also used for pill; check consistency"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.refs.matchedByPmc": {
     "message": "Coincidencia por ID de PMC",
@@ -577,18 +513,14 @@
   "page.refs.replicationsTag": {
     "message": "{count, plural, one {# replicación} many {# replicaciones} other {# replicaciones}}",
     "source": "{count, plural, one {# Replication} other {# Replications}}",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Has number or variant forms"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.refs.reproductionsTag": {
     "message": "{count, plural, one {# reproducción} many {# reproducciones} other {# reproducciones}}",
     "source": "{count, plural, one {# Reproduction} other {# Reproductions}}",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Has number or variant forms"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.refs.showFewer": {
     "message": "Mostrar menos referencias",
@@ -600,10 +532,8 @@
   "page.refs.showMore": {
     "message": "{count, plural, one {Mostrar # referencia más} many {Mostrar # referencias más} other {Mostrar # referencias más}}",
     "source": "{count, plural, one {Show # more reference} other {Show # more references}}",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Has number or variant forms"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "page.refs.viewInAtlas": {
     "message": "Ver en Atlas",
@@ -643,10 +573,8 @@
   "page.rr.tagStage": {
     "message": "Registered Report · Fase {stage}",
     "source": "Registered Report · Stage {stage}",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "'Fase' for Stage; confirm community term"
+    "status": "reviewed",
+    "by": "Julio Núñez Abarca"
   },
   "page.setup.body": {
     "message": "Introduzca una dirección de correo electrónico para habilitar la búsqueda de coincidencias por título y de publicaciones de acceso abierto. Las comprobaciones de replicaciones, retractaciones y comentarios en PubPeer basadas en el DOI funcionan sin necesidad de proporcionar el correo electrónico. En Configuración se explica cómo Crossref, OpenAlex, Unpaywall y NCBI reciben esta dirección.",
@@ -664,18 +592,14 @@
   "page.setup.remindDays": {
     "message": "{count, plural, one {# día} many {# días} other {# días}}",
     "source": "{count, plural, one {# day} other {# days}}",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Has number or variant forms"
+    "status": "reviewed",
+    "by": "Julio Núñez Abarca"
   },
   "page.setup.remindHours": {
     "message": "{count, plural, one {# hora} many {# horas} other {# horas}}",
     "source": "{count, plural, one {# hour} other {# hours}}",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Has number or variant forms"
+    "status": "reviewed",
+    "by": "Julio Núñez Abarca"
   },
   "page.setup.remindLater": {
     "message": "Recordármelo más tarde",
@@ -694,10 +618,8 @@
   "page.setup.remindWeeks": {
     "message": "{count, plural, one {# semana} many {# semanas} other {# semanas}}",
     "source": "{count, plural, one {# week} other {# weeks}}",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Has number or variant forms"
+    "status": "reviewed",
+    "by": "Julio Núñez Abarca"
   },
   "page.setup.title": {
     "message": "Configuración opcional del correo electrónico",
@@ -716,10 +638,8 @@
   "page.sheets.headlineConcern": {
     "message": "{count, plural, one {# artículo} many {# artículos} other {# artículos}} con expresión de preocupación",
     "source": "{count, plural, one {# paper} other {# papers}} with an expression of concern",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Missing article 'una'; check headline flow"
+    "status": "reviewed",
+    "by": "Julio Núñez Abarca"
   },
   "page.sheets.headlineReplications": {
     "message": "Se encontraron datos de replicación",
@@ -731,10 +651,8 @@
   "page.sheets.headlineRetracted": {
     "message": "{count, plural, one {# artículo retractado} many {# artículos retractados} other {# artículos retractados}} en esta hoja",
     "source": "{count, plural, one {# retracted paper} other {# retracted papers}} in this sheet",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Has number or variant forms"
+    "status": "reviewed",
+    "by": "Julio Núñez Abarca"
   },
   "page.sheets.hide": {
     "message": "Ocultar en esta hoja",
@@ -760,26 +678,20 @@
   "page.sheets.noticesHeading": {
     "message": "Retirados o cuestionados",
     "source": "Withdrawn or questioned",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Masculine plural must fit implied 'artículos'"
+    "status": "reviewed",
+    "by": "Julio Núñez Abarca"
   },
   "page.sheets.replicationsLabel": {
     "message": "{count, plural, one {Replicación} many {Replicaciones} other {Replicaciones}}",
     "source": "{count, plural, one {Replication} other {Replications}}",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Has number or variant forms"
+    "status": "reviewed",
+    "by": "Julio Núñez Abarca"
   },
   "page.sheets.reproductionsLabel": {
     "message": "{count, plural, one {Reproducción} many {Reproducciones} other {Reproducciones}}",
     "source": "{count, plural, one {Reproduction} other {Reproductions}}",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Has number or variant forms"
+    "status": "reviewed",
+    "by": "Julio Núñez Abarca"
   },
   "page.sheets.snooze": {
     "message": "Pausar {count} min",
@@ -791,18 +703,14 @@
   "page.sheets.snoozeTitle": {
     "message": "Ocultar esta tarjeta durante {count, plural, one {# minuto} many {# minutos} other {# minutos}}",
     "source": "Hide this card for {count, plural, one {# minute} other {# minutes}}",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "Has number or variant forms"
+    "status": "reviewed",
+    "by": "Julio Núñez Abarca"
   },
   "page.sheets.summaryChecked": {
     "message": "Se verificaron los DOI de esta hoja de cálculo en la base de datos de Retraction Watch.",
     "source": "Checked the DOIs in this spreadsheet against the Retraction Watch database.",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 2,
-    "reviewReason": "'verificaron ... en la base' preposition; check"
+    "status": "reviewed",
+    "by": "Julio Núñez Abarca"
   },
   "page.sheets.summaryFound": {
     "message": "Se encontraron datos de replicación y reproducción para <strong>{count, plural, one {# DOI} many {# DOI} other {# DOI}}</strong> en esta hoja de cálculo.",
@@ -918,28 +826,22 @@
     "by": "Lusnelli"
   },
   "pill.aria.notice": {
-    "message": "Abrir los detalles de investigación abierta de {doi}: {notice, select, concern {expresión de preocupación} other {retractado}}. Pulse Intro para ver más.",
+    "message": "{notice, select, concern {Detalles de investigación abierta de {doi}: expresión de preocupación. Pulse Enter para ver más.} other {Detalles de investigación abierta de {doi}: retractado. Pulse Enter para ver más.}}",
     "source": "Open research details for {doi}: {notice, select, concern {expression of concern} other {retracted}}. Press Enter for more.",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 3,
-    "reviewReason": "Aligned with the reviewer's wording of pill.aria.noFlags; please check"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "pill.aria.noticeAndStudies": {
-    "message": "Abrir los detalles de investigación abierta de {doi}: {notice, select, concern {expresión de preocupación} other {retractado}}, {count, plural, one {# estudio de replicación o reproducción} many {# estudios de replicación o reproducción} other {# estudios de replicación o reproducción}}. Pulse Intro para ver más.",
+    "message": "{notice, select, concern {{count, plural, one {Detalles de investigación abierta de {doi}: expresión de preocupación, {count} estudio de replicación o reproducción. Pulse Enter para ver más.} many {Detalles de investigación abierta de {doi}: expresión de preocupación, {count} estudios de replicación o reproducción. Pulse Enter para ver más.} other {Detalles de investigación abierta de {doi}: expresión de preocupación, {count} estudios de replicación o reproducción. Pulse Enter para ver más.}}} other {{count, plural, one {Detalles de investigación abierta de {doi}: retractado, {count} estudio de replicación o reproducción. Pulse Enter para ver más.} many {Detalles de investigación abierta de {doi}: retractado, {count} estudios de replicación o reproducción. Pulse Enter para ver más.} other {Detalles de investigación abierta de {doi}: retractado, {count} estudios de replicación o reproducción. Pulse Enter para ver más.}}}}",
     "source": "Open research details for {doi}: {notice, select, concern {expression of concern} other {retracted}}, {count, plural, one {# replication or reproduction study} other {# replication or reproduction studies}}. Press Enter for more.",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 3,
-    "reviewReason": "Aligned with the reviewer's wording of pill.aria.noFlags; please check"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "pill.aria.studies": {
-    "message": "Abrir los detalles de investigación abierta de {doi}: {count, plural, one {# estudio de replicación o reproducción} many {# estudios de replicación o reproducción} other {# estudios de replicación o reproducción}}. Pulse Intro para ver más.",
+    "message": "{count, plural, one {Detalles de investigación abierta de {doi}: {count} estudio de replicación o reproducción. Pulse Enter para ver más.} many {Detalles de investigación abierta de {doi}: {count} estudios de replicación o reproducción. Pulse Enter para ver más.} other {Detalles de investigación abierta de {doi}: {count} estudios de replicación o reproducción. Pulse Enter para ver más.}}",
     "source": "Open research details for {doi}: {count, plural, one {# replication or reproduction study} other {# replication or reproduction studies}}. Press Enter for more.",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 3,
-    "reviewReason": "Aligned with the reviewer's wording of pill.aria.noFlags; please check"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "pill.cite.copiedToast": {
     "message": "Cita en formato {style} copiada",
@@ -1313,10 +1215,8 @@
   "pill.popover.label": {
     "message": "Detalles de investigación abierta de {doi}",
     "source": "Open research details for {doi}",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 3,
-    "reviewReason": "Aligned with the reviewer's wording of pill.aria.noFlags; please check"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "pill.provenance.matchedByTitle": {
     "message": "Coincidencia por título: compruebe que sea el artículo correcto",
@@ -2814,12 +2714,10 @@
     "review": 1
   },
   "settings.citation.sourceText": {
-    "message": "Las citas proceden de <a href=\"https://api.crossref.org\" target=\"_blank\" rel=\"noopener\">Crossref</a>, con doi.org como alternativa, y solo se obtienen cuando usted las solicita. El ejemplo de abajo es una de esas solicitudes.",
+    "message": "Las citas proceden de <a href=\"https://api.crossref.org\" target=\"_blank\" rel=\"noopener\">Crossref</a>, con doi.org como alternativa, y solo se obtienen cuando las solicita. El ejemplo de abajo es una de esas solicitudes.",
     "source": "Citations come from <a href=\"https://api.crossref.org\" target=\"_blank\" rel=\"noopener\">Crossref</a>, with doi.org as a fallback, and are fetched only when you ask for one. The sample below is one such request.",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 3,
-    "reviewReason": "Data-handling claim about when requests are made"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "settings.citation.title": {
     "message": "Estilo de cita",
@@ -2875,10 +2773,8 @@
   "settings.commenters.label": {
     "message": "Comentarista",
     "source": "Commenter",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 3,
-    "reviewReason": "Revised after second review; please check"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "settings.commenters.muted": {
     "message": "Se silenció a {name}",
@@ -3127,28 +3023,22 @@
     "review": 1
   },
   "settings.debug.intro": {
-    "message": "Si algo no parece correcto, reproduzca el problema y luego notifíquelo. ORE incluye su registro de advertencias y errores en el formulario de GitHub, y puede leer el registro abajo antes de enviarlo. El modo de depuración guarda un registro más detallado.",
+    "message": "Si nota algún error, reproduzca el problema y luego repórtelo. ORE agrega el registro de advertencias y errores al formulario de GitHub, y puede leerlo abajo antes de enviarlo. El modo de depuración guarda un registro más detallado.",
     "source": "If something looks wrong, reproduce the problem, then report it. ORE adds its log of warnings and errors to the GitHub form, and you can read the log below before sending. Debug mode keeps a more detailed log.",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 3,
-    "reviewReason": "Instructions plus data-sharing claim"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "settings.debug.logPrivacy": {
     "message": "Su dirección de correo electrónico nunca se incluye. Lea el informe de abajo antes de compartirlo: las incidencias de GitHub son públicas.",
     "source": "Your email address is never included. Read the report below before you share it — a GitHub issue is public.",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 3,
-    "reviewReason": "Privacy claim; public-issue warning"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "settings.debug.logText": {
     "message": "El registro recoge lo que ORE ha buscado: los DOI encontrados en las páginas que visita, los resultados de las API y los errores. Un informe solo nombra el sitio web desde el que se notifica; las demás páginas aparecen como «página&nbsp;1», «página&nbsp;2» y se eliminan sus enlaces. Las entradas de más de siete días se borran. El registro permanece en este dispositivo y <strong>nunca se envía a ninguna parte</strong> hasta que usted decida abrir una incidencia con él, y no se transmite nada hasta que pulse el botón propio de GitHub.",
     "source": "The log records what ORE looked up: DOIs found on the pages you visit, API outcomes and any errors. A report names only the site you report from; other pages appear as “page&nbsp;1”, “page&nbsp;2” and their links are removed. Entries older than seven days are deleted. The log stays on this computer and is <strong>never sent anywhere</strong> until you choose to open an issue with it — and nothing is submitted until you press GitHub's own button.",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 3,
-    "reviewReason": "Revised after second review; please check"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "settings.debug.logTitle": {
     "message": "Qué contiene el registro",
@@ -3229,12 +3119,10 @@
     "review": 1
   },
   "settings.email.intro": {
-    "message": "Elija cómo muestra ORE la información sobre los artículos que lee. El correo electrónico habilita la coincidencia de títulos con DOI y la búsqueda de acceso abierto; las demás verificaciones basadas en el DOI funcionan sin él.",
+    "message": "Elija cómo ORE muestra la información en los artículos que lee. El correo electrónico permite vincular títulos con DOI y la búsqueda de acceso abierto; las demás verificaciones basadas en el DOI funcionan sin él.",
     "source": "Choose how ORE shows evidence on the papers you read. Email enables title-to-DOI matching and open-access lookups; other DOI-based checks work without it.",
-    "status": "machine",
-    "by": "ai-review",
-    "review": 3,
-    "reviewReason": "Replaced 'las pruebas' (implied proof) with 'la información'"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "settings.email.label": {
     "message": "Correo electrónico",
@@ -3246,10 +3134,8 @@
   "settings.email.privacy": {
     "message": "Su correo electrónico solo se envía como parámetro de contacto a esos servicios y al conversor de identificadores del NCBI. La sincronización de Chrome lo almacena; FORRT nunca lo recibe. Para eliminarlo, vacíe el campo y guarde.",
     "source": "Your email is sent only as a contact parameter to those services and the NCBI identifier converter. Chrome sync stores it; FORRT never receives it. Clear the field and save to remove it.",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 3,
-    "reviewReason": "Privacy claim about email handling"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "settings.email.removed": {
     "message": "Correo electrónico eliminado. Vuelva a cargar las pestañas abiertas. La coincidencia por título y la búsqueda de acceso abierto requieren un correo electrónico; las demás verificaciones siguen funcionando.",
@@ -3290,10 +3176,8 @@
   "settings.email.servicesText": {
     "message": "<a href=\"https://api.crossref.org\" target=\"_blank\" rel=\"noopener\">Crossref</a> y <a href=\"https://api.openalex.org\" target=\"_blank\" rel=\"noopener\">OpenAlex</a> asignan las solicitudes que incluyen una dirección de contacto a su <strong>grupo de acceso preferente («polite pool»)</strong>, que tiene límites de frecuencia más amplios y búsquedas más fiables. Unpaywall necesita una dirección para responder a las búsquedas de acceso abierto.",
     "source": "<a href=\"https://api.crossref.org\" target=\"_blank\" rel=\"noopener\">Crossref</a> and <a href=\"https://api.openalex.org\" target=\"_blank\" rel=\"noopener\">OpenAlex</a> place requests that include a contact address in their <strong>polite-access pool</strong>, which has faster rate limits and more reliable lookups. Unpaywall needs an address to answer open-access lookups.",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 3,
-    "reviewReason": "Technical service claim; 'polite pool' rendering"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "settings.email.title": {
     "message": "FORRT ORE: Open Research Extension",
@@ -3405,10 +3289,8 @@
   "settings.nav.commenters": {
     "message": "Comentaristas",
     "source": "Commenters",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 3,
-    "reviewReason": "Revised after second review; please check"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "settings.nav.data": {
     "message": "Datos de referencia",
@@ -3476,10 +3358,8 @@
   "settings.sites.intro": {
     "message": "ORE se ejecuta en revistas, editoriales, servidores de preprints y documentos, así como en cualquier sitio web que no figure aquí. Las categorías de compras, contenido audiovisual, mensajería y búsqueda web están desactivadas de forma predeterminada. Desmarque una categoría para desactivar ORE en todos sus sitios web, o ábrala para elegir sitio por sitio. Los cambios se aplican la próxima vez que se cargue una página.",
     "source": "ORE runs on journals, publishers, preprint servers and documents, and on any site not listed here. Shopping, video, messaging and web search start switched off. Untick a category to turn ORE off on all of its sites, or open it to choose site by site. Changes apply when a page is next loaded.",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 3,
-    "reviewReason": "Revised after second review; please check"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "settings.sites.title": {
     "message": "Sitios web por categoría",
@@ -3861,12 +3741,10 @@
     "review": 1
   },
   "tour.notice.concernText": {
-    "message": "La revista ha señalado un problema que aún no se ha resuelto. Abra la advertencia para leer el aviso de la revista.",
+    "message": "La revista señaló un problema que aún no se ha resuelto. Abra la advertencia para leer el aviso de la revista.",
     "source": "The journal has flagged a problem that is not yet resolved. Open the warning to read the journal's notice.",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 3,
-    "reviewReason": "Statement about what an expression of concern means"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "tour.notice.concernTitle": {
     "message": "Este artículo tiene una expresión de preocupación",
@@ -3879,18 +3757,14 @@
   "tour.notice.retractedText": {
     "message": "Se retiró, normalmente por errores graves o mala conducta. Abra la advertencia para leer el aviso de la revista.",
     "source": "It was withdrawn, usually because of serious errors or misconduct. Open the warning to read the journal's notice.",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 3,
-    "reviewReason": "Statement about retraction reasons"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "tour.notice.retractedTitle": {
     "message": "Este artículo ha sido retractado",
     "source": "This paper has been retracted",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 3,
-    "reviewReason": "Revised after second review; please check"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "tour.pill.alsoBoth": {
     "message": "ORE coloca la misma etiqueta en cada artículo de la lista de referencias y en cada DOI mencionado en el texto.",
@@ -4227,12 +4101,10 @@
     "review": 1
   },
   "walkthrough.notices.board.concernText": {
-    "message": "Señalado, aún sin resolver.",
+    "message": "Con alerta, aún sin resolver.",
     "source": "Flagged, not yet resolved.",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 3,
-    "reviewReason": "Evidence statement; terse meaning"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "walkthrough.notices.board.retracted": {
     "message": "Retractado",
@@ -4242,20 +4114,16 @@
     "review": 1
   },
   "walkthrough.notices.board.retractedText": {
-    "message": "Retirado del registro científico.",
+    "message": "Retirado del registro.",
     "source": "Withdrawn from the record.",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 3,
-    "reviewReason": "Revised after second review; please check"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "walkthrough.notices.local.text": {
     "message": "ORE guarda su propia copia de la lista de retractaciones y la actualiza cada semana, así que ningún servidor sabe lo que usted lee.",
     "source": "ORE keeps its own copy of the retraction list and refreshes it weekly, so no server learns what you are reading.",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 3,
-    "reviewReason": "Privacy claim"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "walkthrough.notices.local.title": {
     "message": "Verificado en su dispositivo",
@@ -4268,10 +4136,8 @@
   "walkthrough.notices.meaning": {
     "message": "Una <strong>retractación</strong> significa que el artículo ha sido retirado, normalmente por errores graves o mala conducta. Una <strong>expresión de preocupación</strong> significa que la revista ha señalado un problema que aún no se ha resuelto; el artículo no se ha retirado.",
     "source": "A <strong>retraction</strong> means the paper has been withdrawn, usually because of serious errors or misconduct. An <strong>expression of concern</strong> means the journal has flagged a problem that is not yet resolved; the paper still stands.",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 3,
-    "reviewReason": "Revised after second review; please check"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "walkthrough.notices.title": {
     "message": "Retractado o cuestionado",
@@ -4358,12 +4224,10 @@
     "review": 1
   },
   "walkthrough.pill.oa.text": {
-    "message": "Acceso abierto: hay en línea una versión legal en acceso abierto, encontrada a través de Unpaywall. La fila abre la mejor versión; la flecha de al lado muestra las demás.",
+    "message": "Acceso abierto: hay una versión legal de acceso abierto disponible en línea, encontrada a través de Unpaywall. La fila abre la mejor versión; la flecha de al lado muestra las demás.",
     "source": "Open Access: a legal open-access version is online, found through Unpaywall. The row opens the best version; the arrow beside it lists the others.",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 3,
-    "reviewReason": "Legal open-access claim; check precision"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "walkthrough.pill.oa.title": {
     "message": "OA: existe una versión en acceso abierto",
@@ -4384,10 +4248,8 @@
   "walkthrough.pill.parts": {
     "message": "Cada sección de la etiqueta responde a una pregunta. Una sección <strong>en color</strong> significa «sí». Una sección <strong>atenuada</strong> significa que aún no se ha encontrado nada o que no se pudo realizar la verificación; abra la etiqueta para saber cuál de los dos casos es.",
     "source": "Each part of the pill answers one question. A <strong>coloured</strong> part means yes. A <strong>faded</strong> part means nothing was found yet, or the check could not be done; open the pill to see which.",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 3,
-    "reviewReason": "Explains how to interpret pill evidence; check precision"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "walkthrough.pill.pubpeer.text": {
     "message": "PubPeer es un sitio web en el que las personas investigadoras comentan artículos publicados, a menudo para señalar problemas. El número indica cuántos comentarios hay; la fila abre el debate.",
@@ -4416,10 +4278,8 @@
   "walkthrough.pill.reps.title": {
     "message": "Rep.: el estudio se ha repetido",
     "source": "Reps — the study was repeated",
-    "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 3,
-    "reviewReason": "Evidence claim; 'Rep.' abbreviation"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "walkthrough.pill.title": {
     "message": "Cómo leer la etiqueta",
@@ -4482,10 +4342,8 @@
   "walkthrough.report.atlas.text": {
     "message": "Una base de datos gratuita, gestionada por la comunidad FORRT, que recoge estudios de ciencias sociales y del comportamiento que intentaron replicar o reproducir hallazgos anteriores, junto con sus resultados, cualesquiera que fueran. Todos los recuentos de replicaciones de ORE proceden de ella y enlazan con los datos correspondientes.",
     "source": "A free database, run by the FORRT community, of studies in the social and behavioural sciences that tried to replicate or reproduce earlier findings, whatever the outcome, and what they found. Every replication count in ORE comes from it and links to the evidence.",
-    "status": "machine",
-    "by": "ai-review",
-    "review": 3,
-    "reviewReason": "Database description; replaced 'las pruebas' with 'los datos correspondientes'"
+    "status": "reviewed",
+    "by": "Julio Núñez"
   },
   "walkthrough.report.atlas.title": {
     "message": "Qué es <a class=\"wt-link\" href=\"https://forrt.org/flora-replication-atlas/\" target=\"_blank\" rel=\"noopener\">FLoRA Replication Atlas</a>",
