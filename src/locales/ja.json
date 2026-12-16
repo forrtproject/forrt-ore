@@ -32,21 +32,21 @@
   "notice.error.message": {
     "message": "このページで ORE にエラーが発生しました。",
     "source": "ORE hit an error on this page.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "notice.error.openFailed": {
     "message": "問題報告フォームを開けませんでした。ORE のツールバーメニューから報告してください。",
     "source": "Couldn't open the issue form. Report it from the ORE toolbar menu.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "notice.error.openFailedCopied": {
     "message": "問題報告フォームを開けませんでした。リンクをクリップボードにコピーしました。",
     "source": "Couldn't open the issue form — the link is on your clipboard.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -90,14 +90,14 @@
   "notice.feedback.title": {
     "message": "ORE の使い心地はいかがですか？",
     "source": "How is ORE working for you?",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "notice.updated.message": {
     "message": "ORE が更新されました。チェックを実行するには、このページを再読み込みしてください。",
     "source": "ORE was updated — reload this page to run checks.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -126,7 +126,7 @@
   "page.comments.loadFailed": {
     "message": "ここでは PubPeer のコメントを読み込めませんでした。",
     "source": "PubPeer comments couldn't be loaded here.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -140,7 +140,7 @@
   "page.comments.noneText": {
     "message": "この論文は PubPeer でまだ議論されていません。",
     "source": "This article hasn't been discussed on PubPeer.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -154,7 +154,7 @@
   "page.comments.onlyOnPubPeer": {
     "message": "これらのコメントは PubPeer でのみ閲覧できます。",
     "source": "These comments can only be read on PubPeer.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -168,7 +168,7 @@
   "page.comments.startDiscussion": {
     "message": "PubPeer で議論を始める",
     "source": "Start a discussion on PubPeer",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -190,7 +190,7 @@
   "page.comments.viewOnPubPeer": {
     "message": "PubPeer でコメントを表示 ↗",
     "source": "View comments on PubPeer ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -299,7 +299,7 @@
   "page.panel.downloadTitle": {
     "message": "このレポートを PDF としてダウンロード",
     "source": "Download this report as a PDF",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -330,7 +330,7 @@
   "page.panel.freePdf": {
     "message": "Unpaywall で無料の PDF を入手可能",
     "source": "Free PDF available via Unpaywall",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -344,7 +344,7 @@
   "page.panel.linkBuildFailed": {
     "message": "レポートのリンクを作成できませんでした",
     "source": "Couldn't build the report link",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -397,7 +397,7 @@
   "page.panel.openTab": {
     "message": "FORRT ORE パネルを開く",
     "source": "Open the FORRT ORE panel",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -543,7 +543,7 @@
   "page.progress.scanning": {
     "message": "このページの DOI をスキャンしています…",
     "source": "Scanning this page for DOIs…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -627,14 +627,14 @@
   "page.rr.action": {
     "message": "{action} ↗",
     "source": "{action} ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.rr.banner": {
     "message": "Registered Report：{detail}",
     "source": "Registered Report — {detail}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -648,7 +648,7 @@
   "page.rr.tagStage": {
     "message": "Registered Report · ステージ {stage}",
     "source": "Registered Report · Stage {stage}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -694,7 +694,7 @@
   "page.setup.remindMinutes": {
     "message": "{count} 分",
     "source": "{count} min",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -716,7 +716,7 @@
   "page.sheets.goToRow": {
     "message": "{row} 行目へ移動",
     "source": "Go to row {row}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -731,7 +731,7 @@
   "page.sheets.headlineReplications": {
     "message": "追試データが見つかりました",
     "source": "Replication data found",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -753,7 +753,7 @@
   "page.sheets.noDois": {
     "message": "このシートタブに DOI は見つかりませんでした。",
     "source": "No DOIs found in this sheet tab.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -792,7 +792,7 @@
   "page.sheets.snooze": {
     "message": "{count} 分間一時停止",
     "source": "Snooze {count} min",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -823,14 +823,14 @@
   "page.sheets.unavailable": {
     "message": "シート全体を読み込めませんでした。",
     "source": "The full sheet couldn't be loaded.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.sheets.visibleOnly": {
     "message": "ORE は表示中のセルのみをチェックしました",
     "source": "ORE checked only the visible cells",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -865,28 +865,28 @@
   "page.unavailable.oa": {
     "message": "オープンアクセスを利用できません。",
     "source": "Open access is unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.unavailable.pubpeer": {
     "message": "PubPeer を利用できません。",
     "source": "PubPeer is unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.unavailable.replications": {
     "message": "追試データを利用できません。",
     "source": "Replication data is unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.unavailable.retractions": {
     "message": "撤回チェックを利用できません。",
     "source": "Retraction checks are unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -901,7 +901,7 @@
   "page.unavailable.title": {
     "message": "一部の ORE チェックを読み込めませんでした",
     "source": "Some ORE checks didn't load",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -954,7 +954,7 @@
   "pill.cite.copiedToast": {
     "message": "{style} 形式の引用をコピーしました",
     "source": "{style} citation copied",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1012,14 +1012,14 @@
   "pill.cite.fetchingToast": {
     "message": "{style} 形式の引用を取得しています…",
     "source": "Fetching {style} citation…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.cite.noneToast": {
     "message": "この DOI には {style} 形式の引用がありません",
     "source": "No {style} citation available for this DOI",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1040,7 +1040,7 @@
   "pill.cite.unreachableToast": {
     "message": "Crossref に接続できませんでした。接続を確認して、もう一度お試しください",
     "source": "Couldn't reach Crossref — check your connection and try again",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1054,7 +1054,7 @@
   "pill.doi.copiedToast": {
     "message": "DOI をコピーしました：{doi}",
     "source": "DOI copied — {doi}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1120,7 +1120,7 @@
   "pill.marker.inProgress": {
     "message": "チェック中です。",
     "source": "Checks in progress.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1142,7 +1142,7 @@
   "pill.marker.someUnavailable": {
     "message": "一部のチェックを利用できません。",
     "source": "Some checks unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1173,7 +1173,7 @@
   "pill.notice.concernTitle": {
     "message": "懸念表明",
     "source": "Expression of concern",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1203,7 +1203,7 @@
   "pill.oa.checkingTooltip": {
     "message": "オープンアクセス版を確認しています…",
     "source": "Checking for an open-access version…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1246,7 +1246,7 @@
   "pill.oa.noEmail": {
     "message": "オープンアクセスを確認するには、設定でメールアドレスを追加してください",
     "source": "Add your email in Settings to check open access",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1331,7 +1331,7 @@
   "pill.popover.label": {
     "message": "{doi} の研究詳細",
     "source": "Open research details for {doi}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1435,14 +1435,14 @@
   "pill.reps.noneFound": {
     "message": "追試・再現のデータは見つかりませんでした",
     "source": "No replication or reproduction data found",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.reps.noneTitle": {
     "message": "追試・再現のデータ",
     "source": "Replication / Reproduction data",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1457,7 +1457,7 @@
   "pill.reps.replicationsTitle": {
     "message": "追試",
     "source": "Replications",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1472,7 +1472,7 @@
   "pill.reps.reproductionsTitle": {
     "message": "再現",
     "source": "Reproductions",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1671,21 +1671,21 @@
   "popup.block.sub": {
     "message": "再びオンにするまで",
     "source": "Until you turn it back on",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.block.turnOff": {
     "message": "このサイトでオフにする",
     "source": "Turn off on this site",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.block.turnOn": {
     "message": "このサイトでオンにする",
     "source": "Turn on for this site",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1700,14 +1700,14 @@
   "popup.debug.hintOff": {
     "message": "各ページで ORE の進行状況を表示し、問題報告に詳細なログを追加します。",
     "source": "Shows ORE's progress on each page and adds a detailed log to issue reports.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.debug.hintOn": {
     "message": "オンです。ORE の進行状況を表示し、詳細なログを記録するには、ページを再読み込みしてください。",
     "source": "On. Reload the page to see ORE's progress and record a detailed log.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1750,14 +1750,14 @@
   "popup.findings.articleNone": {
     "message": "追試、撤回、PubPeer のコメントは見つかりませんでした",
     "source": "No replications, retractions or PubPeer comments found",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.checked": {
     "message": "{count} 件を確認済み",
     "source": "{count} checked",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1771,35 +1771,35 @@
   "popup.findings.checkingCount": {
     "message": "{count} 件を確認しています…",
     "source": "Checking {count}…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.checkingProgress": {
     "message": "確認しています… {checked} / {total}",
     "source": "Checking… {checked} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.concern": {
     "message": "懸念表明",
     "source": "Expression of concern",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.label": {
     "message": "このページの検出結果",
     "source": "Findings on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.none": {
     "message": "検出結果なし",
     "source": "no findings",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1814,14 +1814,14 @@
   "popup.findings.othersConcern": {
     "message": "懸念表明あり {count} 件",
     "source": "{count} with an expression of concern",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.othersPubpeer": {
     "message": "PubPeer で議論あり {count} 件",
     "source": "{count} discussed on PubPeer",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1836,7 +1836,7 @@
   "popup.findings.othersRetracted": {
     "message": "撤回済み {count} 件",
     "source": "{count} retracted",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1875,7 +1875,7 @@
   "popup.findings.retracted": {
     "message": "撤回済み",
     "source": "Retracted",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1917,7 +1917,7 @@
   "popup.findings.withFindings": {
     "message": "検出結果あり {count} 件",
     "source": "{count} with findings",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2008,28 +2008,28 @@
   "popup.snooze.pausedUntil": {
     "message": "{time} まで一時停止中",
     "source": "Paused until {time}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.snooze.snoozedUntil": {
     "message": "{time} まで一時停止中",
     "source": "Snoozed until {time}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.status.blocked": {
     "message": "{domain} をブロックしました",
     "source": "Blocked {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.status.blockedReload": {
     "message": "{domain} をブロックしました。反映するには再読み込みしてください",
     "source": "Blocked {domain} — reload to apply",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2043,7 +2043,7 @@
   "popup.status.debugOn": {
     "message": "デバッグモードをオンにしました。ORE の進行状況を表示するには、ページを再読み込みしてください",
     "source": "Debug mode on — reload the page to see ORE's progress",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2073,7 +2073,7 @@
   "popup.status.reportFailed": {
     "message": "このページでレポートを開けませんでした",
     "source": "Couldn't open the report on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2088,21 +2088,21 @@
   "popup.status.resumed": {
     "message": "{domain} で再開しました。反映するには再読み込みしてください",
     "source": "Resumed on {domain} — reload to apply",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.status.sampleFailed": {
     "message": "サンプル論文を開けませんでした",
     "source": "Couldn't open the sample article",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.status.startFailed": {
     "message": "ORE を起動できませんでした。設定から報告してください",
     "source": "ORE couldn't start — see Settings to report it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2117,7 +2117,7 @@
   "popup.status.unblocked": {
     "message": "{domain} のブロックを解除しました。反映するには再読み込みしてください",
     "source": "Unblocked {domain} — reload to apply",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2131,7 +2131,7 @@
   "popup.tourHelp.checkingText": {
     "message": "ORE の処理が完了するとすぐにツアーが始まります。",
     "source": "The tour starts as soon as ORE has finished.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2145,14 +2145,14 @@
   "popup.tourHelp.noPillsText": {
     "message": "ツアーでは ORE のバッジを紹介します。サンプル論文でお試しください（新しいタブで開きます）。",
     "source": "The tour points out ORE's pills. Try it on a sample article (opens in a new tab).",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.tourHelp.noPillsTitle": {
     "message": "このページにバッジはありません",
     "source": "No pills on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2174,7 +2174,7 @@
   "popup.tourHelp.notRunningTitle": {
     "message": "このタブでは ORE が動作していません",
     "source": "ORE isn't running on this tab",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2196,7 +2196,7 @@
   "popup.tourHelp.pausedTitle": {
     "message": "このページでは ORE がオフになっています",
     "source": "ORE is off on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2210,21 +2210,21 @@
   "popup.tourHelp.unavailableText": {
     "message": "サンプル論文でツアーをお試しください（新しいタブで開きます）。",
     "source": "Try the tour on a sample article (opens in a new tab).",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.tourHelp.unavailableTitle": {
     "message": "ORE はブラウザのページでは動作しません",
     "source": "ORE can't run on browser pages",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.tourPage": {
     "message": "このページのツアー",
     "source": "Tour this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2238,7 +2238,7 @@
   "popup.version": {
     "message": "拡張機能のバージョン {version}",
     "source": "Extension version {version}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2252,21 +2252,21 @@
   "progress.tab.checking": {
     "message": "FORRT ORE がこのページを確認しています",
     "source": "FORRT ORE is checking this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "progress.tab.checkingPercent": {
     "message": "FORRT ORE がこのページを確認しています（{percent}% 完了）",
     "source": "FORRT ORE is checking this page, {percent}% done",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "progress.tab.clearAria": {
     "message": "FORRT ORE：{summary}",
     "source": "FORRT ORE: {summary}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2289,7 +2289,7 @@
   "progress.toast.defaultLabel": {
     "message": "ORE がこのページの論文を照会しています…",
     "source": "ORE is looking up the papers on this page…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2326,14 +2326,14 @@
   "pubpeer.comment.authorResponse": {
     "message": "著者の回答",
     "source": "Author response",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pubpeer.comment.editorResponse": {
     "message": "編集者の回答",
     "source": "Editor response",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2395,14 +2395,14 @@
   "report.pdf.docTitle": {
     "message": "{title}：FORRT ORE メタレポート",
     "source": "{title} — FORRT ORE Meta Report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.pdf.pageFooter": {
     "message": "FORRT ORE メタレポート · {page} / {pages} ページ",
     "source": "FORRT ORE Meta Report · page {page} of {pages}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2417,28 +2417,28 @@
   "report.section.flaggedRefs": {
     "message": "フラグ付きの参考文献",
     "source": "Flagged references",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.section.originals": {
     "message": "元の研究",
     "source": "Original papers",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.section.replications": {
     "message": "追試",
     "source": "Replications",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.section.reproductions": {
     "message": "再現",
     "source": "Reproductions",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2517,7 +2517,7 @@
   "report.tag.retracted": {
     "message": "撤回済み",
     "source": "Retracted",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2569,35 +2569,35 @@
   "search.retry.doiMatching": {
     "message": "DOI の照合",
     "source": "DOI matching",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "search.retry.doiMatchingSome": {
     "message": "一部の結果では DOI の照合を利用できません。",
     "source": "DOI matching is unavailable for some results.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "search.retry.openAccess": {
     "message": "オープンアクセス",
     "source": "open access",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "search.retry.retractionChecks": {
     "message": "撤回チェック",
     "source": "retraction checks",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "search.retry.title": {
     "message": "一部の ORE チェックを読み込めませんでした",
     "source": "Some ORE checks didn't load",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2668,21 +2668,21 @@
   "settings.blocklist.already": {
     "message": "{domain} はすでにブロックされています。",
     "source": "{domain} is already blocked.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.blocklist.blocked": {
     "message": "{domain} をブロックしました",
     "source": "Blocked {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.blocklist.empty": {
     "message": "ブロックされているサイトはありません。",
     "source": "No sites blocked.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2696,14 +2696,14 @@
   "settings.blocklist.intro": {
     "message": "ORE は初期設定ですべてのウェブサイトで動作します。スキャンを止めたいドメインはここに追加してください。",
     "source": "ORE runs on all websites by default. Add domains here to prevent it from scanning them.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.blocklist.invalid": {
     "message": "ドメインの形式が正しくありません。",
     "source": "Invalid domain format.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2731,7 +2731,7 @@
   "settings.blocklist.unblocked": {
     "message": "{domain} のブロックを解除しました",
     "source": "Unblocked {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2745,7 +2745,7 @@
   "settings.cache.hint": {
     "message": "ORE がこのコンピューターに保持する照会データの量",
     "source": "How much lookup data ORE keeps on this computer",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2774,14 +2774,14 @@
   "settings.cache.set": {
     "message": "ストレージの上限を {mb} MB に設定しました。",
     "source": "Storage limit set to {mb} MB.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.cache.setMinimum": {
     "message": "ストレージの上限を {mb} MB（最小値）に設定しました。",
     "source": "Storage limit set to {mb} MB (the minimum).",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2795,7 +2795,7 @@
   "settings.cache.unlimited": {
     "message": "ストレージの上限を解除しました。キャッシュは無制限です。",
     "source": "Storage limit removed — cache is unlimited.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2853,7 +2853,7 @@
   "settings.citation.unavailable": {
     "message": "サンプルを利用できません。Crossref に接続できませんでした。",
     "source": "Sample unavailable — Crossref could not be reached.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2867,14 +2867,14 @@
   "settings.commenters.already": {
     "message": "{name} はすでにミュートされています。",
     "source": "{name} is already muted.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.commenters.empty": {
     "message": "ミュートしているコメント投稿者はいません。PubPeer のコメントはすべて表示されます。",
     "source": "No commenters muted — all PubPeer comments are shown.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2896,42 +2896,42 @@
   "settings.commenters.label": {
     "message": "コメント投稿者",
     "source": "Commenter",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.commenters.muted": {
     "message": "{name} をミュートしました",
     "source": "Muted {name}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.commenters.title": {
     "message": "ミュートしたコメント投稿者",
     "source": "Muted Commenters",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.commenters.unmuteLabel": {
     "message": "{name} のミュートを解除",
     "source": "Unmute {name}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.commenters.unmuted": {
     "message": "{name} のミュートを解除しました",
     "source": "Unmuted {name}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.bundled": {
     "message": "ORE に同梱",
     "source": "bundled with ORE",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2954,21 +2954,21 @@
   "settings.data.failedBoth": {
     "message": "撤回データと Registered Reports をダウンロードできませんでした。以前のデータを引き続き使用します。",
     "source": "Couldn't download retractions or Registered Reports — the previous copy is still in use.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.failedRegisteredReports": {
     "message": "Registered Reports をダウンロードできませんでした。以前のデータを引き続き使用します。",
     "source": "Couldn't download Registered Reports — the previous copy is still in use.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.failedRetractions": {
     "message": "撤回データをダウンロードできませんでした。以前のデータを引き続き使用します。",
     "source": "Couldn't download retractions — the previous copy is still in use.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3011,35 +3011,35 @@
   "settings.data.retractions": {
     "message": "撤回と懸念表明",
     "source": "Retractions &amp; expressions of concern",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.startupOff": {
     "message": "どちらのリストも毎週更新されます。",
     "source": "Both lists will be refreshed weekly.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.startupOn": {
     "message": "どちらのリストもブラウザの起動時に毎回ダウンロードされます。",
     "source": "Both lists will be downloaded each time the browser starts.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.startupToggle": {
     "message": "ブラウザの起動時に毎回自動で更新",
     "source": "Update automatically every time the browser opens",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.title": {
     "message": "撤回と Registered Reports",
     "source": "Retractions &amp; Registered Reports",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3053,21 +3053,21 @@
   "settings.data.upToDate": {
     "message": "撤回データと Registered Reports は最新です。",
     "source": "Retractions and Registered Reports are up to date.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.updated": {
     "message": "{date} 更新",
     "source": "updated {date}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.workerUnreachable": {
     "message": "ORE のバックグラウンドワーカーに接続できませんでした。もう一度お試しください。",
     "source": "Couldn't reach ORE's background worker — try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3089,14 +3089,14 @@
   "settings.debug.cleared": {
     "message": "デバッグログを消去しました。",
     "source": "Debug log cleared.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.copied": {
     "message": "レポートをクリップボードにコピーしました。",
     "source": "Report copied to the clipboard.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3110,14 +3110,14 @@
   "settings.debug.copyFailed": {
     "message": "クリップボードにアクセスできませんでした。下のレポートを選択して手動でコピーしてください。",
     "source": "Couldn't reach the clipboard — select the report below and copy it manually.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.detailsSummary": {
     "message": "デバッグモードとログの詳細",
     "source": "Debug mode and log details",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3177,14 +3177,14 @@
   "settings.debug.off": {
     "message": "デバッグモードをオフにしました。警告とエラーは引き続き記録されます。",
     "source": "Debug mode off. Warnings and errors are still logged.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.on": {
     "message": "デバッグモードをオンにしました。ORE の進行状況の通知を表示するには、ページを再読み込みしてください。",
     "source": "Debug mode on — reload a page to see ORE's progress toast.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3213,28 +3213,28 @@
   "settings.debug.refreshed": {
     "message": "レポートを更新しました。",
     "source": "Report refreshed.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.report": {
     "message": "このログを添えて問題を報告",
     "source": "Report an issue with this log",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.title": {
     "message": "デバッグモードと問題報告",
     "source": "Debug Mode &amp; Issue Reports",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.toggle": {
     "message": "デバッグモード：各ページで ORE の進行状況を表示",
     "source": "Debug mode — show ORE's progress on each page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3293,14 +3293,14 @@
   "settings.email.saved": {
     "message": "メールアドレスを保存しました。照会に使用するには、開いているタブを再読み込みしてください。",
     "source": "Email saved. Reload open tabs to use it for lookups.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.email.servicesSummary": {
     "message": "これらのサービスがメールアドレスを求める理由",
     "source": "Why these services ask for it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3315,7 +3315,7 @@
   "settings.email.title": {
     "message": "FORRT ORE：Open Research Extension",
     "source": "FORRT ORE — Open Research Extension",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3353,14 +3353,14 @@
   "settings.footer.forrt": {
     "message": "FORRT · Framework for Open and Reproducible Research Training",
     "source": "FORRT · Framework for Open and Reproducible Research Training",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.language.auto": {
     "message": "ブラウザの既定（{name}）",
     "source": "Browser default ({name})",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3374,7 +3374,7 @@
   "settings.language.intro": {
     "message": "ORE のメニュー、バッジ、レポートの言語です。すでに開いているページは、再読み込みすると切り替わります。",
     "source": "The language of ORE's menus, pills and reports. Pages that are already open switch when you reload them.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3388,7 +3388,7 @@
   "settings.language.saveFailed": {
     "message": "言語を保存できませんでした。もう一度お試しください。",
     "source": "Couldn't save the language. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3423,7 +3423,7 @@
   "settings.nav.commenters": {
     "message": "コメント投稿者",
     "source": "Commenters",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3480,7 +3480,7 @@
   "settings.saveFailed": {
     "message": "保存できませんでした。もう一度お試しください。",
     "source": "Failed to save — please try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3525,14 +3525,14 @@
   "sites.add.added": {
     "message": "ORE は {domain} で動作します。",
     "source": "ORE will run on {domain}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.alreadyListed": {
     "message": "{domain} はすでに「{category}」に含まれています。",
     "source": "{domain} is already listed under {category}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3547,35 +3547,35 @@
   "sites.add.failed": {
     "message": "{domain} を追加できませんでした。もう一度お試しください。",
     "source": "Couldn't add {domain}. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.inputLabel": {
     "message": "ORE をオンにするサイト",
     "source": "Site to turn ORE on for",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.invalid": {
     "message": "journals.example.org のようなドメインを入力してください。",
     "source": "Enter a domain such as journals.example.org.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.placeholder": {
     "message": "オンにするサイト（例：journals.example.org）",
     "source": "Site to turn on, e.g. journals.example.org",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.count": {
     "message": "{on} / {total}",
     "source": "{on} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3625,7 +3625,7 @@
   "sites.category.publishers": {
     "message": "大手出版社と大学出版局",
     "source": "Major publishers & university presses",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3676,21 +3676,21 @@
   "sites.category.toggleLabel": {
     "message": "「{category}」のサイトで ORE を実行",
     "source": "Run ORE on {category} sites",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.turnedOff": {
     "message": "「{category}」で ORE をオフにしました。",
     "source": "ORE turned off for {category}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.turnedOn": {
     "message": "「{category}」で ORE をオンにしました。",
     "source": "ORE turned on for {category}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3711,49 +3711,49 @@
   "sites.removeFailed": {
     "message": "{domain} を削除できませんでした。もう一度お試しください。",
     "source": "Couldn't remove {domain}. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.removed": {
     "message": "{domain} を削除しました。",
     "source": "Removed {domain}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.saveFailed": {
     "message": "サイトの選択を保存できませんでした。もう一度お試しください。",
     "source": "Couldn't save your site choices. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.site.aliases": {
     "message": "{domain} ほか {count} 件",
     "source": "{domain} + {count} more",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.site.removeLabel": {
     "message": "{domain} を削除",
     "source": "Remove {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.site.turnedOff": {
     "message": "{domain} で ORE をオフにしました。",
     "source": "ORE turned off on {domain}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.site.turnedOn": {
     "message": "{domain} で ORE をオンにしました。",
     "source": "ORE turned on on {domain}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3789,21 +3789,21 @@
   "toolbar.title.active": {
     "message": "FORRT ORE：このページで有効",
     "source": "FORRT ORE — active on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "toolbar.title.blocked": {
     "message": "FORRT ORE：このドメインではオフ",
     "source": "FORRT ORE — turned off on this domain",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "toolbar.title.checking": {
     "message": "FORRT ORE：このページを確認しています…",
     "source": "FORRT ORE — checking this page…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3826,7 +3826,7 @@
   "toolbar.title.error": {
     "message": "FORRT ORE：問題が発生しました。クリックしてバグを報告してください",
     "source": "FORRT ORE — something went wrong. Click to report a bug",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3841,7 +3841,7 @@
   "toolbar.title.inactive": {
     "message": "FORRT ORE：このページでは無効",
     "source": "FORRT ORE — inactive on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3870,7 +3870,7 @@
   "tour.foot": {
     "message": "このツアーは、ブラウザのツールバーにある ORE ボタンからいつでも再表示できます。",
     "source": "See this again any time from the ORE button in your browser toolbar.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3916,28 +3916,28 @@
   "tour.pill.alsoBoth": {
     "message": "ORE は、参考文献リストの各論文と本文中で言及された各 DOI にも同じバッジを付けます。",
     "source": "ORE adds the same pill to each paper in the reference list and each DOI mentioned in the text.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.pill.alsoLoose": {
     "message": "ORE は、本文中で言及された各 DOI にも同じバッジを付けます。",
     "source": "ORE adds the same pill to each DOI mentioned in the text.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.pill.alsoReferences": {
     "message": "ORE は、参考文献リストの各論文にも同じバッジを付けます。",
     "source": "ORE adds the same pill to each paper in the reference list.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.pill.articleTitle": {
     "message": "この論文の検出結果",
     "source": "Findings for this article",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3960,7 +3960,7 @@
   "tour.pill.pointAt": {
     "message": "ポインターを合わせると、ORE の検出結果が表示されます。",
     "source": "Point at it to see what ORE found.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3975,7 +3975,7 @@
   "tour.pill.referenceTitle": {
     "message": "参考文献リストのすべての論文にバッジが付きます",
     "source": "Every paper in the reference list gets a pill",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3990,7 +3990,7 @@
   "tour.popover.title": {
     "message": "バッジにポインターを合わせると詳細が表示されます",
     "source": "Point at a pill to see the details",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4013,14 +4013,14 @@
   "tour.search.panelTitle": {
     "message": "ORE は各結果にこのパネルを追加します",
     "source": "ORE adds this panel to each result",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.search.pillTitle": {
     "message": "ORE は各結果にこのバッジを追加します",
     "source": "ORE adds this pill to each result",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4042,14 +4042,14 @@
   "tour.stepCount": {
     "message": "{current} / {total}",
     "source": "{current} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.tab.text": {
     "message": "このタブを開くと、論文とその参考文献に関する完全なレポートが表示されます。",
     "source": "This tab opens the full report on the article and its references.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4087,7 +4087,7 @@
   "walkthrough.article.recognised.title": {
     "message": "バッジは ORE が論文を認識したことを示します",
     "source": "A pill means ORE recognised the paper",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4102,7 +4102,7 @@
   "walkthrough.article.title": {
     "message": "論文ページには 2 つの要素が表示されます",
     "source": "On an article page, two things appear",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4117,14 +4117,14 @@
   "walkthrough.article.turnOff.title": {
     "message": "不要な場所ではオフにできます",
     "source": "Turn it off where you don't want it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.demo.scanning": {
     "message": "ORE がこのページの論文を照会しています…",
     "source": "ORE is looking up the papers on this page…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4153,28 +4153,28 @@
   "walkthrough.dots.article": {
     "message": "バッジとサイドタブ",
     "source": "The pill and the side tab",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.dots.notices": {
     "message": "撤回と懸念表明",
     "source": "Retractions and concerns",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.dots.pill": {
     "message": "バッジの見方",
     "source": "Reading the pill",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.dots.ready": {
     "message": "準備完了",
     "source": "You're ready",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4244,7 +4244,7 @@
   "walkthrough.notices.board.concern": {
     "message": "懸念表明",
     "source": "Expression of concern",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4259,7 +4259,7 @@
   "walkthrough.notices.board.retracted": {
     "message": "撤回済み",
     "source": "Retracted",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4282,7 +4282,7 @@
   "walkthrough.notices.local.title": {
     "message": "お使いのコンピューター上でチェック",
     "source": "Checked on your computer",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4313,7 +4313,7 @@
   "walkthrough.pageTitle": {
     "message": "FORRT ORE：仕組み",
     "source": "FORRT ORE — How it Works",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4375,7 +4375,7 @@
   "walkthrough.pill.doi.title": {
     "message": "DOI：どの論文か",
     "source": "DOI — which paper this is",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4390,7 +4390,7 @@
   "walkthrough.pill.oa.title": {
     "message": "OA：オープンアクセス版あり",
     "source": "OA — an open-access version exists",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4421,7 +4421,7 @@
   "walkthrough.pill.pubpeer.title": {
     "message": "PubPeer：研究者が議論しています",
     "source": "PubPeer — researchers are discussing it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4444,7 +4444,7 @@
   "walkthrough.pill.title": {
     "message": "バッジの見方",
     "source": "Reading the pill",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4474,14 +4474,14 @@
   "walkthrough.ready.sampleError": {
     "message": "サンプル論文を開けませんでした。もう一度お試しください。",
     "source": "Couldn't open the sample article. Please try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.ready.title": {
     "message": "準備が整いました",
     "source": "You're ready",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4496,7 +4496,7 @@
   "walkthrough.ready.tryText": {
     "message": "短いガイド付きツアーで、実際の論文に ORE がどのように表示されるかを確認できます。",
     "source": "See ORE on a real paper, with a short guided tour.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4558,7 +4558,7 @@
   "walkthrough.report.title": {
     "message": "メタレポート：すべての情報を 1 か所に",
     "source": "The Meta Report: everything in one place",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4636,7 +4636,7 @@
   "walkthrough.setup.citation.saved": {
     "message": "引用スタイルを {style} に設定しました。",
     "source": "Citation style set to {style}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4666,7 +4666,7 @@
   "walkthrough.setup.email.placeholder": {
     "message": "you@university.edu",
     "source": "you@university.edu",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4681,21 +4681,21 @@
   "walkthrough.setup.email.saved": {
     "message": "メールアドレスを保存しました。照会に使用するには、開いているタブを再読み込みしてください。",
     "source": "Email saved. Reload open tabs to use it for lookups.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.setup.intro": {
     "message": "選択内容はすぐに保存され、設定からいつでも変更できます。",
     "source": "Your choices are saved as soon as you make them, and you can change them any time in Settings.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.setup.saveFailed": {
     "message": "保存できませんでした。もう一度お試しください。",
     "source": "Couldn't save. Please try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4741,7 +4741,7 @@
   "walkthrough.sheets.docs.title": {
     "message": "Google ドキュメントや Word Online で執筆中ですか？",
     "source": "Writing in Google Docs or Word Online?",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4771,28 +4771,28 @@
   "walkthrough.sheets.tabs.text": {
     "message": "シートタブはそれぞれ個別にチェックされます。あるタブでポップアップを閉じても、ほかのタブには影響しません。",
     "source": "Each sheet tab is checked on its own. Closing the popup on one tab leaves the others alone.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.sheets.tabs.title": {
     "message": "一度に 1 つのタブ",
     "source": "One tab at a time",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.sheets.title": {
     "message": "論文のリストをまとめてチェック",
     "source": "Check a whole list of papers at once",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.stepCount": {
     "message": "{current} / {total}",
     "source": "{current} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4821,7 +4821,7 @@
   "walkthrough.tag.pill": {
     "message": "バッジの見方",
     "source": "Reading the pill",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4895,7 +4895,7 @@
   "walkthrough.welcome.search.text": {
     "message": "Google Scholar、PubMed、Europe PMC、OpenAlex、Semantic Scholar、Scopus、EBSCO：各結果にパネルが表示されます。",
     "source": "Google Scholar, PubMed, Europe PMC, OpenAlex, Semantic Scholar, Scopus and EBSCO: each result gets a panel.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },

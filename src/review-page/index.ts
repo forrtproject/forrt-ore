@@ -556,7 +556,7 @@ function updateProgress(): void {
   const done = total - ids.filter(isOpen).length;
   const mine = Object.keys(state.entries).filter((id) => en[id] && localOf(id)).length;
   const unsent = unsentIds().length;
-  progressEl.textContent = `${done} of ${total} reviewed${auto ? ` · ${auto} simple labels accepted automatically` : ""} · ${mine} change${mine === 1 ? "" : "s"} by you`
+  progressEl.textContent = `${done} of ${total} reviewed${auto ? ` · ${auto} routine texts accepted automatically` : ""} · ${mine} change${mine === 1 ? "" : "s"} by you`
     + (mine ? ` (${unsent ? `${unsent} not yet sent` : "all sent"})` : "");
   filterCounts();
 }

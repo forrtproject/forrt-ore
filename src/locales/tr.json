@@ -10,7 +10,7 @@
   "editor.docs.scanUnavailable": {
     "message": "ORE: Belgenin tamamı taranamıyor. Yalnızca görünür sayfalar kontrol edildi. Otomatik olarak yeniden deneniyor.",
     "source": "ORE: Full-document scan unavailable. Only visible pages have been checked. Retrying automatically.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -31,21 +31,21 @@
   "notice.error.message": {
     "message": "ORE bu sayfada bir hatayla karşılaştı.",
     "source": "ORE hit an error on this page.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "notice.error.openFailed": {
     "message": "Sorun bildirme formu açılamadı. Sorunu ORE araç çubuğu menüsünden bildirin.",
     "source": "Couldn't open the issue form. Report it from the ORE toolbar menu.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "notice.error.openFailedCopied": {
     "message": "Sorun bildirme formu açılamadı. Bağlantı panoya kopyalandı.",
     "source": "Couldn't open the issue form — the link is on your clipboard.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -96,7 +96,7 @@
   "notice.updated.message": {
     "message": "ORE güncellendi. Kontrolleri çalıştırmak için bu sayfayı yeniden yükleyin.",
     "source": "ORE was updated — reload this page to run checks.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -125,7 +125,7 @@
   "page.comments.loadFailed": {
     "message": "PubPeer yorumları burada yüklenemedi.",
     "source": "PubPeer comments couldn't be loaded here.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -139,7 +139,7 @@
   "page.comments.noneText": {
     "message": "Bu makale PubPeer'da tartışılmamış.",
     "source": "This article hasn't been discussed on PubPeer.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -153,7 +153,7 @@
   "page.comments.onlyOnPubPeer": {
     "message": "Bu yorumlar yalnızca PubPeer'da okunabilir.",
     "source": "These comments can only be read on PubPeer.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -167,14 +167,14 @@
   "page.comments.startDiscussion": {
     "message": "PubPeer'da tartışma başlat",
     "source": "Start a discussion on PubPeer",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.comments.unavailableText": {
     "message": "Tartışma durumu kontrol edilemedi. Mevcut diğer sonuçlar yukarıda gösteriliyor.",
     "source": "Discussion status could not be checked. Other available findings are shown above.",
-    "status": "machine",
+    "status": "auto",
     "by": "ai-review",
     "review": 1
   },
@@ -188,7 +188,7 @@
   "page.comments.viewOnPubPeer": {
     "message": "Yorumları PubPeer'da görüntüle ↗",
     "source": "View comments on PubPeer ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -231,21 +231,21 @@
   "page.list.and": {
     "message": "{first} ve {last}",
     "source": "{first} and {last}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.notice.viewConcern": {
     "message": "Endişe bildirimini görüntüle",
     "source": "View the expression-of-concern notice",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.notice.viewRetraction": {
     "message": "Geri çekme bildirimini görüntüle",
     "source": "View the retraction notice",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -294,35 +294,35 @@
   "page.panel.downloadTitle": {
     "message": "Bu raporu PDF olarak indir",
     "source": "Download this report as a PDF",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.fewerOriginals": {
     "message": "Daha az orijinal makale göster",
     "source": "Show fewer original papers",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.fewerReplications": {
     "message": "Daha az replikasyon göster",
     "source": "Show fewer replications",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.fewerReproductions": {
     "message": "Daha az yeniden üretim göster",
     "source": "Show fewer reproductions",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.freePdf": {
     "message": "Unpaywall üzerinden ücretsiz PDF mevcut",
     "source": "Free PDF available via Unpaywall",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -336,7 +336,7 @@
   "page.panel.linkBuildFailed": {
     "message": "Rapor bağlantısı oluşturulamadı",
     "source": "Couldn't build the report link",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -389,7 +389,7 @@
   "page.panel.openTab": {
     "message": "FORRT ORE panelini aç",
     "source": "Open the FORRT ORE panel",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -487,7 +487,7 @@
   "page.progress.markingUp": {
     "message": "Sayfa işaretleniyor…",
     "source": "Marking up the page…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -534,7 +534,7 @@
   "page.progress.scanning": {
     "message": "Bu sayfada DOI aranıyor…",
     "source": "Scanning this page for DOIs…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -617,14 +617,14 @@
   "page.rr.action": {
     "message": "{action} ↗",
     "source": "{action} ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.rr.banner": {
     "message": "Registered Report: {detail}",
     "source": "Registered Report — {detail}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -638,7 +638,7 @@
   "page.rr.tagStage": {
     "message": "Registered Report · Aşama {stage}",
     "source": "Registered Report · Stage {stage}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -683,7 +683,7 @@
   "page.setup.remindMinutes": {
     "message": "{count} dk",
     "source": "{count} min",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -705,7 +705,7 @@
   "page.sheets.goToRow": {
     "message": "{row}. satıra git",
     "source": "Go to row {row}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -720,7 +720,7 @@
   "page.sheets.headlineReplications": {
     "message": "Replikasyon verisi bulundu",
     "source": "Replication data found",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -742,14 +742,14 @@
   "page.sheets.noDois": {
     "message": "Bu tablo sekmesinde DOI bulunamadı.",
     "source": "No DOIs found in this sheet tab.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.sheets.notice": {
     "message": "Bildirim ↗",
     "source": "Notice ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -780,7 +780,7 @@
   "page.sheets.snooze": {
     "message": "{count} dk duraklat",
     "source": "Snooze {count} min",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -811,14 +811,14 @@
   "page.sheets.unavailable": {
     "message": "Tablonun tamamı yüklenemedi.",
     "source": "The full sheet couldn't be loaded.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.sheets.visibleOnly": {
     "message": "ORE yalnızca görünür hücreleri kontrol etti",
     "source": "ORE checked only the visible cells",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -856,28 +856,28 @@
   "page.unavailable.oa": {
     "message": "Açık erişim bilgisi kullanılamıyor.",
     "source": "Open access is unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.unavailable.pubpeer": {
     "message": "PubPeer kullanılamıyor.",
     "source": "PubPeer is unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.unavailable.replications": {
     "message": "Replikasyon verileri kullanılamıyor.",
     "source": "Replication data is unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.unavailable.retractions": {
     "message": "Geri çekme kontrolleri kullanılamıyor.",
     "source": "Retraction checks are unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -892,7 +892,7 @@
   "page.unavailable.title": {
     "message": "Bazı ORE kontrolleri yüklenemedi",
     "source": "Some ORE checks didn't load",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -945,7 +945,7 @@
   "pill.cite.copiedToast": {
     "message": "Atıf kopyalandı ({style})",
     "source": "{style} citation copied",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1003,14 +1003,14 @@
   "pill.cite.fetchingToast": {
     "message": "Atıf alınıyor ({style})…",
     "source": "Fetching {style} citation…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.cite.noneToast": {
     "message": "Bu DOI için {style} stilinde atıf mevcut değil",
     "source": "No {style} citation available for this DOI",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1031,7 +1031,7 @@
   "pill.cite.unreachableToast": {
     "message": "Crossref'e ulaşılamadı – bağlantınızı kontrol edip yeniden deneyin",
     "source": "Couldn't reach Crossref — check your connection and try again",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1045,7 +1045,7 @@
   "pill.doi.copiedToast": {
     "message": "DOI kopyalandı: {doi}",
     "source": "DOI copied — {doi}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1111,7 +1111,7 @@
   "pill.marker.inProgress": {
     "message": "Kontroller sürüyor.",
     "source": "Checks in progress.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1133,7 +1133,7 @@
   "pill.marker.someUnavailable": {
     "message": "Bazı kontroller kullanılamıyor.",
     "source": "Some checks unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1164,7 +1164,7 @@
   "pill.notice.concernTitle": {
     "message": "Endişe bildirimi",
     "source": "Expression of concern",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1187,14 +1187,14 @@
   "pill.notice.view": {
     "message": "Bildirimi görüntüle",
     "source": "View notice",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.oa.checkingTooltip": {
     "message": "Açık erişim sürümü aranıyor…",
     "source": "Checking for an open-access version…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1237,7 +1237,7 @@
   "pill.oa.noEmail": {
     "message": "Açık erişimi kontrol etmek için Ayarlar'a e-posta adresinizi ekleyin",
     "source": "Add your email in Settings to check open access",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1425,14 +1425,14 @@
   "pill.reps.noneFound": {
     "message": "Replikasyon veya yeniden üretim verisi bulunamadı",
     "source": "No replication or reproduction data found",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.reps.noneTitle": {
     "message": "Replikasyon / Yeniden üretim verileri",
     "source": "Replication / Reproduction data",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1447,7 +1447,7 @@
   "pill.reps.replicationsTitle": {
     "message": "Replikasyonlar",
     "source": "Replications",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1462,7 +1462,7 @@
   "pill.reps.reproductionsTitle": {
     "message": "Yeniden Üretimler",
     "source": "Reproductions",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1490,7 +1490,7 @@
   "pill.rr.listed": {
     "message": "Registered Report olarak listelenmiş",
     "source": "Listed as a Registered Report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1504,7 +1504,7 @@
   "pill.rr.notListed": {
     "message": "Registered Reports veritabanında yok",
     "source": "Not in the Registered Reports database",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1518,7 +1518,7 @@
   "pill.rr.stage1Linked": {
     "message": "Aşama 1 protokolü · Aşama 2 raporu yayımlandı",
     "source": "Stage 1 protocol · Stage 2 report published",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1539,7 +1539,7 @@
   "pill.rr.stage2Linked": {
     "message": "Aşama 2 raporu · Aşama 1 protokolü bağlantılı",
     "source": "Stage 2 report · Stage 1 protocol linked",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1620,7 +1620,7 @@
   "pill.stack.position": {
     "message": "Makale {index}/{total}",
     "source": "Paper {index} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1663,14 +1663,14 @@
   "popup.block.turnOff": {
     "message": "Bu sitede kapat",
     "source": "Turn off on this site",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.block.turnOn": {
     "message": "Bu sitede aç",
     "source": "Turn on for this site",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1684,14 +1684,14 @@
   "popup.debug.hintOff": {
     "message": "ORE'nin her sayfadaki ilerleyişini gösterir ve sorun bildirimlerine ayrıntılı bir günlük ekler.",
     "source": "Shows ORE's progress on each page and adds a detailed log to issue reports.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.debug.hintOn": {
     "message": "Açık. ORE'nin ilerleyişini görmek ve ayrıntılı bir günlük kaydetmek için sayfayı yeniden yükleyin.",
     "source": "On. Reload the page to see ORE's progress and record a detailed log.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1742,7 +1742,7 @@
   "popup.findings.checked": {
     "message": "{count} kontrol edildi",
     "source": "{count} checked",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1756,35 +1756,35 @@
   "popup.findings.checkingCount": {
     "message": "{count} kontrol ediliyor…",
     "source": "Checking {count}…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.checkingProgress": {
     "message": "Kontrol ediliyor… {checked}/{total}",
     "source": "Checking… {checked} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.concern": {
     "message": "Endişe bildirimi",
     "source": "Expression of concern",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.label": {
     "message": "Bu sayfadaki bulgular",
     "source": "Findings on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.none": {
     "message": "bulgu yok",
     "source": "no findings",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1906,7 +1906,7 @@
   "popup.findings.withFindings": {
     "message": "{count} bulgu içeren",
     "source": "{count} with findings",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2013,14 +2013,14 @@
   "popup.status.blocked": {
     "message": "{domain} engellendi",
     "source": "Blocked {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.status.blockedReload": {
     "message": "{domain} engellendi – uygulamak için sayfayı yeniden yükleyin",
     "source": "Blocked {domain} — reload to apply",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2034,7 +2034,7 @@
   "popup.status.debugOn": {
     "message": "Hata ayıklama modu açık – ORE'nin ilerleyişini görmek için sayfayı yeniden yükleyin",
     "source": "Debug mode on — reload the page to see ORE's progress",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2048,7 +2048,7 @@
   "popup.status.logNotAttached": {
     "message": "Günlük eklenemedi – Ayarlar'dan alabilirsiniz",
     "source": "Couldn't attach the log — grab it from Settings",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2063,7 +2063,7 @@
   "popup.status.reportFailed": {
     "message": "Rapor bu sayfada açılamadı",
     "source": "Couldn't open the report on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2078,21 +2078,21 @@
   "popup.status.resumed": {
     "message": "{domain} için devam ettirildi – uygulamak için sayfayı yeniden yükleyin",
     "source": "Resumed on {domain} — reload to apply",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.status.sampleFailed": {
     "message": "Örnek makale açılamadı",
     "source": "Couldn't open the sample article",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.status.startFailed": {
     "message": "ORE başlatılamadı – bildirmek için Ayarlar'a bakın",
     "source": "ORE couldn't start — see Settings to report it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2107,7 +2107,7 @@
   "popup.status.unblocked": {
     "message": "{domain} engeli kaldırıldı – uygulamak için sayfayı yeniden yükleyin",
     "source": "Unblocked {domain} — reload to apply",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2121,7 +2121,7 @@
   "popup.tourHelp.checkingText": {
     "message": "Tur, ORE işini bitirir bitirmez başlar.",
     "source": "The tour starts as soon as ORE has finished.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2135,14 +2135,14 @@
   "popup.tourHelp.noPillsText": {
     "message": "Tur, ORE'nin etiketlerini tanıtır. Örnek bir makalede deneyin (yeni sekmede açılır).",
     "source": "The tour points out ORE's pills. Try it on a sample article (opens in a new tab).",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.tourHelp.noPillsTitle": {
     "message": "Bu sayfada etiket yok",
     "source": "No pills on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2156,14 +2156,14 @@
   "popup.tourHelp.notRunningText": {
     "message": "Bu sekme büyük olasılıkla ORE yüklenmeden veya güncellenmeden önce açılmıştı. Sekmeyi yeniden yükleyin ya da örnek bir makalede deneyin.",
     "source": "The tab was probably open before ORE was installed or updated. Reload it, or try a sample article.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.tourHelp.notRunningTitle": {
     "message": "ORE bu sekmede çalışmıyor",
     "source": "ORE isn't running on this tab",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2177,14 +2177,14 @@
   "popup.tourHelp.pausedText": {
     "message": "ORE burada gizlenmiş, duraklatılmış veya kapatılmış. Yukarıdan yeniden açın ya da örnek bir makalede deneyin.",
     "source": "It's hidden, snoozed or turned off here. Turn it back on above, or try a sample article.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.tourHelp.pausedTitle": {
     "message": "ORE bu sayfada kapalı",
     "source": "ORE is off on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2198,21 +2198,21 @@
   "popup.tourHelp.unavailableText": {
     "message": "Turu örnek bir makalede deneyin (yeni sekmede açılır).",
     "source": "Try the tour on a sample article (opens in a new tab).",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.tourHelp.unavailableTitle": {
     "message": "ORE tarayıcı sayfalarında çalışamaz",
     "source": "ORE can't run on browser pages",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.tourPage": {
     "message": "Bu sayfada tur başlat",
     "source": "Tour this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2226,7 +2226,7 @@
   "popup.version": {
     "message": "Uzantı sürümü {version}",
     "source": "Extension version {version}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2240,21 +2240,21 @@
   "progress.tab.checking": {
     "message": "FORRT ORE bu sayfayı kontrol ediyor",
     "source": "FORRT ORE is checking this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "progress.tab.checkingPercent": {
     "message": "FORRT ORE bu sayfayı kontrol ediyor, %{percent} tamamlandı",
     "source": "FORRT ORE is checking this page, {percent}% done",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "progress.tab.clearAria": {
     "message": "FORRT ORE: {summary}",
     "source": "FORRT ORE: {summary}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2277,7 +2277,7 @@
   "progress.toast.defaultLabel": {
     "message": "ORE bu sayfadaki makaleleri sorguluyor…",
     "source": "ORE is looking up the papers on this page…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2313,14 +2313,14 @@
   "pubpeer.comment.authorResponse": {
     "message": "Yazar yanıtı",
     "source": "Author response",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pubpeer.comment.editorResponse": {
     "message": "Editör yanıtı",
     "source": "Editor response",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2382,14 +2382,14 @@
   "report.pdf.docTitle": {
     "message": "{title} – FORRT ORE Meta Raporu",
     "source": "{title} — FORRT ORE Meta Report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.pdf.pageFooter": {
     "message": "FORRT ORE Meta Raporu · sayfa {page}/{pages}",
     "source": "FORRT ORE Meta Report · page {page} of {pages}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2412,21 +2412,21 @@
   "report.section.originals": {
     "message": "Orijinal makaleler",
     "source": "Original papers",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.section.replications": {
     "message": "Replikasyonlar",
     "source": "Replications",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.section.reproductions": {
     "message": "Yeniden üretimler",
     "source": "Reproductions",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2473,7 +2473,7 @@
   "report.tag.inAtlas": {
     "message": "Atlas'ta",
     "source": "In the Atlas",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2555,14 +2555,14 @@
   "search.retry.doiMatching": {
     "message": "DOI eşleştirme",
     "source": "DOI matching",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "search.retry.doiMatchingSome": {
     "message": "Bazı sonuçlar için DOI eşleştirme kullanılamıyor.",
     "source": "DOI matching is unavailable for some results.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2585,7 +2585,7 @@
   "search.retry.title": {
     "message": "Bazı ORE kontrolleri yüklenemedi",
     "source": "Some ORE checks didn't load",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2656,21 +2656,21 @@
   "settings.blocklist.already": {
     "message": "{domain} zaten engellenmiş.",
     "source": "{domain} is already blocked.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.blocklist.blocked": {
     "message": "{domain} engellendi",
     "source": "Blocked {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.blocklist.empty": {
     "message": "Engellenmiş site yok.",
     "source": "No sites blocked.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2684,14 +2684,14 @@
   "settings.blocklist.intro": {
     "message": "ORE varsayılan olarak tüm web sitelerinde çalışır. Taranmasını istemediğiniz alan adlarını buraya ekleyin.",
     "source": "ORE runs on all websites by default. Add domains here to prevent it from scanning them.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.blocklist.invalid": {
     "message": "Geçersiz alan adı biçimi.",
     "source": "Invalid domain format.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2719,7 +2719,7 @@
   "settings.blocklist.unblocked": {
     "message": "{domain} engeli kaldırıldı",
     "source": "Unblocked {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2763,14 +2763,14 @@
   "settings.cache.set": {
     "message": "Depolama sınırı {mb} MB olarak ayarlandı.",
     "source": "Storage limit set to {mb} MB.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.cache.setMinimum": {
     "message": "Depolama sınırı {mb} MB (en düşük değer) olarak ayarlandı.",
     "source": "Storage limit set to {mb} MB (the minimum).",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2784,7 +2784,7 @@
   "settings.cache.unlimited": {
     "message": "Depolama sınırı kaldırıldı: önbellek sınırsız.",
     "source": "Storage limit removed — cache is unlimited.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2842,7 +2842,7 @@
   "settings.citation.unavailable": {
     "message": "Örnek kullanılamıyor: Crossref'e ulaşılamadı.",
     "source": "Sample unavailable — Crossref could not be reached.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2856,14 +2856,14 @@
   "settings.commenters.already": {
     "message": "{name} zaten sessize alınmış.",
     "source": "{name} is already muted.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.commenters.empty": {
     "message": "Sessize alınmış yorumcu yok: tüm PubPeer yorumları gösteriliyor.",
     "source": "No commenters muted — all PubPeer comments are shown.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2885,21 +2885,21 @@
   "settings.commenters.label": {
     "message": "Yorumcu",
     "source": "Commenter",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.commenters.muted": {
     "message": "{name} sessize alındı",
     "source": "Muted {name}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.commenters.title": {
     "message": "Sessize Alınan Yorumcular",
     "source": "Muted Commenters",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2922,7 +2922,7 @@
   "settings.data.bundled": {
     "message": "ORE ile birlikte gelen",
     "source": "bundled with ORE",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2945,21 +2945,21 @@
   "settings.data.failedBoth": {
     "message": "Geri çekmeler ve Registered Reports indirilemedi – önceki kopya kullanılmaya devam ediyor.",
     "source": "Couldn't download retractions or Registered Reports — the previous copy is still in use.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.failedRegisteredReports": {
     "message": "Registered Reports indirilemedi – önceki kopya kullanılmaya devam ediyor.",
     "source": "Couldn't download Registered Reports — the previous copy is still in use.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.failedRetractions": {
     "message": "Geri çekmeler indirilemedi – önceki kopya kullanılmaya devam ediyor.",
     "source": "Couldn't download retractions — the previous copy is still in use.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3002,35 +3002,35 @@
   "settings.data.retractions": {
     "message": "Geri çekmeler ve endişe bildirimleri",
     "source": "Retractions &amp; expressions of concern",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.startupOff": {
     "message": "Her iki liste de haftalık olarak yenilenecek.",
     "source": "Both lists will be refreshed weekly.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.startupOn": {
     "message": "Her iki liste de tarayıcı her açıldığında indirilecek.",
     "source": "Both lists will be downloaded each time the browser starts.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.startupToggle": {
     "message": "Tarayıcı her açıldığında otomatik olarak güncelle",
     "source": "Update automatically every time the browser opens",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.title": {
     "message": "Geri Çekmeler ve Registered Reports",
     "source": "Retractions &amp; Registered Reports",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3044,7 +3044,7 @@
   "settings.data.upToDate": {
     "message": "Geri çekmeler ve Registered Reports güncel.",
     "source": "Retractions and Registered Reports are up to date.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3059,14 +3059,14 @@
   "settings.data.workerUnreachable": {
     "message": "ORE'nin arka plan işlemine ulaşılamadı – yeniden deneyin.",
     "source": "Couldn't reach ORE's background worker — try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.attachFailed": {
     "message": "Rapor eklenemedi – rapor panonuzda, sorun bildirimine yapıştırın.",
     "source": "Couldn't attach the report — it's on your clipboard, paste it into the issue.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3080,14 +3080,14 @@
   "settings.debug.cleared": {
     "message": "Hata ayıklama günlüğü temizlendi.",
     "source": "Debug log cleared.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.copied": {
     "message": "Rapor panoya kopyalandı.",
     "source": "Report copied to the clipboard.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3101,14 +3101,14 @@
   "settings.debug.copyFailed": {
     "message": "Panoya erişilemedi – aşağıdaki raporu seçip elle kopyalayın.",
     "source": "Couldn't reach the clipboard — select the report below and copy it manually.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.detailsSummary": {
     "message": "Hata ayıklama modu ve günlük ayrıntıları",
     "source": "Debug mode and log details",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3122,7 +3122,7 @@
   "settings.debug.downloaded": {
     "message": "Rapor indirildi – dosyayı sorun bildiriminize ekleyin.",
     "source": "Report downloaded — attach the file to your issue.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3167,21 +3167,21 @@
   "settings.debug.off": {
     "message": "Hata ayıklama modu kapalı. Uyarılar ve hatalar yine de kaydedilir.",
     "source": "Debug mode off. Warnings and errors are still logged.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.on": {
     "message": "Hata ayıklama modu açık – ORE'nin ilerleme bildirimini görmek için bir sayfayı yeniden yükleyin.",
     "source": "Debug mode on — reload a page to see ORE's progress toast.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.opening": {
     "message": "Rapor doldurulmuş bir GitHub sorun bildirimi açılıyor.",
     "source": "Opening a GitHub issue with the report filled in.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3202,28 +3202,28 @@
   "settings.debug.refreshed": {
     "message": "Rapor yenilendi.",
     "source": "Report refreshed.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.report": {
     "message": "Bu günlükle sorun bildir",
     "source": "Report an issue with this log",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.title": {
     "message": "Hata Ayıklama Modu ve Sorun Bildirimleri",
     "source": "Debug Mode &amp; Issue Reports",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.toggle": {
     "message": "Hata ayıklama modu – ORE'nin her sayfadaki ilerleyişini göster",
     "source": "Debug mode — show ORE's progress on each page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3282,14 +3282,14 @@
   "settings.email.saved": {
     "message": "E-posta adresi kaydedildi. Sorgularda kullanılması için açık sekmeleri yeniden yükleyin.",
     "source": "Email saved. Reload open tabs to use it for lookups.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.email.servicesSummary": {
     "message": "Bu hizmetler neden e-posta adresi istiyor?",
     "source": "Why these services ask for it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3304,21 +3304,21 @@
   "settings.email.title": {
     "message": "FORRT ORE – Open Research Extension",
     "source": "FORRT ORE — Open Research Extension",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.email.whyText": {
     "message": "Crossref, OpenAlex ve Unpaywall her sorguda bir iletişim adresi ister. Adres olmadan ORE açık erişim sürümlerini arayamaz ve makaleleri başlığa göre eşleştiremez.",
     "source": "Crossref, OpenAlex and Unpaywall ask for a contact address with each lookup. Without one, ORE can't look for open-access versions or match papers by title.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.email.whyTitle": {
     "message": "E-posta adresinizi neden istiyoruz?",
     "source": "Why we ask for your email",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3339,14 +3339,14 @@
   "settings.footer.forrt": {
     "message": "FORRT · Framework for Open and Reproducible Research Training",
     "source": "FORRT · Framework for Open and Reproducible Research Training",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.language.auto": {
     "message": "Tarayıcı varsayılanı ({name})",
     "source": "Browser default ({name})",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3360,7 +3360,7 @@
   "settings.language.intro": {
     "message": "ORE'nin menülerinin, etiketlerinin ve raporlarının dili. Açık olan sayfalar yeniden yüklendiğinde yeni dile geçer.",
     "source": "The language of ORE's menus, pills and reports. Pages that are already open switch when you reload them.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3374,7 +3374,7 @@
   "settings.language.saveFailed": {
     "message": "Dil kaydedilemedi. Yeniden deneyin.",
     "source": "Couldn't save the language. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3409,7 +3409,7 @@
   "settings.nav.commenters": {
     "message": "Yorumcular",
     "source": "Commenters",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3466,7 +3466,7 @@
   "settings.saveFailed": {
     "message": "Kaydedilemedi – lütfen yeniden deneyin.",
     "source": "Failed to save — please try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3509,14 +3509,14 @@
   "sites.add.added": {
     "message": "ORE artık şu sitede çalışacak: {domain}.",
     "source": "ORE will run on {domain}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.alreadyListed": {
     "message": "{domain} zaten “{category}” kategorisinde listelenmiş.",
     "source": "{domain} is already listed under {category}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3531,35 +3531,35 @@
   "sites.add.failed": {
     "message": "Eklenemedi: {domain}. Yeniden deneyin.",
     "source": "Couldn't add {domain}. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.inputLabel": {
     "message": "ORE'nin açılacağı site",
     "source": "Site to turn ORE on for",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.invalid": {
     "message": "journals.example.org gibi bir alan adı girin.",
     "source": "Enter a domain such as journals.example.org.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.placeholder": {
     "message": "Açılacak site, ör. journals.example.org",
     "source": "Site to turn on, e.g. journals.example.org",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.count": {
     "message": "{on}/{total}",
     "source": "{on} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3608,7 +3608,7 @@
   "sites.category.publishers": {
     "message": "Büyük yayıncılar ve üniversite yayınevleri",
     "source": "Major publishers & university presses",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3666,14 +3666,14 @@
   "sites.category.turnedOff": {
     "message": "ORE, “{category}” kategorisi için kapatıldı.",
     "source": "ORE turned off for {category}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.turnedOn": {
     "message": "ORE, “{category}” kategorisi için açıldı.",
     "source": "ORE turned on for {category}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3694,21 +3694,21 @@
   "sites.removeFailed": {
     "message": "Kaldırılamadı: {domain}. Yeniden deneyin.",
     "source": "Couldn't remove {domain}. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.removed": {
     "message": "Kaldırıldı: {domain}.",
     "source": "Removed {domain}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.saveFailed": {
     "message": "Site tercihleriniz kaydedilemedi. Yeniden deneyin.",
     "source": "Couldn't save your site choices. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3723,21 +3723,21 @@
   "sites.site.removeLabel": {
     "message": "Kaldır: {domain}",
     "source": "Remove {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.site.turnedOff": {
     "message": "ORE şu sitede kapatıldı: {domain}.",
     "source": "ORE turned off on {domain}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.site.turnedOn": {
     "message": "ORE şu sitede açıldı: {domain}.",
     "source": "ORE turned on on {domain}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3773,21 +3773,21 @@
   "toolbar.title.active": {
     "message": "FORRT ORE – bu sayfada etkin",
     "source": "FORRT ORE — active on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "toolbar.title.blocked": {
     "message": "FORRT ORE – bu alan adında kapalı",
     "source": "FORRT ORE — turned off on this domain",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "toolbar.title.checking": {
     "message": "FORRT ORE – bu sayfa kontrol ediliyor…",
     "source": "FORRT ORE — checking this page…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3810,7 +3810,7 @@
   "toolbar.title.error": {
     "message": "FORRT ORE – bir sorun oluştu. Hata bildirmek için tıklayın",
     "source": "FORRT ORE — something went wrong. Click to report a bug",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3825,14 +3825,14 @@
   "toolbar.title.inactive": {
     "message": "FORRT ORE – bu sayfada etkin değil",
     "source": "FORRT ORE — inactive on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "toolbar.title.snoozed": {
     "message": "FORRT ORE – burada duraklatıldı (bitiş: {time})",
     "source": "FORRT ORE — snoozed here until {time}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3853,7 +3853,7 @@
   "tour.foot": {
     "message": "Bu turu dilediğiniz zaman tarayıcı araç çubuğundaki ORE düğmesinden yeniden görebilirsiniz.",
     "source": "See this again any time from the ORE button in your browser toolbar.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3899,28 +3899,28 @@
   "tour.pill.alsoBoth": {
     "message": "ORE aynı etiketi kaynakçadaki her makaleye ve metinde geçen her DOI'ye ekler.",
     "source": "ORE adds the same pill to each paper in the reference list and each DOI mentioned in the text.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.pill.alsoLoose": {
     "message": "ORE aynı etiketi metinde geçen her DOI'ye ekler.",
     "source": "ORE adds the same pill to each DOI mentioned in the text.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.pill.alsoReferences": {
     "message": "ORE aynı etiketi kaynakçadaki her makaleye ekler.",
     "source": "ORE adds the same pill to each paper in the reference list.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.pill.articleTitle": {
     "message": "Bu makaleye ait bulgular",
     "source": "Findings for this article",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3943,21 +3943,21 @@
   "tour.pill.pointAt": {
     "message": "ORE'nin ne bulduğunu görmek için imleci üzerine getirin.",
     "source": "Point at it to see what ORE found.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.pill.recognisedTitle": {
     "message": "Etiket, ORE'nin tanıdığı bir makaleyi gösterir",
     "source": "A pill marks a paper ORE recognised",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.pill.referenceTitle": {
     "message": "Kaynakçadaki her makaleye bir etiket eklenir",
     "source": "Every paper in the reference list gets a pill",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3972,14 +3972,14 @@
   "tour.popover.title": {
     "message": "Ayrıntıları görmek için imleci bir etiketin üzerine getirin",
     "source": "Point at a pill to see the details",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.search.matchedText": {
     "message": "Bu sonucun DOI'si yoktu, bu nedenle ORE onu başlığa göre eşleştirdi; doğru makale olup olmadığını kontrol edin.",
     "source": "This result had no DOI, so ORE matched it by title; check that it is the right paper.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3994,21 +3994,21 @@
   "tour.search.panelTitle": {
     "message": "ORE bu paneli her sonuca ekler",
     "source": "ORE adds this panel to each result",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.search.pillTitle": {
     "message": "ORE bu etiketi her sonuca ekler",
     "source": "ORE adds this pill to each result",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.search.text": {
     "message": "Her satır bir kontroldür: makalenin DOI'si, açık erişim sürümü, PubPeer'daki tartışma ve replikasyonlar. Her satır aynı zamanda bir bağlantıdır.",
     "source": "Each row is one check: the paper's DOI, an open-access version, discussion on PubPeer, and replications. Every row is also a link.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4022,14 +4022,14 @@
   "tour.stepCount": {
     "message": "{current}/{total}",
     "source": "{current} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.tab.text": {
     "message": "Bu sekme, makale ve kaynakları hakkındaki raporun tamamını açar.",
     "source": "This tab opens the full report on the article and its references.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4067,7 +4067,7 @@
   "walkthrough.article.recognised.title": {
     "message": "Etiket, ORE'nin makaleyi tanıdığı anlamına gelir",
     "source": "A pill means ORE recognised the paper",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4082,7 +4082,7 @@
   "walkthrough.article.title": {
     "message": "Bir makale sayfasında iki şey görünür",
     "source": "On an article page, two things appear",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4097,14 +4097,14 @@
   "walkthrough.article.turnOff.title": {
     "message": "İstemediğiniz yerlerde kapatın",
     "source": "Turn it off where you don't want it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.demo.scanning": {
     "message": "ORE bu sayfadaki makaleleri sorguluyor…",
     "source": "ORE is looking up the papers on this page…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4133,14 +4133,14 @@
   "walkthrough.dots.article": {
     "message": "Etiket ve yan sekme",
     "source": "The pill and the side tab",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.dots.notices": {
     "message": "Geri çekmeler ve endişe bildirimleri",
     "source": "Retractions and concerns",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4155,7 +4155,7 @@
   "walkthrough.dots.ready": {
     "message": "Hazırsınız",
     "source": "You're ready",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4225,7 +4225,7 @@
   "walkthrough.notices.board.concern": {
     "message": "Endişe bildirimi",
     "source": "Expression of concern",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4264,7 +4264,7 @@
   "walkthrough.notices.local.title": {
     "message": "Bilgisayarınızda kontrol edilir",
     "source": "Checked on your computer",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4295,21 +4295,21 @@
   "walkthrough.pageTitle": {
     "message": "FORRT ORE – Nasıl Çalışır?",
     "source": "FORRT ORE — How it Works",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.pill.board.closed": {
     "message": "Kapalı",
     "source": "Closed",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.pill.board.closedText": {
     "message": "Bu makale için bulunan her şey, bir bakışta",
     "source": "Everything found for this paper, at a glance",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4331,21 +4331,21 @@
   "walkthrough.pill.board.open": {
     "message": "Açık",
     "source": "Open",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.pill.board.openText": {
     "message": "Her bölüm için bir satır; her biri bir bağlantı veya eylem",
     "source": "One row per part, each a link or an action",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.pill.doi.text": {
     "message": "DOI'yi veya biçimlendirilmiş bir kaynak girdisini kopyalayın ya da makaleyi açın. Noktalı alt çizgi, başlığa göre eşleştirildiğini gösterir.",
     "source": "Copy the DOI or a formatted reference, or open the paper. A dotted underline means it was matched by title.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4432,7 +4432,7 @@
   "walkthrough.ready.automatic": {
     "message": "ORE siz gezinirken kendiliğinden çalışır. Bir sayfayı kontrol ederken köşede küçük bir not görünür ve ardından kaybolur.",
     "source": "ORE works by itself as you browse. While it checks a page, a small note shows in the corner, then goes away.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4454,28 +4454,28 @@
   "walkthrough.ready.sampleError": {
     "message": "Örnek makale açılamadı. Lütfen yeniden deneyin.",
     "source": "Couldn't open the sample article. Please try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.ready.title": {
     "message": "Hazırsınız",
     "source": "You're ready",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.ready.toolbar": {
     "message": "Tarayıcı araç çubuğundaki ORE düğmesi, sayfadaki makalelerle ilgili bildirilecek bir şey olduğunda bir sayı gösterir. ORE'yi bir sitede duraklatmak veya kapatmak için düğmeye tıklayın.",
     "source": "The ORE button in your browser toolbar shows a number when papers on the page have something to report. Click it to pause or turn off ORE on a site.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.ready.tryText": {
     "message": "ORE'yi kısa bir rehberli turla gerçek bir makale üzerinde görün.",
     "source": "See ORE on a real paper, with a short guided tour.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4537,14 +4537,14 @@
   "walkthrough.report.title": {
     "message": "Meta Rapor: her şey tek bir yerde",
     "source": "The Meta Report: everything in one place",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.search.copy.text": {
     "message": "Tırnak simgesi, kaynağı seçtiğiniz atıf stilinde, biçimlendirmesiyle birlikte kopyalar; Word'e veya Google Docs'a yapıştırmaya hazırdır.",
     "source": "The quote icon copies the reference in your chosen citation style, formatting included, ready to paste into Word or Google Docs.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4582,7 +4582,7 @@
   "walkthrough.search.title": {
     "message": "Bir sonucu açmadan önce değerlendirin",
     "source": "Judge a result before you open it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4597,7 +4597,7 @@
   "walkthrough.setup.citation.help": {
     "message": "Kopyala düğmesinin kullandığı biçim: APA, Vancouver, BibTeX ve sekiz biçim daha.",
     "source": "The format the copy button uses: APA, Vancouver, BibTeX and eight more.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4611,7 +4611,7 @@
   "walkthrough.setup.citation.saved": {
     "message": "Atıf stili ayarlandı: {style}.",
     "source": "Citation style set to {style}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4626,7 +4626,7 @@
   "walkthrough.setup.email.invalid": {
     "message": "Bu bir e-posta adresine benzemiyor.",
     "source": "That doesn't look like an email address.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4648,28 +4648,28 @@
   "walkthrough.setup.email.removed": {
     "message": "E-posta adresi kaldırıldı. Başlık eşleştirme ve açık erişim sorguları için e-posta adresi gerekir; diğer kontroller çalışmaya devam eder.",
     "source": "Email removed. Title matching and open-access lookups need an email; other checks still work.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.setup.email.saved": {
     "message": "E-posta adresi kaydedildi. Sorgularda kullanılması için açık sekmeleri yeniden yükleyin.",
     "source": "Email saved. Reload open tabs to use it for lookups.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.setup.intro": {
     "message": "Tercihleriniz yaptığınız anda kaydedilir ve bunları dilediğiniz zaman Ayarlar'dan değiştirebilirsiniz.",
     "source": "Your choices are saved as soon as you make them, and you can change them any time in Settings.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.setup.saveFailed": {
     "message": "Kaydedilemedi. Lütfen yeniden deneyin.",
     "source": "Couldn't save. Please try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4684,7 +4684,7 @@
   "walkthrough.setup.sites.title": {
     "message": "ORE nerede çalışsın?",
     "source": "Where should ORE run?",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4706,14 +4706,14 @@
   "walkthrough.sheets.docs.text": {
     "message": "DOI'si olan her kaynağa küçük bir işaret eklenir. Bir etiketteki ayrıntıların aynısını görmek için işareti açın.",
     "source": "Each reference with a DOI gets a small marker. Open it for the same details as a pill.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.sheets.docs.title": {
     "message": "Google Docs'ta veya Word Online'da mı yazıyorsunuz?",
     "source": "Writing in Google Docs or Word Online?",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4743,28 +4743,28 @@
   "walkthrough.sheets.tabs.text": {
     "message": "Her tablo sekmesi ayrı ayrı kontrol edilir. Bir sekmedeki açılır pencereyi kapatmak diğerlerini etkilemez.",
     "source": "Each sheet tab is checked on its own. Closing the popup on one tab leaves the others alone.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.sheets.tabs.title": {
     "message": "Her seferinde bir sekme",
     "source": "One tab at a time",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.sheets.title": {
     "message": "Bütün bir makale listesini tek seferde kontrol edin",
     "source": "Check a whole list of papers at once",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.stepCount": {
     "message": "{current}/{total}",
     "source": "{current} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4822,7 +4822,7 @@
   "walkthrough.welcome.articles.text": {
     "message": "Makalenin kendisi, kaynakçasındaki her makale ve sayfanın başka bir yerinde geçen her DOI.",
     "source": "The article, every paper in its reference list, and any DOI mentioned elsewhere on a page.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4867,7 +4867,7 @@
   "walkthrough.welcome.search.text": {
     "message": "Google Scholar, PubMed, Europe PMC, OpenAlex, Semantic Scholar, Scopus ve EBSCO: her sonuca bir panel eklenir.",
     "source": "Google Scholar, PubMed, Europe PMC, OpenAlex, Semantic Scholar, Scopus and EBSCO: each result gets a panel.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4888,7 +4888,7 @@
   "walkthrough.welcome.sheets.text": {
     "message": "Google Sheets'teki bir DOI listesi baştan sona, Excel Online'daki bir liste ise siz kaydırdıkça kontrol edilir. Google Docs ve Word Online'daki kaynaklar siz yazarken işaretlenir.",
     "source": "A list of DOIs in Google Sheets, checked in full, or in Excel Online, checked as you scroll. References in Google Docs and Word Online are marked as you write.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4902,7 +4902,7 @@
   "walkthrough.welcome.title": {
     "message": "Okurken bir makale hakkında bilinenleri görün",
     "source": "See what is known about a paper while you read",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   }

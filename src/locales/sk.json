@@ -32,7 +32,7 @@
   "notice.error.message": {
     "message": "ORE narazilo na tejto stránke na chybu.",
     "source": "ORE hit an error on this page.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -47,7 +47,7 @@
   "notice.error.openFailedCopied": {
     "message": "Formulár na nahlásenie problému sa nepodarilo otvoriť – odkaz je v schránke.",
     "source": "Couldn't open the issue form — the link is on your clipboard.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -128,7 +128,7 @@
   "page.comments.loadFailed": {
     "message": "Komentáre z PubPeer sa tu nepodarilo načítať.",
     "source": "PubPeer comments couldn't be loaded here.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -142,7 +142,7 @@
   "page.comments.noneText": {
     "message": "O tomto článku sa na PubPeer zatiaľ nediskutovalo.",
     "source": "This article hasn't been discussed on PubPeer.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -156,7 +156,7 @@
   "page.comments.onlyOnPubPeer": {
     "message": "Tieto komentáre sú dostupné iba na PubPeer.",
     "source": "These comments can only be read on PubPeer.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -170,7 +170,7 @@
   "page.comments.startDiscussion": {
     "message": "Začať diskusiu na PubPeer",
     "source": "Start a discussion on PubPeer",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -192,7 +192,7 @@
   "page.comments.viewOnPubPeer": {
     "message": "Zobraziť komentáre na PubPeer ↗",
     "source": "View comments on PubPeer ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -236,7 +236,7 @@
   "page.list.and": {
     "message": "{first} a {last}",
     "source": "{first} and {last}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -251,7 +251,7 @@
   "page.notice.viewRetraction": {
     "message": "Zobraziť oznámenie o stiahnutí",
     "source": "View the retraction notice",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -300,35 +300,35 @@
   "page.panel.downloadTitle": {
     "message": "Stiahnuť túto správu ako PDF",
     "source": "Download this report as a PDF",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.fewerOriginals": {
     "message": "Zobraziť menej pôvodných článkov",
     "source": "Show fewer original papers",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.fewerReplications": {
     "message": "Zobraziť menej replikácií",
     "source": "Show fewer replications",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.fewerReproductions": {
     "message": "Zobraziť menej reprodukcií",
     "source": "Show fewer reproductions",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.freePdf": {
     "message": "Bezplatné PDF dostupné cez Unpaywall",
     "source": "Free PDF available via Unpaywall",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -342,7 +342,7 @@
   "page.panel.linkBuildFailed": {
     "message": "Odkaz na správu sa nepodarilo vytvoriť",
     "source": "Couldn't build the report link",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -395,7 +395,7 @@
   "page.panel.openTab": {
     "message": "Otvoriť panel FORRT ORE",
     "source": "Open the FORRT ORE panel",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -493,7 +493,7 @@
   "page.progress.markingUp": {
     "message": "Stránka sa označuje…",
     "source": "Marking up the page…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -540,7 +540,7 @@
   "page.progress.scanning": {
     "message": "Na stránke sa hľadajú DOI…",
     "source": "Scanning this page for DOIs…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -624,14 +624,14 @@
   "page.rr.action": {
     "message": "{action} ↗",
     "source": "{action} ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.rr.banner": {
     "message": "Registered Report – {detail}",
     "source": "Registered Report — {detail}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -645,7 +645,7 @@
   "page.rr.tagStage": {
     "message": "Registered Report · fáza {stage}",
     "source": "Registered Report · Stage {stage}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -690,7 +690,7 @@
   "page.setup.remindMinutes": {
     "message": "{count} min",
     "source": "{count} min",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -712,7 +712,7 @@
   "page.sheets.goToRow": {
     "message": "Prejsť na riadok {row}",
     "source": "Go to row {row}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -727,7 +727,7 @@
   "page.sheets.headlineReplications": {
     "message": "Našli sa údaje o replikáciách",
     "source": "Replication data found",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -749,14 +749,14 @@
   "page.sheets.noDois": {
     "message": "V tomto hárku sa nenašli žiadne DOI.",
     "source": "No DOIs found in this sheet tab.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.sheets.notice": {
     "message": "Oznámenie ↗",
     "source": "Notice ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -787,7 +787,7 @@
   "page.sheets.snooze": {
     "message": "Pozastaviť na {count} min",
     "source": "Snooze {count} min",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -818,7 +818,7 @@
   "page.sheets.unavailable": {
     "message": "Celý hárok sa nepodarilo načítať.",
     "source": "The full sheet couldn't be loaded.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -863,28 +863,28 @@
   "page.unavailable.oa": {
     "message": "Otvorený prístup nie je k dispozícii.",
     "source": "Open access is unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.unavailable.pubpeer": {
     "message": "PubPeer nie je k dispozícii.",
     "source": "PubPeer is unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.unavailable.replications": {
     "message": "Údaje o replikáciách nie sú k dispozícii.",
     "source": "Replication data is unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.unavailable.retractions": {
     "message": "Kontroly stiahnutí nie sú k dispozícii.",
     "source": "Retraction checks are unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -899,7 +899,7 @@
   "page.unavailable.title": {
     "message": "Niektoré kontroly ORE sa nenačítali",
     "source": "Some ORE checks didn't load",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -952,7 +952,7 @@
   "pill.cite.copiedToast": {
     "message": "Citácia vo formáte {style} bola skopírovaná",
     "source": "{style} citation copied",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1010,14 +1010,14 @@
   "pill.cite.fetchingToast": {
     "message": "Načítava sa citácia vo formáte {style}…",
     "source": "Fetching {style} citation…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.cite.noneToast": {
     "message": "Pre toto DOI nie je k dispozícii citácia vo formáte {style}",
     "source": "No {style} citation available for this DOI",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1038,7 +1038,7 @@
   "pill.cite.unreachableToast": {
     "message": "Nepodarilo sa spojiť s Crossref – skontrolujte pripojenie a skúste to znova",
     "source": "Couldn't reach Crossref — check your connection and try again",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1052,7 +1052,7 @@
   "pill.doi.copiedToast": {
     "message": "DOI bolo skopírované – {doi}",
     "source": "DOI copied — {doi}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1102,7 +1102,7 @@
   "pill.marker.concern": {
     "message": "Expression of Concern.",
     "source": "Expression of concern.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1117,7 +1117,7 @@
   "pill.marker.inProgress": {
     "message": "Prebiehajú kontroly.",
     "source": "Checks in progress.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1139,7 +1139,7 @@
   "pill.marker.someUnavailable": {
     "message": "Niektoré kontroly nie sú k dispozícii.",
     "source": "Some checks unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1170,7 +1170,7 @@
   "pill.notice.concernTitle": {
     "message": "Expression of Concern",
     "source": "Expression of concern",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1192,14 +1192,14 @@
   "pill.notice.view": {
     "message": "Zobraziť oznámenie",
     "source": "View notice",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.oa.checkingTooltip": {
     "message": "Hľadá sa verzia s otvoreným prístupom…",
     "source": "Checking for an open-access version…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1242,7 +1242,7 @@
   "pill.oa.noEmail": {
     "message": "Ak chcete kontrolovať otvorený prístup, pridajte v Nastaveniach svoj e-mail",
     "source": "Add your email in Settings to check open access",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1429,7 +1429,7 @@
   "pill.reps.noneFound": {
     "message": "Nenašli sa žiadne údaje o replikáciách ani reprodukciách",
     "source": "No replication or reproduction data found",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1452,7 +1452,7 @@
   "pill.reps.replicationsTitle": {
     "message": "Replikácie",
     "source": "Replications",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1467,7 +1467,7 @@
   "pill.reps.reproductionsTitle": {
     "message": "Reprodukcie",
     "source": "Reproductions",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1495,7 +1495,7 @@
   "pill.rr.listed": {
     "message": "Uvedené ako Registered Report",
     "source": "Listed as a Registered Report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1510,7 +1510,7 @@
   "pill.rr.notListed": {
     "message": "Nie je v databáze Registered Reports",
     "source": "Not in the Registered Reports database",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1628,7 +1628,7 @@
   "pill.stack.position": {
     "message": "Článok {index} z {total}",
     "source": "Paper {index} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1663,21 +1663,21 @@
   "popup.block.sub": {
     "message": "Kým ho znova nezapnete",
     "source": "Until you turn it back on",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.block.turnOff": {
     "message": "Vypnúť na tomto webe",
     "source": "Turn off on this site",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.block.turnOn": {
     "message": "Zapnúť na tomto webe",
     "source": "Turn on for this site",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1691,7 +1691,7 @@
   "popup.debug.hintOff": {
     "message": "Zobrazuje priebeh práce ORE na každej stránke a do hlásení problémov pridáva podrobný záznam.",
     "source": "Shows ORE's progress on each page and adds a detailed log to issue reports.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1773,28 +1773,28 @@
   "popup.findings.checkingProgress": {
     "message": "Kontroluje sa… {checked} z {total}",
     "source": "Checking… {checked} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.concern": {
     "message": "Expression of Concern",
     "source": "Expression of concern",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.label": {
     "message": "Výsledky na tejto stránke",
     "source": "Findings on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "ai-review",
     "review": 1
   },
   "popup.findings.none": {
     "message": "žiadne výsledky",
     "source": "no findings",
-    "status": "machine",
+    "status": "auto",
     "by": "ai-review",
     "review": 1
   },
@@ -1875,7 +1875,8 @@
     "source": "Retracted",
     "status": "machine",
     "by": "claude-opus-5.5 (Claude Code)",
-    "review": 1
+    "review": 2,
+    "reviewReason": "Can also read as 'downloaded', the verb used on the Download button; please check."
   },
   "popup.findings.scopeArticle": {
     "message": "Tento článok",
@@ -2007,21 +2008,21 @@
   "popup.snooze.pausedUntil": {
     "message": "Pozastavené do {time}",
     "source": "Paused until {time}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.snooze.snoozedUntil": {
     "message": "Pozastavené do {time}",
     "source": "Snoozed until {time}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.status.blocked": {
     "message": "Web {domain} je zablokovaný",
     "source": "Blocked {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2043,7 +2044,7 @@
   "popup.status.debugOn": {
     "message": "Režim ladenia je zapnutý – obnovte stránku, aby sa zobrazil priebeh práce ORE",
     "source": "Debug mode on — reload the page to see ORE's progress",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2057,7 +2058,7 @@
   "popup.status.logNotAttached": {
     "message": "Záznam sa nepodarilo priložiť – nájdete ho v Nastaveniach",
     "source": "Couldn't attach the log — grab it from Settings",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2072,7 +2073,7 @@
   "popup.status.reportFailed": {
     "message": "Správu na tejto stránke sa nepodarilo otvoriť",
     "source": "Couldn't open the report on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2094,7 +2095,7 @@
   "popup.status.sampleFailed": {
     "message": "Ukážkový článok sa nepodarilo otvoriť",
     "source": "Couldn't open the sample article",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2117,7 +2118,7 @@
   "popup.status.unblocked": {
     "message": "Web {domain} je odblokovaný – zmena sa prejaví po obnovení stránky",
     "source": "Unblocked {domain} — reload to apply",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2131,7 +2132,7 @@
   "popup.tourHelp.checkingText": {
     "message": "Prehliadka sa začne hneď, ako ORE dokončí kontrolu.",
     "source": "The tour starts as soon as ORE has finished.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2153,7 +2154,7 @@
   "popup.tourHelp.noPillsTitle": {
     "message": "Na tejto stránke nie sú žiadne štítky",
     "source": "No pills on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2175,7 +2176,7 @@
   "popup.tourHelp.notRunningTitle": {
     "message": "ORE na tejto karte nebeží",
     "source": "ORE isn't running on this tab",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2197,7 +2198,7 @@
   "popup.tourHelp.pausedTitle": {
     "message": "ORE je na tejto stránke vypnuté",
     "source": "ORE is off on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2211,14 +2212,14 @@
   "popup.tourHelp.unavailableText": {
     "message": "Vyskúšajte prehliadku na ukážkovom článku (otvorí sa na novej karte).",
     "source": "Try the tour on a sample article (opens in a new tab).",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.tourHelp.unavailableTitle": {
     "message": "ORE nemôže bežať na stránkach prehliadača",
     "source": "ORE can't run on browser pages",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2240,7 +2241,7 @@
   "popup.version": {
     "message": "Verzia rozšírenia {version}",
     "source": "Extension version {version}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2254,21 +2255,21 @@
   "progress.tab.checking": {
     "message": "FORRT ORE kontroluje túto stránku",
     "source": "FORRT ORE is checking this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "progress.tab.checkingPercent": {
     "message": "FORRT ORE kontroluje túto stránku, hotovo {percent} %",
     "source": "FORRT ORE is checking this page, {percent}% done",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "progress.tab.clearAria": {
     "message": "FORRT ORE: {summary}",
     "source": "FORRT ORE: {summary}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2291,7 +2292,7 @@
   "progress.toast.defaultLabel": {
     "message": "ORE vyhľadáva články na tejto stránke…",
     "source": "ORE is looking up the papers on this page…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2305,7 +2306,7 @@
   "progress.toast.doneIn": {
     "message": "Hotovo za {duration}",
     "source": "Done in {duration}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2326,7 +2327,7 @@
   "pubpeer.comment.authorResponse": {
     "message": "Odpoveď autora",
     "source": "Author response",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2372,7 +2373,7 @@
   "report.notice.read": {
     "message": "Prečítať oznámenie ↗",
     "source": "Read the notice ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2395,49 +2396,49 @@
   "report.pdf.docTitle": {
     "message": "{title} – metaspráva FORRT ORE",
     "source": "{title} — FORRT ORE Meta Report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.pdf.pageFooter": {
     "message": "Metaspráva FORRT ORE · strana {page} z {pages}",
     "source": "FORRT ORE Meta Report · page {page} of {pages}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.pdf.readNotice": {
     "message": "Prečítať oznámenie",
     "source": "Read the notice",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.section.flaggedRefs": {
     "message": "Označené bibliografické odkazy",
     "source": "Flagged references",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.section.originals": {
     "message": "Pôvodné články",
     "source": "Original papers",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.section.replications": {
     "message": "Replikácie",
     "source": "Replications",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.section.reproductions": {
     "message": "Reprodukcie",
     "source": "Reproductions",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2484,7 +2485,7 @@
   "report.tag.inAtlas": {
     "message": "V Atlase",
     "source": "In the Atlas",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2517,7 +2518,8 @@
     "source": "Retracted",
     "status": "machine",
     "by": "claude-opus-5.5 (Claude Code)",
-    "review": 1
+    "review": 2,
+    "reviewReason": "Can also read as 'downloaded', the verb used on the Download button; please check."
   },
   "report.title": {
     "message": "Metaspráva",
@@ -2566,21 +2568,21 @@
   "search.retry.doiMatching": {
     "message": "priraďovanie DOI",
     "source": "DOI matching",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "search.retry.doiMatchingSome": {
     "message": "Priraďovanie DOI nie je pre niektoré výsledky k dispozícii.",
     "source": "DOI matching is unavailable for some results.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "search.retry.openAccess": {
     "message": "otvorený prístup",
     "source": "open access",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2595,7 +2597,7 @@
   "search.retry.title": {
     "message": "Niektoré kontroly ORE sa nenačítali",
     "source": "Some ORE checks didn't load",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2658,28 +2660,28 @@
   "settings.blocklist.add": {
     "message": "Vypnúť pre web",
     "source": "Turn off for site",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.blocklist.already": {
     "message": "Doména {domain} je už zablokovaná.",
     "source": "{domain} is already blocked.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.blocklist.blocked": {
     "message": "Doména {domain} bola zablokovaná",
     "source": "Blocked {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.blocklist.empty": {
     "message": "Žiadne zablokované weby.",
     "source": "No sites blocked.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2701,7 +2703,7 @@
   "settings.blocklist.invalid": {
     "message": "Neplatný formát domény.",
     "source": "Invalid domain format.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2729,7 +2731,7 @@
   "settings.blocklist.unblocked": {
     "message": "Doména {domain} bola odblokovaná",
     "source": "Unblocked {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2743,7 +2745,7 @@
   "settings.cache.hint": {
     "message": "Koľko údajov z vyhľadávaní uchováva ORE v tomto počítači",
     "source": "How much lookup data ORE keeps on this computer",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2772,14 +2774,14 @@
   "settings.cache.set": {
     "message": "Limit úložiska je nastavený na {mb} MB.",
     "source": "Storage limit set to {mb} MB.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.cache.setMinimum": {
     "message": "Limit úložiska je nastavený na {mb} MB (minimum).",
     "source": "Storage limit set to {mb} MB (the minimum).",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2793,7 +2795,7 @@
   "settings.cache.unlimited": {
     "message": "Limit úložiska bol zrušený – vyrovnávacia pamäť nie je obmedzená.",
     "source": "Storage limit removed — cache is unlimited.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2851,7 +2853,7 @@
   "settings.citation.unavailable": {
     "message": "Ukážka nie je k dispozícii – nepodarilo sa spojiť s Crossref.",
     "source": "Sample unavailable — Crossref could not be reached.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2866,14 +2868,14 @@
   "settings.commenters.already": {
     "message": "Komentujúci {name} je už stlmený.",
     "source": "{name} is already muted.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.commenters.empty": {
     "message": "Žiadni komentujúci nie sú stlmení – zobrazujú sa všetky komentáre na PubPeer.",
     "source": "No commenters muted — all PubPeer comments are shown.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2895,7 +2897,7 @@
   "settings.commenters.label": {
     "message": "Komentujúci",
     "source": "Commenter",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2910,21 +2912,21 @@
   "settings.commenters.title": {
     "message": "Stlmení komentujúci",
     "source": "Muted Commenters",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.commenters.unmuteLabel": {
     "message": "Zrušiť stlmenie: {name}",
     "source": "Unmute {name}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.commenters.unmuted": {
     "message": "Stlmenie zrušené: {name}",
     "source": "Unmuted {name}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2963,14 +2965,14 @@
   "settings.data.failedRegisteredReports": {
     "message": "Zoznam Registered Reports sa nepodarilo prevziať – naďalej sa používa predchádzajúca kópia.",
     "source": "Couldn't download Registered Reports — the previous copy is still in use.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.failedRetractions": {
     "message": "Zoznam stiahnutí sa nepodarilo prevziať – naďalej sa používa predchádzajúca kópia.",
     "source": "Couldn't download retractions — the previous copy is still in use.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3021,28 +3023,28 @@
   "settings.data.startupOff": {
     "message": "Oba zoznamy sa budú aktualizovať raz týždenne.",
     "source": "Both lists will be refreshed weekly.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.startupOn": {
     "message": "Oba zoznamy sa prevezmú pri každom spustení prehliadača.",
     "source": "Both lists will be downloaded each time the browser starts.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.startupToggle": {
     "message": "Aktualizovať automaticky pri každom spustení prehliadača",
     "source": "Update automatically every time the browser opens",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.title": {
     "message": "Stiahnutia a Registered Reports",
     "source": "Retractions &amp; Registered Reports",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3056,14 +3058,14 @@
   "settings.data.upToDate": {
     "message": "Zoznamy stiahnutí a Registered Reports sú aktuálne.",
     "source": "Retractions and Registered Reports are up to date.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.updated": {
     "message": "aktualizované {date}",
     "source": "updated {date}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3093,14 +3095,14 @@
   "settings.debug.cleared": {
     "message": "Ladiaci záznam bol vymazaný.",
     "source": "Debug log cleared.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.copied": {
     "message": "Správa bola skopírovaná do schránky.",
     "source": "Report copied to the clipboard.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3122,7 +3124,7 @@
   "settings.debug.detailsSummary": {
     "message": "Režim ladenia a podrobnosti o zázname",
     "source": "Debug mode and log details",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3136,7 +3138,7 @@
   "settings.debug.downloaded": {
     "message": "Správa bola stiahnutá – priložte súbor k hláseniu problému.",
     "source": "Report downloaded — attach the file to your issue.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3181,7 +3183,7 @@
   "settings.debug.off": {
     "message": "Režim ladenia je vypnutý. Upozornenia a chyby sa naďalej zaznamenávajú.",
     "source": "Debug mode off. Warnings and errors are still logged.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3196,7 +3198,7 @@
   "settings.debug.opening": {
     "message": "Otvára sa hlásenie problému na GitHube s vyplnenou správou.",
     "source": "Opening a GitHub issue with the report filled in.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3217,28 +3219,28 @@
   "settings.debug.refreshed": {
     "message": "Správa bola obnovená.",
     "source": "Report refreshed.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.report": {
     "message": "Nahlásiť problém s týmto záznamom",
     "source": "Report an issue with this log",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.title": {
     "message": "Režim ladenia a hlásenia problémov",
     "source": "Debug Mode &amp; Issue Reports",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.toggle": {
     "message": "Režim ladenia – zobrazovať priebeh práce ORE na každej stránke",
     "source": "Debug mode — show ORE's progress on each page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3297,14 +3299,14 @@
   "settings.email.saved": {
     "message": "E-mail bol uložený. Obnovte otvorené karty, aby sa začal používať pri vyhľadávaní.",
     "source": "Email saved. Reload open tabs to use it for lookups.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.email.servicesSummary": {
     "message": "Prečo ho tieto služby vyžadujú",
     "source": "Why these services ask for it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3319,7 +3321,7 @@
   "settings.email.title": {
     "message": "FORRT ORE – Open Research Extension",
     "source": "FORRT ORE — Open Research Extension",
-    "status": "machine",
+    "status": "auto",
     "by": "ai-review",
     "review": 1
   },
@@ -3334,7 +3336,7 @@
   "settings.email.whyTitle": {
     "message": "Prečo žiadame váš e-mail",
     "source": "Why we ask for your email",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3355,14 +3357,14 @@
   "settings.footer.forrt": {
     "message": "FORRT · Framework for Open and Reproducible Research Training",
     "source": "FORRT · Framework for Open and Reproducible Research Training",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.language.auto": {
     "message": "Predvolený jazyk prehliadača ({name})",
     "source": "Browser default ({name})",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3391,7 +3393,7 @@
   "settings.language.saveFailed": {
     "message": "Jazyk sa nepodarilo uložiť. Skúste to znova.",
     "source": "Couldn't save the language. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3426,7 +3428,7 @@
   "settings.nav.commenters": {
     "message": "Komentujúci",
     "source": "Commenters",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3483,7 +3485,7 @@
   "settings.saveFailed": {
     "message": "Uloženie zlyhalo – skúste to znova.",
     "source": "Failed to save — please try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3526,56 +3528,56 @@
   "sites.add.added": {
     "message": "ORE bude bežať na webe {domain}.",
     "source": "ORE will run on {domain}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.alreadyListed": {
     "message": "Web {domain} je už uvedený v kategórii {category}.",
     "source": "{domain} is already listed under {category}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.button": {
     "message": "Zapnúť pre web",
     "source": "Turn on for site",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.failed": {
     "message": "Web {domain} sa nepodarilo pridať. Skúste to znova.",
     "source": "Couldn't add {domain}. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.inputLabel": {
     "message": "Web, na ktorom sa má ORE zapnúť",
     "source": "Site to turn ORE on for",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.invalid": {
     "message": "Zadajte doménu, napríklad journals.example.org.",
     "source": "Enter a domain such as journals.example.org.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.placeholder": {
     "message": "Web na zapnutie, napr. journals.example.org",
     "source": "Site to turn on, e.g. journals.example.org",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.count": {
     "message": "{on} z {total}",
     "source": "{on} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3625,7 +3627,7 @@
   "sites.category.publishers": {
     "message": "Veľkí vydavatelia a univerzitné vydavateľstvá",
     "source": "Major publishers & university presses",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3683,14 +3685,14 @@
   "sites.category.turnedOff": {
     "message": "ORE je vypnuté pre kategóriu {category}.",
     "source": "ORE turned off for {category}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.turnedOn": {
     "message": "ORE je zapnuté pre kategóriu {category}.",
     "source": "ORE turned on for {category}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3711,21 +3713,21 @@
   "sites.removeFailed": {
     "message": "Web {domain} sa nepodarilo odstrániť. Skúste to znova.",
     "source": "Couldn't remove {domain}. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.removed": {
     "message": "Web {domain} bol odstránený.",
     "source": "Removed {domain}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.saveFailed": {
     "message": "Výber webov sa nepodarilo uložiť. Skúste to znova.",
     "source": "Couldn't save your site choices. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3740,21 +3742,21 @@
   "sites.site.removeLabel": {
     "message": "Odstrániť {domain}",
     "source": "Remove {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.site.turnedOff": {
     "message": "ORE je na webe {domain} vypnuté.",
     "source": "ORE turned off on {domain}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.site.turnedOn": {
     "message": "ORE je na webe {domain} zapnuté.",
     "source": "ORE turned on on {domain}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3789,21 +3791,21 @@
   "toolbar.title.active": {
     "message": "FORRT ORE – aktívne na tejto stránke",
     "source": "FORRT ORE — active on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "toolbar.title.blocked": {
     "message": "FORRT ORE – vypnuté pre túto doménu",
     "source": "FORRT ORE — turned off on this domain",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "toolbar.title.checking": {
     "message": "FORRT ORE – kontroluje sa táto stránka…",
     "source": "FORRT ORE — checking this page…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3826,7 +3828,7 @@
   "toolbar.title.error": {
     "message": "FORRT ORE – niečo sa pokazilo. Kliknutím nahlásite chybu",
     "source": "FORRT ORE — something went wrong. Click to report a bug",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3841,14 +3843,14 @@
   "toolbar.title.inactive": {
     "message": "FORRT ORE – neaktívne na tejto stránke",
     "source": "FORRT ORE — inactive on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "toolbar.title.snoozed": {
     "message": "FORRT ORE – tu pozastavené do {time}",
     "source": "FORRT ORE — snoozed here until {time}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3869,7 +3871,7 @@
   "tour.foot": {
     "message": "Prehliadku môžete kedykoľvek znova spustiť tlačidlom ORE na paneli nástrojov prehliadača.",
     "source": "See this again any time from the ORE button in your browser toolbar.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3923,21 +3925,21 @@
   "tour.pill.alsoLoose": {
     "message": "ORE pridáva rovnaký štítok ku každému DOI uvedenému v texte.",
     "source": "ORE adds the same pill to each DOI mentioned in the text.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.pill.alsoReferences": {
     "message": "ORE pridáva rovnaký štítok ku každému článku v zozname literatúry.",
     "source": "ORE adds the same pill to each paper in the reference list.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.pill.articleTitle": {
     "message": "Výsledky k tomuto článku",
     "source": "Findings for this article",
-    "status": "machine",
+    "status": "auto",
     "by": "ai-review",
     "review": 1
   },
@@ -3968,14 +3970,14 @@
   "tour.pill.recognisedTitle": {
     "message": "Štítok označuje článok, ktorý ORE rozpoznalo",
     "source": "A pill marks a paper ORE recognised",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.pill.referenceTitle": {
     "message": "Každý článok v zozname literatúry dostane štítok",
     "source": "Every paper in the reference list gets a pill",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4014,21 +4016,21 @@
   "tour.search.panelTitle": {
     "message": "ORE pridáva tento panel ku každému výsledku",
     "source": "ORE adds this panel to each result",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.search.pillTitle": {
     "message": "ORE pridáva tento štítok ku každému výsledku",
     "source": "ORE adds this pill to each result",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.search.text": {
     "message": "Každý riadok predstavuje jednu kontrolu: DOI článku, verziu s otvoreným prístupom, diskusiu na PubPeer a replikácie. Každý riadok je zároveň odkaz.",
     "source": "Each row is one check: the paper's DOI, an open-access version, discussion on PubPeer, and replications. Every row is also a link.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4042,7 +4044,7 @@
   "tour.stepCount": {
     "message": "{current} z {total}",
     "source": "{current} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4088,7 +4090,7 @@
   "walkthrough.article.recognised.title": {
     "message": "Štítok znamená, že ORE článok rozpoznalo",
     "source": "A pill means ORE recognised the paper",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4103,7 +4105,7 @@
   "walkthrough.article.title": {
     "message": "Na stránke článku sa zobrazia dve veci",
     "source": "On an article page, two things appear",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4118,14 +4120,14 @@
   "walkthrough.article.turnOff.title": {
     "message": "Vypnite ho tam, kde ho nechcete",
     "source": "Turn it off where you don't want it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.demo.scanning": {
     "message": "ORE vyhľadáva články na tejto stránke…",
     "source": "ORE is looking up the papers on this page…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4154,7 +4156,7 @@
   "walkthrough.dots.article": {
     "message": "Štítok a bočná záložka",
     "source": "The pill and the side tab",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4169,14 +4171,14 @@
   "walkthrough.dots.pill": {
     "message": "Čítanie štítka",
     "source": "Reading the pill",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.dots.ready": {
     "message": "Môžete začať",
     "source": "You're ready",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4246,7 +4248,7 @@
   "walkthrough.notices.board.concern": {
     "message": "Expression of Concern",
     "source": "Expression of concern",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4317,7 +4319,7 @@
   "walkthrough.pageTitle": {
     "message": "FORRT ORE – ako to funguje",
     "source": "FORRT ORE — How it Works",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4379,7 +4381,7 @@
   "walkthrough.pill.doi.title": {
     "message": "DOI – o ktorý článok ide",
     "source": "DOI — which paper this is",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4394,7 +4396,7 @@
   "walkthrough.pill.oa.title": {
     "message": "OA – existuje verzia s otvoreným prístupom",
     "source": "OA — an open-access version exists",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4449,14 +4451,14 @@
   "walkthrough.pill.title": {
     "message": "Čítanie štítka",
     "source": "Reading the pill",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.ready.automatic": {
     "message": "ORE pracuje samo počas prehliadania. Kým kontroluje stránku, v rohu sa zobrazí malé oznámenie, ktoré potom zmizne.",
     "source": "ORE works by itself as you browse. While it checks a page, a small note shows in the corner, then goes away.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4478,14 +4480,14 @@
   "walkthrough.ready.sampleError": {
     "message": "Ukážkový článok sa nepodarilo otvoriť. Skúste to znova.",
     "source": "Couldn't open the sample article. Please try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.ready.title": {
     "message": "Môžete začať",
     "source": "You're ready",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4564,7 +4566,7 @@
   "walkthrough.report.title": {
     "message": "Metaspráva: všetko na jednom mieste",
     "source": "The Meta Report: everything in one place",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4610,7 +4612,7 @@
   "walkthrough.search.title": {
     "message": "Posúďte výsledok skôr, než ho otvoríte",
     "source": "Judge a result before you open it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4625,7 +4627,7 @@
   "walkthrough.setup.citation.help": {
     "message": "Formát, ktorý používa tlačidlo kopírovania: APA, Vancouver, BibTeX a ďalších osem.",
     "source": "The format the copy button uses: APA, Vancouver, BibTeX and eight more.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4639,7 +4641,7 @@
   "walkthrough.setup.citation.saved": {
     "message": "Citačný štýl je nastavený na {style}.",
     "source": "Citation style set to {style}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4654,7 +4656,7 @@
   "walkthrough.setup.email.invalid": {
     "message": "Toto nevyzerá ako e-mailová adresa.",
     "source": "That doesn't look like an email address.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4684,21 +4686,21 @@
   "walkthrough.setup.email.saved": {
     "message": "E-mail bol uložený. Obnovte otvorené karty, aby sa začal používať pri vyhľadávaní.",
     "source": "Email saved. Reload open tabs to use it for lookups.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.setup.intro": {
     "message": "Vaše voľby sa uložia hneď, ako ich urobíte, a kedykoľvek ich môžete zmeniť v Nastaveniach.",
     "source": "Your choices are saved as soon as you make them, and you can change them any time in Settings.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.setup.saveFailed": {
     "message": "Uloženie zlyhalo. Skúste to znova.",
     "source": "Couldn't save. Please try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4713,7 +4715,7 @@
   "walkthrough.setup.sites.title": {
     "message": "Kde má ORE bežať?",
     "source": "Where should ORE run?",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4743,7 +4745,7 @@
   "walkthrough.sheets.docs.title": {
     "message": "Píšete v Dokumentoch Google alebo vo Word Online?",
     "source": "Writing in Google Docs or Word Online?",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4789,14 +4791,14 @@
   "walkthrough.sheets.title": {
     "message": "Skontrolujte celý zoznam článkov naraz",
     "source": "Check a whole list of papers at once",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.stepCount": {
     "message": "{current} z {total}",
     "source": "{current} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4825,7 +4827,7 @@
   "walkthrough.tag.pill": {
     "message": "Čítanie štítka",
     "source": "Reading the pill",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4853,7 +4855,7 @@
   "walkthrough.welcome.articles.text": {
     "message": "Článok, každý článok v jeho zozname literatúry a každé DOI uvedené inde na stránke.",
     "source": "The article, every paper in its reference list, and any DOI mentioned elsewhere on a page.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4898,7 +4900,7 @@
   "walkthrough.welcome.search.text": {
     "message": "Google Scholar, PubMed, Europe PMC, OpenAlex, Semantic Scholar, Scopus a EBSCO: každý výsledok dostane panel.",
     "source": "Google Scholar, PubMed, Europe PMC, OpenAlex, Semantic Scholar, Scopus and EBSCO: each result gets a panel.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },

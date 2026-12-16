@@ -48,7 +48,7 @@
   "notice.error.openFailedCopied": {
     "message": "Virheilmoituslomaketta ei voitu avata – linkki on kopioitu leikepöydälle.",
     "source": "Couldn't open the issue form — the link is on your clipboard.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -144,7 +144,7 @@
   "page.comments.noneText": {
     "message": "Tästä artikkelista ei ole keskusteltu PubPeerissä.",
     "source": "This article hasn't been discussed on PubPeer.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -158,7 +158,7 @@
   "page.comments.onlyOnPubPeer": {
     "message": "Nämä kommentit voi lukea vain PubPeerissä.",
     "source": "These comments can only be read on PubPeer.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -172,7 +172,7 @@
   "page.comments.startDiscussion": {
     "message": "Aloita keskustelu PubPeerissä",
     "source": "Start a discussion on PubPeer",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -194,7 +194,7 @@
   "page.comments.viewOnPubPeer": {
     "message": "Näytä kommentit PubPeerissä ↗",
     "source": "View comments on PubPeer ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -238,7 +238,7 @@
   "page.list.and": {
     "message": "{first} ja {last}",
     "source": "{first} and {last}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -253,7 +253,7 @@
   "page.notice.viewRetraction": {
     "message": "Näytä takaisinvetoilmoitus",
     "source": "View the retraction notice",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -302,7 +302,7 @@
   "page.panel.downloadTitle": {
     "message": "Lataa tämä raportti PDF-tiedostona",
     "source": "Download this report as a PDF",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -317,21 +317,21 @@
   "page.panel.fewerReplications": {
     "message": "Näytä vähemmän replikaatioita",
     "source": "Show fewer replications",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.fewerReproductions": {
     "message": "Näytä vähemmän reproduktioita",
     "source": "Show fewer reproductions",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.freePdf": {
     "message": "Ilmainen PDF saatavilla Unpaywallin kautta",
     "source": "Free PDF available via Unpaywall",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -345,7 +345,7 @@
   "page.panel.linkBuildFailed": {
     "message": "Raportin linkkiä ei voitu luoda",
     "source": "Couldn't build the report link",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -398,7 +398,7 @@
   "page.panel.openTab": {
     "message": "Avaa FORRT ORE -paneeli",
     "source": "Open the FORRT ORE panel",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -545,7 +545,7 @@
   "page.progress.scanning": {
     "message": "Etsitään DOI-tunnuksia tältä sivulta…",
     "source": "Scanning this page for DOIs…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -629,14 +629,14 @@
   "page.rr.action": {
     "message": "{action} ↗",
     "source": "{action} ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.rr.banner": {
     "message": "Registered Report – {detail}",
     "source": "Registered Report — {detail}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -650,7 +650,7 @@
   "page.rr.tagStage": {
     "message": "Registered Report · Vaihe {stage}",
     "source": "Registered Report · Stage {stage}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -695,7 +695,7 @@
   "page.setup.remindMinutes": {
     "message": "{count} min",
     "source": "{count} min",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -718,7 +718,7 @@
   "page.sheets.goToRow": {
     "message": "Siirry riville {row}",
     "source": "Go to row {row}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -733,7 +733,7 @@
   "page.sheets.headlineReplications": {
     "message": "Replikaatiotietoja löytyi",
     "source": "Replication data found",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -756,14 +756,14 @@
   "page.sheets.noDois": {
     "message": "Tältä taulukkovälilehdeltä ei löytynyt DOI-tunnuksia.",
     "source": "No DOIs found in this sheet tab.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.sheets.notice": {
     "message": "Ilmoitus ↗",
     "source": "Notice ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -826,14 +826,14 @@
   "page.sheets.unavailable": {
     "message": "Koko taulukkoa ei voitu ladata.",
     "source": "The full sheet couldn't be loaded.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.sheets.visibleOnly": {
     "message": "ORE tarkisti vain näkyvät solut",
     "source": "ORE checked only the visible cells",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -879,21 +879,21 @@
   "page.unavailable.pubpeer": {
     "message": "PubPeer ei ole käytettävissä.",
     "source": "PubPeer is unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.unavailable.replications": {
     "message": "Replikaatiotiedot eivät ole käytettävissä.",
     "source": "Replication data is unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.unavailable.retractions": {
     "message": "Takaisinvetotarkistukset eivät ole käytettävissä.",
     "source": "Retraction checks are unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -908,7 +908,7 @@
   "page.unavailable.title": {
     "message": "Osa ORE:n tarkistuksista ei latautunut",
     "source": "Some ORE checks didn't load",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1050,7 +1050,7 @@
   "pill.cite.unreachableToast": {
     "message": "Crossrefiin ei saatu yhteyttä – tarkista verkkoyhteys ja yritä uudelleen",
     "source": "Couldn't reach Crossref — check your connection and try again",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1064,7 +1064,7 @@
   "pill.doi.copiedToast": {
     "message": "DOI kopioitu – {doi}",
     "source": "DOI copied — {doi}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1115,7 +1115,7 @@
   "pill.marker.concern": {
     "message": "Expression of Concern.",
     "source": "Expression of concern.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1130,7 +1130,7 @@
   "pill.marker.inProgress": {
     "message": "Tarkistukset ovat käynnissä.",
     "source": "Checks in progress.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1152,7 +1152,7 @@
   "pill.marker.someUnavailable": {
     "message": "Osa tarkistuksista ei ole käytettävissä.",
     "source": "Some checks unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1183,7 +1183,7 @@
   "pill.notice.concernTitle": {
     "message": "Expression of Concern",
     "source": "Expression of concern",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1206,7 +1206,7 @@
   "pill.notice.view": {
     "message": "Näytä ilmoitus",
     "source": "View notice",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1454,7 +1454,7 @@
   "pill.reps.noneTitle": {
     "message": "Replikaatio- ja reproduktiotiedot",
     "source": "Replication / Reproduction data",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1469,7 +1469,7 @@
   "pill.reps.replicationsTitle": {
     "message": "Replikaatiot",
     "source": "Replications",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1484,7 +1484,7 @@
   "pill.reps.reproductionsTitle": {
     "message": "Reproduktiot",
     "source": "Reproductions",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1528,7 +1528,7 @@
   "pill.rr.notListed": {
     "message": "Ei Registered Reports -tietokannassa",
     "source": "Not in the Registered Reports database",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1542,7 +1542,7 @@
   "pill.rr.stage1Linked": {
     "message": "Vaiheen 1 protokolla · vaiheen 2 raportti julkaistu",
     "source": "Stage 1 protocol · Stage 2 report published",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1563,7 +1563,7 @@
   "pill.rr.stage2Linked": {
     "message": "Vaiheen 2 raportti · vaiheen 1 protokolla linkitetty",
     "source": "Stage 2 report · Stage 1 protocol linked",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1644,7 +1644,7 @@
   "pill.stack.position": {
     "message": "Artikkeli {index}/{total}",
     "source": "Paper {index} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1687,14 +1687,14 @@
   "popup.block.turnOff": {
     "message": "Poista käytöstä tällä sivustolla",
     "source": "Turn off on this site",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.block.turnOn": {
     "message": "Ota käyttöön tällä sivustolla",
     "source": "Turn on for this site",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1791,28 +1791,28 @@
   "popup.findings.checkingProgress": {
     "message": "Tarkistetaan… {checked}/{total}",
     "source": "Checking… {checked} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.concern": {
     "message": "Expression of Concern",
     "source": "Expression of concern",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.label": {
     "message": "Tämän sivun tarkistustulokset",
     "source": "Findings on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "ai-review",
     "review": 1
   },
   "popup.findings.none": {
     "message": "ei tuloksia",
     "source": "no findings",
-    "status": "machine",
+    "status": "auto",
     "by": "ai-review",
     "review": 1
   },
@@ -1891,7 +1891,7 @@
   "popup.findings.retracted": {
     "message": "Vedetty takaisin",
     "source": "Retracted",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2034,14 +2034,14 @@
   "popup.snooze.snoozedUntil": {
     "message": "Keskeytetty {time} asti",
     "source": "Snoozed until {time}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.status.blocked": {
     "message": "Estetty: {domain}",
     "source": "Blocked {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2094,7 +2094,7 @@
   "popup.status.reportFailed": {
     "message": "Raporttia ei voitu avata tällä sivulla",
     "source": "Couldn't open the report on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2116,7 +2116,7 @@
   "popup.status.sampleFailed": {
     "message": "Esimerkkiartikkelia ei voitu avata",
     "source": "Couldn't open the sample article",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2154,7 +2154,7 @@
   "popup.tourHelp.checkingText": {
     "message": "Esittely alkaa heti, kun ORE on valmis.",
     "source": "The tour starts as soon as ORE has finished.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2168,14 +2168,14 @@
   "popup.tourHelp.noPillsText": {
     "message": "Esittely näyttää ORE:n tunnisteet. Kokeile sitä esimerkkiartikkelissa (avautuu uuteen välilehteen).",
     "source": "The tour points out ORE's pills. Try it on a sample article (opens in a new tab).",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.tourHelp.noPillsTitle": {
     "message": "Tällä sivulla ei ole tunnisteita",
     "source": "No pills on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2197,7 +2197,7 @@
   "popup.tourHelp.notRunningTitle": {
     "message": "ORE ei ole käynnissä tällä välilehdellä",
     "source": "ORE isn't running on this tab",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2219,7 +2219,7 @@
   "popup.tourHelp.pausedTitle": {
     "message": "ORE ei ole käytössä tällä sivulla",
     "source": "ORE is off on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2233,14 +2233,14 @@
   "popup.tourHelp.unavailableText": {
     "message": "Kokeile esittelyä esimerkkiartikkelissa (avautuu uuteen välilehteen).",
     "source": "Try the tour on a sample article (opens in a new tab).",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.tourHelp.unavailableTitle": {
     "message": "ORE ei toimi selaimen omilla sivuilla",
     "source": "ORE can't run on browser pages",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2262,7 +2262,7 @@
   "popup.version": {
     "message": "Laajennuksen versio {version}",
     "source": "Extension version {version}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2276,21 +2276,21 @@
   "progress.tab.checking": {
     "message": "FORRT ORE tarkistaa tätä sivua",
     "source": "FORRT ORE is checking this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "progress.tab.checkingPercent": {
     "message": "FORRT ORE tarkistaa tätä sivua, {percent} % valmiina",
     "source": "FORRT ORE is checking this page, {percent}% done",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "progress.tab.clearAria": {
     "message": "FORRT ORE: {summary}",
     "source": "FORRT ORE: {summary}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2313,7 +2313,7 @@
   "progress.toast.defaultLabel": {
     "message": "ORE hakee tämän sivun artikkeleita…",
     "source": "ORE is looking up the papers on this page…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2350,14 +2350,14 @@
   "pubpeer.comment.authorResponse": {
     "message": "Tekijän vastaus",
     "source": "Author response",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pubpeer.comment.editorResponse": {
     "message": "Toimittajan vastaus",
     "source": "Editor response",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2395,7 +2395,7 @@
   "report.notice.read": {
     "message": "Lue ilmoitus ↗",
     "source": "Read the notice ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2418,21 +2418,21 @@
   "report.pdf.docTitle": {
     "message": "{title} – FORRT ORE -metaraportti",
     "source": "{title} — FORRT ORE Meta Report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.pdf.pageFooter": {
     "message": "FORRT ORE -metaraportti · sivu {page}/{pages}",
     "source": "FORRT ORE Meta Report · page {page} of {pages}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.pdf.readNotice": {
     "message": "Lue ilmoitus",
     "source": "Read the notice",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2447,21 +2447,21 @@
   "report.section.originals": {
     "message": "Alkuperäiset tutkimukset",
     "source": "Original papers",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.section.replications": {
     "message": "Replikaatiot",
     "source": "Replications",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.section.reproductions": {
     "message": "Reproduktiot",
     "source": "Reproductions",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2508,7 +2508,7 @@
   "report.tag.inAtlas": {
     "message": "Atlasissa",
     "source": "In the Atlas",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2539,7 +2539,7 @@
   "report.tag.retracted": {
     "message": "Vedetty takaisin",
     "source": "Retracted",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2589,7 +2589,7 @@
   "search.retry.doiMatching": {
     "message": "DOI-täsmäytys",
     "source": "DOI matching",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2604,21 +2604,21 @@
   "search.retry.openAccess": {
     "message": "avoin saatavuus",
     "source": "open access",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "search.retry.retractionChecks": {
     "message": "takaisinvetotarkistukset",
     "source": "retraction checks",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "search.retry.title": {
     "message": "Osa ORE:n tarkistuksista ei latautunut",
     "source": "Some ORE checks didn't load",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2689,21 +2689,21 @@
   "settings.blocklist.already": {
     "message": "{domain} on jo estetty.",
     "source": "{domain} is already blocked.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.blocklist.blocked": {
     "message": "Estetty: {domain}",
     "source": "Blocked {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.blocklist.empty": {
     "message": "Ei estettyjä sivustoja.",
     "source": "No sites blocked.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2725,7 +2725,7 @@
   "settings.blocklist.invalid": {
     "message": "Virheellinen verkkotunnuksen muoto.",
     "source": "Invalid domain format.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2753,7 +2753,7 @@
   "settings.blocklist.unblocked": {
     "message": "Esto poistettu: {domain}",
     "source": "Unblocked {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2767,7 +2767,7 @@
   "settings.cache.hint": {
     "message": "Kuinka paljon hakutietoja ORE säilyttää tällä tietokoneella",
     "source": "How much lookup data ORE keeps on this computer",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2796,14 +2796,14 @@
   "settings.cache.set": {
     "message": "Tallennusrajaksi asetettu {mb} Mt.",
     "source": "Storage limit set to {mb} MB.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.cache.setMinimum": {
     "message": "Tallennusrajaksi asetettu {mb} Mt (vähimmäisarvo).",
     "source": "Storage limit set to {mb} MB (the minimum).",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2817,7 +2817,7 @@
   "settings.cache.unlimited": {
     "message": "Tallennusraja poistettu – välimuistin kokoa ei ole rajoitettu.",
     "source": "Storage limit removed — cache is unlimited.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2876,7 +2876,7 @@
   "settings.citation.unavailable": {
     "message": "Esimerkki ei ole saatavilla – Crossrefiin ei saatu yhteyttä.",
     "source": "Sample unavailable — Crossref could not be reached.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2890,14 +2890,14 @@
   "settings.commenters.already": {
     "message": "{name} on jo mykistetty.",
     "source": "{name} is already muted.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.commenters.empty": {
     "message": "Ei mykistettyjä kommentoijia – kaikki PubPeer-kommentit näytetään.",
     "source": "No commenters muted — all PubPeer comments are shown.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2919,35 +2919,35 @@
   "settings.commenters.label": {
     "message": "Kommentoija",
     "source": "Commenter",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.commenters.muted": {
     "message": "Mykistetty: {name}",
     "source": "Muted {name}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.commenters.title": {
     "message": "Mykistetyt kommentoijat",
     "source": "Muted Commenters",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.commenters.unmuteLabel": {
     "message": "Poista mykistys: {name}",
     "source": "Unmute {name}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.commenters.unmuted": {
     "message": "Mykistys poistettu: {name}",
     "source": "Unmuted {name}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2978,21 +2978,21 @@
   "settings.data.failedBoth": {
     "message": "Takaisinvetoja ja Registered Reports -tietoja ei voitu ladata – edellinen kopio on yhä käytössä.",
     "source": "Couldn't download retractions or Registered Reports — the previous copy is still in use.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.failedRegisteredReports": {
     "message": "Registered Reports -tietoja ei voitu ladata – edellinen kopio on yhä käytössä.",
     "source": "Couldn't download Registered Reports — the previous copy is still in use.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.failedRetractions": {
     "message": "Takaisinvetoja ei voitu ladata – edellinen kopio on yhä käytössä.",
     "source": "Couldn't download retractions — the previous copy is still in use.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3043,21 +3043,21 @@
   "settings.data.startupOff": {
     "message": "Molemmat luettelot päivitetään viikoittain.",
     "source": "Both lists will be refreshed weekly.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.startupOn": {
     "message": "Molemmat luettelot ladataan aina, kun selain käynnistyy.",
     "source": "Both lists will be downloaded each time the browser starts.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.startupToggle": {
     "message": "Päivitä automaattisesti aina, kun selain avataan",
     "source": "Update automatically every time the browser opens",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3079,21 +3079,21 @@
   "settings.data.upToDate": {
     "message": "Takaisinvedot ja Registered Reports -tiedot ovat ajan tasalla.",
     "source": "Retractions and Registered Reports are up to date.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.updated": {
     "message": "päivitetty {date}",
     "source": "updated {date}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.workerUnreachable": {
     "message": "ORE:n taustaprosessiin ei saatu yhteyttä – yritä uudelleen.",
     "source": "Couldn't reach ORE's background worker — try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3115,14 +3115,14 @@
   "settings.debug.cleared": {
     "message": "Vianetsintäloki tyhjennetty.",
     "source": "Debug log cleared.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.copied": {
     "message": "Raportti kopioitu leikepöydälle.",
     "source": "Report copied to the clipboard.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3136,14 +3136,14 @@
   "settings.debug.copyFailed": {
     "message": "Leikepöytää ei voitu käyttää – valitse alla oleva raportti ja kopioi se käsin.",
     "source": "Couldn't reach the clipboard — select the report below and copy it manually.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.detailsSummary": {
     "message": "Vianetsintätila ja lokin tiedot",
     "source": "Debug mode and log details",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3157,7 +3157,7 @@
   "settings.debug.downloaded": {
     "message": "Raportti ladattu – liitä tiedosto virheilmoitukseen.",
     "source": "Report downloaded — attach the file to your issue.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3202,7 +3202,7 @@
   "settings.debug.off": {
     "message": "Vianetsintätila pois päältä. Varoitukset ja virheet kirjataan edelleen.",
     "source": "Debug mode off. Warnings and errors are still logged.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3217,7 +3217,7 @@
   "settings.debug.opening": {
     "message": "Avataan GitHub-lomake, johon raportti on täytetty valmiiksi.",
     "source": "Opening a GitHub issue with the report filled in.",
-    "status": "machine",
+    "status": "auto",
     "by": "ai-review",
     "review": 1
   },
@@ -3238,7 +3238,7 @@
   "settings.debug.refreshed": {
     "message": "Raportti päivitetty.",
     "source": "Report refreshed.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3261,7 +3261,7 @@
   "settings.debug.toggle": {
     "message": "Vianetsintätila – näytä ORE:n edistyminen jokaisella sivulla",
     "source": "Debug mode — show ORE's progress on each page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3328,7 +3328,7 @@
   "settings.email.servicesSummary": {
     "message": "Miksi nämä palvelut pyytävät sitä",
     "source": "Why these services ask for it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3343,7 +3343,7 @@
   "settings.email.title": {
     "message": "FORRT ORE – Open Research Extension",
     "source": "FORRT ORE — Open Research Extension",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3358,7 +3358,7 @@
   "settings.email.whyTitle": {
     "message": "Miksi sähköpostiosoitetta pyydetään",
     "source": "Why we ask for your email",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3379,14 +3379,14 @@
   "settings.footer.forrt": {
     "message": "FORRT · Framework for Open and Reproducible Research Training",
     "source": "FORRT · Framework for Open and Reproducible Research Training",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.language.auto": {
     "message": "Selaimen oletus ({name})",
     "source": "Browser default ({name})",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3400,7 +3400,7 @@
   "settings.language.intro": {
     "message": "ORE:n valikkojen, tunnisteiden ja raporttien kieli. Jo avoinna olevat sivut vaihtavat kieltä, kun ne ladataan uudelleen.",
     "source": "The language of ORE's menus, pills and reports. Pages that are already open switch when you reload them.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3414,7 +3414,7 @@
   "settings.language.saveFailed": {
     "message": "Kieltä ei voitu tallentaa. Yritä uudelleen.",
     "source": "Couldn't save the language. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3449,7 +3449,7 @@
   "settings.nav.commenters": {
     "message": "Kommentoijat",
     "source": "Commenters",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3506,7 +3506,7 @@
   "settings.saveFailed": {
     "message": "Tallennus epäonnistui – yritä uudelleen.",
     "source": "Failed to save — please try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3557,49 +3557,49 @@
   "sites.add.alreadyListed": {
     "message": "{domain} on jo luokassa {category}.",
     "source": "{domain} is already listed under {category}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.button": {
     "message": "Ota käyttöön sivustolla",
     "source": "Turn on for site",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.failed": {
     "message": "Sivustoa {domain} ei voitu lisätä. Yritä uudelleen.",
     "source": "Couldn't add {domain}. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.inputLabel": {
     "message": "Sivusto, jolla ORE otetaan käyttöön",
     "source": "Site to turn ORE on for",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.invalid": {
     "message": "Kirjoita verkkotunnus, esimerkiksi journals.example.org.",
     "source": "Enter a domain such as journals.example.org.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.placeholder": {
     "message": "Käyttöön otettava sivusto, esim. journals.example.org",
     "source": "Site to turn on, e.g. journals.example.org",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.count": {
     "message": "{on}/{total}",
     "source": "{on} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3648,7 +3648,7 @@
   "sites.category.publishers": {
     "message": "Suuret kustantajat ja yliopistokustantamot",
     "source": "Major publishers & university presses",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3707,14 +3707,14 @@
   "sites.category.turnedOff": {
     "message": "ORE poistettu käytöstä luokassa {category}.",
     "source": "ORE turned off for {category}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.turnedOn": {
     "message": "ORE otettu käyttöön luokassa {category}.",
     "source": "ORE turned on for {category}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3735,49 +3735,49 @@
   "sites.removeFailed": {
     "message": "Sivustoa {domain} ei voitu poistaa. Yritä uudelleen.",
     "source": "Couldn't remove {domain}. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.removed": {
     "message": "Poistettu: {domain}.",
     "source": "Removed {domain}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.saveFailed": {
     "message": "Sivustovalintoja ei voitu tallentaa. Yritä uudelleen.",
     "source": "Couldn't save your site choices. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.site.aliases": {
     "message": "{domain} + {count} muuta",
     "source": "{domain} + {count} more",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.site.removeLabel": {
     "message": "Poista {domain}",
     "source": "Remove {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.site.turnedOff": {
     "message": "ORE poistettu käytöstä sivustolla {domain}.",
     "source": "ORE turned off on {domain}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.site.turnedOn": {
     "message": "ORE otettu käyttöön sivustolla {domain}.",
     "source": "ORE turned on on {domain}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3813,7 +3813,7 @@
   "toolbar.title.active": {
     "message": "FORRT ORE – käytössä tällä sivulla",
     "source": "FORRT ORE — active on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3828,7 +3828,7 @@
   "toolbar.title.checking": {
     "message": "FORRT ORE – tarkistetaan tätä sivua…",
     "source": "FORRT ORE — checking this page…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3851,7 +3851,7 @@
   "toolbar.title.error": {
     "message": "FORRT ORE – jokin meni vikaan. Ilmoita virheestä napsauttamalla",
     "source": "FORRT ORE — something went wrong. Click to report a bug",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3866,14 +3866,14 @@
   "toolbar.title.inactive": {
     "message": "FORRT ORE – ei käytössä tällä sivulla",
     "source": "FORRT ORE — inactive on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "toolbar.title.snoozed": {
     "message": "FORRT ORE – keskeytetty täällä {time} asti",
     "source": "FORRT ORE — snoozed here until {time}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3894,7 +3894,7 @@
   "tour.foot": {
     "message": "Esittelyn voi katsoa uudelleen milloin tahansa selaimen työkalupalkin ORE-painikkeesta.",
     "source": "See this again any time from the ORE button in your browser toolbar.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3940,28 +3940,28 @@
   "tour.pill.alsoBoth": {
     "message": "ORE lisää samanlaisen tunnisteen jokaiseen lähdeluettelon artikkeliin ja jokaiseen tekstissä mainittuun DOI:hin.",
     "source": "ORE adds the same pill to each paper in the reference list and each DOI mentioned in the text.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.pill.alsoLoose": {
     "message": "ORE lisää samanlaisen tunnisteen jokaiseen tekstissä mainittuun DOI:hin.",
     "source": "ORE adds the same pill to each DOI mentioned in the text.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.pill.alsoReferences": {
     "message": "ORE lisää samanlaisen tunnisteen jokaiseen lähdeluettelon artikkeliin.",
     "source": "ORE adds the same pill to each paper in the reference list.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.pill.articleTitle": {
     "message": "Tämän artikkelin tarkistustulokset",
     "source": "Findings for this article",
-    "status": "machine",
+    "status": "auto",
     "by": "ai-review",
     "review": 1
   },
@@ -4000,7 +4000,7 @@
   "tour.pill.referenceTitle": {
     "message": "Jokainen lähdeluettelon artikkeli saa tunnisteen",
     "source": "Every paper in the reference list gets a pill",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4015,7 +4015,7 @@
   "tour.popover.title": {
     "message": "Vie osoitin tunnisteen päälle, niin tiedot näytetään",
     "source": "Point at a pill to see the details",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4038,21 +4038,21 @@
   "tour.search.panelTitle": {
     "message": "ORE lisää tämän paneelin jokaiseen tulokseen",
     "source": "ORE adds this panel to each result",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.search.pillTitle": {
     "message": "ORE lisää tämän tunnisteen jokaiseen tulokseen",
     "source": "ORE adds this pill to each result",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.search.text": {
     "message": "Jokainen rivi on yksi tarkistus: artikkelin DOI, avoimesti saatavilla oleva versio, keskustelu PubPeerissä ja replikaatiot. Jokainen rivi on myös linkki.",
     "source": "Each row is one check: the paper's DOI, an open-access version, discussion on PubPeer, and replications. Every row is also a link.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4066,14 +4066,14 @@
   "tour.stepCount": {
     "message": "{current}/{total}",
     "source": "{current} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.tab.text": {
     "message": "Tämä välilehti avaa koko raportin artikkelista ja sen lähdeviitteistä.",
     "source": "This tab opens the full report on the article and its references.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4127,7 +4127,7 @@
   "walkthrough.article.title": {
     "message": "Artikkelisivulle ilmestyy kaksi asiaa",
     "source": "On an article page, two things appear",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4150,7 +4150,7 @@
   "walkthrough.demo.scanning": {
     "message": "ORE hakee tämän sivun artikkeleita…",
     "source": "ORE is looking up the papers on this page…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4179,21 +4179,21 @@
   "walkthrough.dots.article": {
     "message": "Tunniste ja sivuvälilehti",
     "source": "The pill and the side tab",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.dots.notices": {
     "message": "Takaisinvedot ja Expression of Concern -ilmoitukset",
     "source": "Retractions and concerns",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.dots.pill": {
     "message": "Tunnisteen lukeminen",
     "source": "Reading the pill",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4271,7 +4271,7 @@
   "walkthrough.notices.board.concern": {
     "message": "Expression of Concern",
     "source": "Expression of concern",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4286,7 +4286,7 @@
   "walkthrough.notices.board.retracted": {
     "message": "Vedetty takaisin",
     "source": "Retracted",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4309,7 +4309,7 @@
   "walkthrough.notices.local.title": {
     "message": "Tarkistetaan omalla tietokoneella",
     "source": "Checked on your computer",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4348,7 +4348,7 @@
   "walkthrough.pill.board.closed": {
     "message": "Suljettu",
     "source": "Closed",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4402,7 +4402,7 @@
   "walkthrough.pill.doi.title": {
     "message": "DOI – mikä artikkeli on kyseessä",
     "source": "DOI — which paper this is",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4417,7 +4417,7 @@
   "walkthrough.pill.oa.title": {
     "message": "OA – avoimesti saatavilla oleva versio on olemassa",
     "source": "OA — an open-access version exists",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4448,7 +4448,7 @@
   "walkthrough.pill.pubpeer.title": {
     "message": "PubPeer – tutkijat keskustelevat artikkelista",
     "source": "PubPeer — researchers are discussing it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4471,7 +4471,7 @@
   "walkthrough.pill.title": {
     "message": "Tunnisteen lukeminen",
     "source": "Reading the pill",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4501,7 +4501,7 @@
   "walkthrough.ready.sampleError": {
     "message": "Esimerkkiartikkelia ei voitu avata. Yritä uudelleen.",
     "source": "Couldn't open the sample article. Please try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4587,7 +4587,7 @@
   "walkthrough.report.title": {
     "message": "Metaraportti: kaikki yhdessä paikassa",
     "source": "The Meta Report: everything in one place",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4633,7 +4633,7 @@
   "walkthrough.search.title": {
     "message": "Arvioi tulos ennen sen avaamista",
     "source": "Judge a result before you open it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4648,7 +4648,7 @@
   "walkthrough.setup.citation.help": {
     "message": "Kopiointipainikkeen käyttämä muoto: APA, Vancouver, BibTeX ja kahdeksan muuta.",
     "source": "The format the copy button uses: APA, Vancouver, BibTeX and eight more.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4662,7 +4662,7 @@
   "walkthrough.setup.citation.saved": {
     "message": "Viittaustyyliksi asetettu {style}.",
     "source": "Citation style set to {style}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4677,7 +4677,7 @@
   "walkthrough.setup.email.invalid": {
     "message": "Tämä ei näytä sähköpostiosoitteelta.",
     "source": "That doesn't look like an email address.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4691,7 +4691,7 @@
   "walkthrough.setup.email.placeholder": {
     "message": "nimi@yliopisto.fi",
     "source": "you@university.edu",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4714,14 +4714,14 @@
   "walkthrough.setup.intro": {
     "message": "Valinnat tallennetaan heti, ja niitä voi muuttaa milloin tahansa asetuksissa.",
     "source": "Your choices are saved as soon as you make them, and you can change them any time in Settings.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.setup.saveFailed": {
     "message": "Tallennus epäonnistui. Yritä uudelleen.",
     "source": "Couldn't save. Please try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4736,7 +4736,7 @@
   "walkthrough.setup.sites.title": {
     "message": "Missä ORE:n pitäisi toimia?",
     "source": "Where should ORE run?",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4797,28 +4797,28 @@
   "walkthrough.sheets.tabs.text": {
     "message": "Jokainen taulukkovälilehti tarkistetaan erikseen. Ponnahdusikkunan sulkeminen yhdellä välilehdellä ei vaikuta muihin.",
     "source": "Each sheet tab is checked on its own. Closing the popup on one tab leaves the others alone.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.sheets.tabs.title": {
     "message": "Yksi välilehti kerrallaan",
     "source": "One tab at a time",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.sheets.title": {
     "message": "Tarkista koko artikkeliluettelo kerralla",
     "source": "Check a whole list of papers at once",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.stepCount": {
     "message": "{current}/{total}",
     "source": "{current} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4848,7 +4848,7 @@
   "walkthrough.tag.pill": {
     "message": "Tunnisteen lukeminen",
     "source": "Reading the pill",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4877,7 +4877,7 @@
   "walkthrough.welcome.articles.text": {
     "message": "Artikkeli, jokainen sen lähdeluettelon artikkeli ja jokainen muualla sivulla mainittu DOI.",
     "source": "The article, every paper in its reference list, and any DOI mentioned elsewhere on a page.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4907,7 +4907,7 @@
   "walkthrough.welcome.intro": {
     "message": "ORE tarkistaa sivun jokaisesta artikkelista replikaatiot, takaisinvedot, PubPeer-keskustelun ja avoimesti saatavilla olevat versiot.",
     "source": "ORE checks each paper on a page for replications, retractions, PubPeer discussion and open-access versions.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4921,7 +4921,7 @@
   "walkthrough.welcome.search.text": {
     "message": "Google Scholar, PubMed, Europe PMC, OpenAlex, Semantic Scholar, Scopus ja EBSCO: jokainen tulos saa paneelin.",
     "source": "Google Scholar, PubMed, Europe PMC, OpenAlex, Semantic Scholar, Scopus and EBSCO: each result gets a panel.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },

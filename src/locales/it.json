@@ -32,7 +32,7 @@
   "notice.error.message": {
     "message": "ORE ha riscontrato un errore in questa pagina.",
     "source": "ORE hit an error on this page.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -47,7 +47,7 @@
   "notice.error.openFailedCopied": {
     "message": "Impossibile aprire il modulo di segnalazione: il link è stato copiato negli appunti.",
     "source": "Couldn't open the issue form — the link is on your clipboard.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -98,7 +98,7 @@
   "notice.updated.message": {
     "message": "ORE è stato aggiornato: ricaricare questa pagina per eseguire i controlli.",
     "source": "ORE was updated — reload this page to run checks.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -127,7 +127,7 @@
   "page.comments.loadFailed": {
     "message": "Impossibile caricare qui i commenti su PubPeer.",
     "source": "PubPeer comments couldn't be loaded here.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -141,7 +141,7 @@
   "page.comments.noneText": {
     "message": "Questo articolo non è stato discusso su PubPeer.",
     "source": "This article hasn't been discussed on PubPeer.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -155,7 +155,7 @@
   "page.comments.onlyOnPubPeer": {
     "message": "Questi commenti si possono leggere solo su PubPeer.",
     "source": "These comments can only be read on PubPeer.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -169,7 +169,7 @@
   "page.comments.startDiscussion": {
     "message": "Avviare una discussione su PubPeer",
     "source": "Start a discussion on PubPeer",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -191,7 +191,7 @@
   "page.comments.viewOnPubPeer": {
     "message": "Vedere i commenti su PubPeer ↗",
     "source": "View comments on PubPeer ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -234,7 +234,7 @@
   "page.list.and": {
     "message": "{first} e {last}",
     "source": "{first} and {last}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -249,7 +249,7 @@
   "page.notice.viewRetraction": {
     "message": "Vedere l'avviso di ritrattazione",
     "source": "View the retraction notice",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -298,35 +298,35 @@
   "page.panel.downloadTitle": {
     "message": "Scaricare questo report in PDF",
     "source": "Download this report as a PDF",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.fewerOriginals": {
     "message": "Mostrare meno studi originali",
     "source": "Show fewer original papers",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.fewerReplications": {
     "message": "Mostrare meno replicazioni",
     "source": "Show fewer replications",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.fewerReproductions": {
     "message": "Mostrare meno riproduzioni",
     "source": "Show fewer reproductions",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.freePdf": {
     "message": "PDF gratuito disponibile tramite Unpaywall",
     "source": "Free PDF available via Unpaywall",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -341,7 +341,7 @@
   "page.panel.linkBuildFailed": {
     "message": "Impossibile creare il link al report",
     "source": "Couldn't build the report link",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -394,7 +394,7 @@
   "page.panel.openTab": {
     "message": "Aprire il pannello FORRT ORE",
     "source": "Open the FORRT ORE panel",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -516,7 +516,7 @@
   "page.progress.resolvingRefs": {
     "message": "Ricerca dei DOI mancanti per i riferimenti bibliografici…",
     "source": "Resolving references without a DOI…",
-    "status": "machine",
+    "status": "auto",
     "by": "ai-review",
     "review": 1
   },
@@ -539,7 +539,7 @@
   "page.progress.scanning": {
     "message": "Ricerca di DOI in questa pagina…",
     "source": "Scanning this page for DOIs…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -623,14 +623,14 @@
   "page.rr.action": {
     "message": "{action} ↗",
     "source": "{action} ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.rr.banner": {
     "message": "Registered Report – {detail}",
     "source": "Registered Report — {detail}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -691,7 +691,7 @@
   "page.setup.remindMinutes": {
     "message": "{count} min",
     "source": "{count} min",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -714,7 +714,7 @@
   "page.sheets.goToRow": {
     "message": "Andare alla riga {row}",
     "source": "Go to row {row}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -729,7 +729,7 @@
   "page.sheets.headlineReplications": {
     "message": "Trovati dati di replicazione",
     "source": "Replication data found",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -751,14 +751,14 @@
   "page.sheets.noDois": {
     "message": "Nessun DOI trovato in questa scheda del foglio.",
     "source": "No DOIs found in this sheet tab.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.sheets.notice": {
     "message": "Avviso ↗",
     "source": "Notice ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -821,7 +821,7 @@
   "page.sheets.unavailable": {
     "message": "Impossibile caricare il foglio completo.",
     "source": "The full sheet couldn't be loaded.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -867,21 +867,21 @@
   "page.unavailable.oa": {
     "message": "Accesso aperto non disponibile.",
     "source": "Open access is unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.unavailable.pubpeer": {
     "message": "PubPeer non è disponibile.",
     "source": "PubPeer is unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.unavailable.replications": {
     "message": "I dati di replicazione non sono disponibili.",
     "source": "Replication data is unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -904,7 +904,7 @@
   "page.unavailable.title": {
     "message": "Alcuni controlli di ORE non sono stati caricati",
     "source": "Some ORE checks didn't load",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -957,7 +957,7 @@
   "pill.cite.copiedToast": {
     "message": "Citazione {style} copiata",
     "source": "{style} citation copied",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1015,14 +1015,14 @@
   "pill.cite.fetchingToast": {
     "message": "Recupero della citazione {style}…",
     "source": "Fetching {style} citation…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.cite.noneToast": {
     "message": "Nessuna citazione {style} disponibile per questo DOI",
     "source": "No {style} citation available for this DOI",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1058,7 +1058,7 @@
   "pill.doi.copiedToast": {
     "message": "DOI copiato: {doi}",
     "source": "DOI copied — {doi}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1124,7 +1124,7 @@
   "pill.marker.inProgress": {
     "message": "Controlli in corso.",
     "source": "Checks in progress.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1146,7 +1146,7 @@
   "pill.marker.someUnavailable": {
     "message": "Alcuni controlli non sono disponibili.",
     "source": "Some checks unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1167,12 +1167,12 @@
     "reviewReason": "Expression of Concern statement; check verb choice"
   },
   "pill.notice.concernLabel": {
-    "message": "Concern",
+    "message": "Preoccupazione",
     "source": "Concern",
     "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
+    "by": "validation spreadsheet",
     "review": 3,
-    "reviewReason": "'Concern' alone untranslated; may be opaque"
+    "reviewReason": "Left untranslated as English \"Concern\"; use \"Preoccupazione\" (or \"EoC\" if badge is narrow)."
   },
   "pill.notice.concernTitle": {
     "message": "Expression of Concern",
@@ -1201,14 +1201,14 @@
   "pill.notice.view": {
     "message": "Vedere l'avviso",
     "source": "View notice",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.oa.checkingTooltip": {
     "message": "Ricerca di una versione ad accesso aperto…",
     "source": "Checking for an open-access version…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1466,7 +1466,7 @@
   "pill.reps.replicationsTitle": {
     "message": "Replicazioni",
     "source": "Replications",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1481,7 +1481,7 @@
   "pill.reps.reproductionsTitle": {
     "message": "Riproduzioni",
     "source": "Reproductions",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1645,7 +1645,7 @@
   "pill.stack.position": {
     "message": "Articolo {index} di {total}",
     "source": "Paper {index} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1688,14 +1688,14 @@
   "popup.block.turnOff": {
     "message": "Disattivare su questo sito",
     "source": "Turn off on this site",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.block.turnOn": {
     "message": "Attivare su questo sito",
     "source": "Turn on for this site",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1792,7 +1792,7 @@
   "popup.findings.checkingProgress": {
     "message": "Verifica in corso… {checked} di {total}",
     "source": "Checking… {checked} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1807,14 +1807,14 @@
   "popup.findings.label": {
     "message": "Risultati in questa pagina",
     "source": "Findings on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.none": {
     "message": "nessun risultato",
     "source": "no findings",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2039,14 +2039,14 @@
   "popup.snooze.snoozedUntil": {
     "message": "Sospeso fino a {time}",
     "source": "Snoozed until {time}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.status.blocked": {
     "message": "{domain} bloccato",
     "source": "Blocked {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2100,7 +2100,7 @@
   "popup.status.reportFailed": {
     "message": "Impossibile aprire il report in questa pagina",
     "source": "Couldn't open the report on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2122,7 +2122,7 @@
   "popup.status.sampleFailed": {
     "message": "Impossibile aprire l'articolo di esempio",
     "source": "Couldn't open the sample article",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2160,7 +2160,7 @@
   "popup.tourHelp.checkingText": {
     "message": "Il tour guidato inizia non appena ORE ha terminato.",
     "source": "The tour starts as soon as ORE has finished.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2182,7 +2182,7 @@
   "popup.tourHelp.noPillsTitle": {
     "message": "Nessuna etichetta in questa pagina",
     "source": "No pills on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2204,7 +2204,7 @@
   "popup.tourHelp.notRunningTitle": {
     "message": "ORE non è in esecuzione in questa scheda",
     "source": "ORE isn't running on this tab",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2226,7 +2226,7 @@
   "popup.tourHelp.pausedTitle": {
     "message": "ORE è disattivato in questa pagina",
     "source": "ORE is off on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2240,7 +2240,7 @@
   "popup.tourHelp.unavailableText": {
     "message": "Provare il tour guidato su un articolo di esempio (si apre in una nuova scheda).",
     "source": "Try the tour on a sample article (opens in a new tab).",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2270,7 +2270,7 @@
   "popup.version": {
     "message": "Versione dell'estensione {version}",
     "source": "Extension version {version}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2284,7 +2284,7 @@
   "progress.tab.checking": {
     "message": "FORRT ORE sta verificando questa pagina",
     "source": "FORRT ORE is checking this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2299,7 +2299,7 @@
   "progress.tab.clearAria": {
     "message": "FORRT ORE: {summary}",
     "source": "FORRT ORE: {summary}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2322,7 +2322,7 @@
   "progress.toast.defaultLabel": {
     "message": "ORE sta cercando gli articoli presenti in questa pagina…",
     "source": "ORE is looking up the papers on this page…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2337,7 +2337,7 @@
   "progress.toast.doneIn": {
     "message": "Completato in {duration}",
     "source": "Done in {duration}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2407,7 +2407,7 @@
   "report.notice.read": {
     "message": "Leggere l'avviso ↗",
     "source": "Read the notice ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2446,7 +2446,7 @@
   "report.pdf.readNotice": {
     "message": "Leggere l'avviso",
     "source": "Read the notice",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2461,21 +2461,21 @@
   "report.section.originals": {
     "message": "Studi originali",
     "source": "Original papers",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.section.replications": {
     "message": "Replicazioni",
     "source": "Replications",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.section.reproductions": {
     "message": "Riproduzioni",
     "source": "Reproductions",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2512,12 +2512,12 @@
     "reviewReason": "Has number or variant forms"
   },
   "report.tag.concern": {
-    "message": "Concern",
+    "message": "Preoccupazione",
     "source": "Concern",
     "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
+    "by": "validation spreadsheet",
     "review": 3,
-    "reviewReason": "'Concern' alone untranslated; may be opaque"
+    "reviewReason": "Left untranslated as English \"Concern\"; use \"Preoccupazione\" (or \"EoC\" if tag is narrow)."
   },
   "report.tag.inAtlas": {
     "message": "Nell'Atlas",
@@ -2607,7 +2607,7 @@
   "search.retry.doiMatching": {
     "message": "corrispondenza dei DOI",
     "source": "DOI matching",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2622,21 +2622,21 @@
   "search.retry.openAccess": {
     "message": "accesso aperto",
     "source": "open access",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "search.retry.retractionChecks": {
     "message": "controlli delle ritrattazioni",
     "source": "retraction checks",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "search.retry.title": {
     "message": "Alcuni controlli di ORE non sono stati caricati",
     "source": "Some ORE checks didn't load",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2707,21 +2707,21 @@
   "settings.blocklist.already": {
     "message": "{domain} è già bloccato.",
     "source": "{domain} is already blocked.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.blocklist.blocked": {
     "message": "{domain} bloccato",
     "source": "Blocked {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.blocklist.empty": {
     "message": "Nessun sito bloccato.",
     "source": "No sites blocked.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2743,7 +2743,7 @@
   "settings.blocklist.invalid": {
     "message": "Formato del dominio non valido.",
     "source": "Invalid domain format.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2772,7 +2772,7 @@
   "settings.blocklist.unblocked": {
     "message": "{domain} sbloccato",
     "source": "Unblocked {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2816,7 +2816,7 @@
   "settings.cache.set": {
     "message": "Limite di archiviazione impostato a {mb} MB.",
     "source": "Storage limit set to {mb} MB.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2899,7 +2899,7 @@
   "settings.citation.unavailable": {
     "message": "Esempio non disponibile: impossibile raggiungere Crossref.",
     "source": "Sample unavailable — Crossref could not be reached.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3077,14 +3077,14 @@
   "settings.data.startupOff": {
     "message": "Entrambi gli elenchi verranno aggiornati ogni settimana.",
     "source": "Both lists will be refreshed weekly.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.startupOn": {
     "message": "Entrambi gli elenchi verranno scaricati a ogni avvio del browser.",
     "source": "Both lists will be downloaded each time the browser starts.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3099,7 +3099,7 @@
   "settings.data.title": {
     "message": "Ritrattazioni e Registered Report",
     "source": "Retractions &amp; Registered Reports",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3152,14 +3152,14 @@
   "settings.debug.cleared": {
     "message": "Log di debug cancellato.",
     "source": "Debug log cleared.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.copied": {
     "message": "Report copiato negli appunti.",
     "source": "Report copied to the clipboard.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3181,7 +3181,7 @@
   "settings.debug.detailsSummary": {
     "message": "Modalità debug e dettagli del log",
     "source": "Debug mode and log details",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3279,7 +3279,7 @@
   "settings.debug.refreshed": {
     "message": "Report aggiornato.",
     "source": "Report refreshed.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3387,7 +3387,7 @@
   "settings.email.title": {
     "message": "FORRT ORE – Open Research Extension",
     "source": "FORRT ORE — Open Research Extension",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3424,14 +3424,14 @@
   "settings.footer.forrt": {
     "message": "FORRT · Framework for Open and Reproducible Research Training",
     "source": "FORRT · Framework for Open and Reproducible Research Training",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.language.auto": {
     "message": "Predefinita del browser ({name})",
     "source": "Browser default ({name})",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3460,7 +3460,7 @@
   "settings.language.saveFailed": {
     "message": "Impossibile salvare la lingua. Riprovare.",
     "source": "Couldn't save the language. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3598,7 +3598,7 @@
   "sites.add.added": {
     "message": "ORE verrà eseguito su {domain}.",
     "source": "ORE will run on {domain}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3613,14 +3613,14 @@
   "sites.add.button": {
     "message": "Attivare per il sito",
     "source": "Turn on for site",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.failed": {
     "message": "Impossibile aggiungere {domain}. Riprovare.",
     "source": "Couldn't add {domain}. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3635,7 +3635,7 @@
   "sites.add.invalid": {
     "message": "Inserire un dominio come journals.example.org.",
     "source": "Enter a domain such as journals.example.org.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3650,7 +3650,7 @@
   "sites.category.count": {
     "message": "{on} di {total}",
     "source": "{on} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3791,21 +3791,21 @@
   "sites.removeFailed": {
     "message": "Impossibile rimuovere {domain}. Riprovare.",
     "source": "Couldn't remove {domain}. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.removed": {
     "message": "{domain} rimosso.",
     "source": "Removed {domain}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.saveFailed": {
     "message": "Impossibile salvare le scelte sui siti. Riprovare.",
     "source": "Couldn't save your site choices. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3820,21 +3820,21 @@
   "sites.site.removeLabel": {
     "message": "Rimuovere {domain}",
     "source": "Remove {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.site.turnedOff": {
     "message": "ORE disattivato su {domain}.",
     "source": "ORE turned off on {domain}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.site.turnedOn": {
     "message": "ORE attivato su {domain}.",
     "source": "ORE turned on on {domain}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3870,7 +3870,7 @@
   "toolbar.title.active": {
     "message": "FORRT ORE – attivo in questa pagina",
     "source": "FORRT ORE — active on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3885,7 +3885,7 @@
   "toolbar.title.checking": {
     "message": "FORRT ORE – verifica di questa pagina in corso…",
     "source": "FORRT ORE — checking this page…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4009,21 +4009,21 @@
   "tour.pill.alsoLoose": {
     "message": "ORE aggiunge la stessa etichetta a ogni DOI citato nel testo.",
     "source": "ORE adds the same pill to each DOI mentioned in the text.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.pill.alsoReferences": {
     "message": "ORE aggiunge la stessa etichetta a ogni articolo della bibliografia.",
     "source": "ORE adds the same pill to each paper in the reference list.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.pill.articleTitle": {
     "message": "Risultati per questo articolo",
     "source": "Findings for this article",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4102,14 +4102,14 @@
   "tour.search.panelTitle": {
     "message": "ORE aggiunge questo pannello a ogni risultato",
     "source": "ORE adds this panel to each result",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.search.pillTitle": {
     "message": "ORE aggiunge questa etichetta a ogni risultato",
     "source": "ORE adds this pill to each result",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4131,7 +4131,7 @@
   "tour.stepCount": {
     "message": "{current} di {total}",
     "source": "{current} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4218,7 +4218,7 @@
   "walkthrough.demo.scanning": {
     "message": "ORE sta cercando gli articoli presenti in questa pagina…",
     "source": "ORE is looking up the papers on this page…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4247,7 +4247,7 @@
   "walkthrough.dots.article": {
     "message": "L'etichetta e la linguetta laterale",
     "source": "The pill and the side tab",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4262,14 +4262,14 @@
   "walkthrough.dots.pill": {
     "message": "Leggere l'etichetta",
     "source": "Reading the pill",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.dots.ready": {
     "message": "Tutto pronto",
     "source": "You're ready",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4413,7 +4413,7 @@
   "walkthrough.pageTitle": {
     "message": "FORRT ORE – Come funziona",
     "source": "FORRT ORE — How it Works",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4547,7 +4547,7 @@
   "walkthrough.pill.title": {
     "message": "Leggere l'etichetta",
     "source": "Reading the pill",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4577,14 +4577,14 @@
   "walkthrough.ready.sampleError": {
     "message": "Impossibile aprire l'articolo di esempio. Riprovare.",
     "source": "Couldn't open the sample article. Please try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.ready.title": {
     "message": "Tutto pronto",
     "source": "You're ready",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4663,7 +4663,7 @@
   "walkthrough.report.title": {
     "message": "Il metareport: tutto in un unico posto",
     "source": "The Meta Report: everything in one place",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4742,7 +4742,7 @@
   "walkthrough.setup.citation.saved": {
     "message": "Stile di citazione impostato su {style}.",
     "source": "Citation style set to {style}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4804,7 +4804,7 @@
   "walkthrough.setup.saveFailed": {
     "message": "Impossibile salvare. Riprovare.",
     "source": "Couldn't save. Please try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4890,7 +4890,7 @@
   "walkthrough.sheets.tabs.title": {
     "message": "Una scheda alla volta",
     "source": "One tab at a time",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4905,7 +4905,7 @@
   "walkthrough.stepCount": {
     "message": "{current} di {total}",
     "source": "{current} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4935,7 +4935,7 @@
   "walkthrough.tag.pill": {
     "message": "Leggere l'etichetta",
     "source": "Reading the pill",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },

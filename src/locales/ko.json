@@ -32,7 +32,7 @@
   "notice.error.message": {
     "message": "이 페이지에서 ORE에 오류가 발생했어요.",
     "source": "ORE hit an error on this page.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -47,7 +47,7 @@
   "notice.error.openFailedCopied": {
     "message": "문제 신고 양식을 열 수 없어요. 링크가 클립보드에 복사되었어요.",
     "source": "Couldn't open the issue form — the link is on your clipboard.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -91,14 +91,14 @@
   "notice.feedback.title": {
     "message": "ORE 사용은 어떠세요?",
     "source": "How is ORE working for you?",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "notice.updated.message": {
     "message": "ORE가 업데이트되었어요. 검사를 실행하려면 이 페이지를 새로고침하세요.",
     "source": "ORE was updated — reload this page to run checks.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -127,7 +127,7 @@
   "page.comments.loadFailed": {
     "message": "이곳에서는 PubPeer 댓글을 불러올 수 없어요.",
     "source": "PubPeer comments couldn't be loaded here.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -141,7 +141,7 @@
   "page.comments.noneText": {
     "message": "이 논문은 PubPeer에서 논의된 적이 없어요.",
     "source": "This article hasn't been discussed on PubPeer.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -155,7 +155,7 @@
   "page.comments.onlyOnPubPeer": {
     "message": "이 댓글은 PubPeer에서만 읽을 수 있어요.",
     "source": "These comments can only be read on PubPeer.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -169,7 +169,7 @@
   "page.comments.startDiscussion": {
     "message": "PubPeer에서 논의 시작하기",
     "source": "Start a discussion on PubPeer",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -191,7 +191,7 @@
   "page.comments.viewOnPubPeer": {
     "message": "PubPeer에서 댓글 보기 ↗",
     "source": "View comments on PubPeer ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -242,14 +242,14 @@
   "page.notice.viewConcern": {
     "message": "우려 표명 공지 보기",
     "source": "View the expression-of-concern notice",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.notice.viewRetraction": {
     "message": "철회 공지 보기",
     "source": "View the retraction notice",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -298,35 +298,35 @@
   "page.panel.downloadTitle": {
     "message": "이 보고서를 PDF로 다운로드",
     "source": "Download this report as a PDF",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.fewerOriginals": {
     "message": "원 논문 접기",
     "source": "Show fewer original papers",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.fewerReplications": {
     "message": "반복 연구 접기",
     "source": "Show fewer replications",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.fewerReproductions": {
     "message": "재현 접기",
     "source": "Show fewer reproductions",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.freePdf": {
     "message": "Unpaywall을 통해 무료 PDF 이용 가능",
     "source": "Free PDF available via Unpaywall",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -340,7 +340,7 @@
   "page.panel.linkBuildFailed": {
     "message": "보고서 링크를 만들 수 없어요",
     "source": "Couldn't build the report link",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -393,7 +393,7 @@
   "page.panel.openTab": {
     "message": "FORRT ORE 패널 열기",
     "source": "Open the FORRT ORE panel",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -491,7 +491,7 @@
   "page.progress.markingUp": {
     "message": "페이지에 표시하는 중…",
     "source": "Marking up the page…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -514,7 +514,7 @@
   "page.progress.resolvingRefs": {
     "message": "DOI가 없는 참고문헌의 DOI를 찾는 중…",
     "source": "Resolving references without a DOI…",
-    "status": "machine",
+    "status": "auto",
     "by": "ai-review",
     "review": 1
   },
@@ -537,7 +537,7 @@
   "page.progress.scanning": {
     "message": "이 페이지에서 DOI를 찾는 중…",
     "source": "Scanning this page for DOIs…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -560,7 +560,7 @@
   "page.refs.heading": {
     "message": "태그가 있는 참고문헌 ({count})",
     "source": "References with Tags ({count})",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -619,14 +619,14 @@
   "page.rr.action": {
     "message": "{action} ↗",
     "source": "{action} ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.rr.banner": {
     "message": "Registered Report — {detail}",
     "source": "Registered Report — {detail}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -640,7 +640,7 @@
   "page.rr.tagStage": {
     "message": "Registered Report · {stage}단계",
     "source": "Registered Report · Stage {stage}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -685,7 +685,7 @@
   "page.setup.remindMinutes": {
     "message": "{count}분",
     "source": "{count} min",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -707,7 +707,7 @@
   "page.sheets.goToRow": {
     "message": "{row}행으로 이동",
     "source": "Go to row {row}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -745,14 +745,14 @@
   "page.sheets.noDois": {
     "message": "이 시트 탭에서 DOI를 찾지 못했어요.",
     "source": "No DOIs found in this sheet tab.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.sheets.notice": {
     "message": "공지 ↗",
     "source": "Notice ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -783,7 +783,7 @@
   "page.sheets.snooze": {
     "message": "{count}분 동안 일시 중지",
     "source": "Snooze {count} min",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -814,14 +814,14 @@
   "page.sheets.unavailable": {
     "message": "전체 시트를 불러올 수 없었어요.",
     "source": "The full sheet couldn't be loaded.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.sheets.visibleOnly": {
     "message": "ORE가 화면에 보이는 셀만 확인했어요",
     "source": "ORE checked only the visible cells",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -856,28 +856,28 @@
   "page.unavailable.oa": {
     "message": "오픈 액세스를 사용할 수 없어요.",
     "source": "Open access is unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.unavailable.pubpeer": {
     "message": "PubPeer를 사용할 수 없어요.",
     "source": "PubPeer is unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.unavailable.replications": {
     "message": "반복 연구 데이터를 사용할 수 없어요.",
     "source": "Replication data is unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.unavailable.retractions": {
     "message": "철회 확인을 사용할 수 없어요.",
     "source": "Retraction checks are unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -892,7 +892,7 @@
   "page.unavailable.title": {
     "message": "일부 ORE 확인 항목을 불러오지 못했어요",
     "source": "Some ORE checks didn't load",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -945,7 +945,7 @@
   "pill.cite.copiedToast": {
     "message": "{style} 인용을 복사했어요",
     "source": "{style} citation copied",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1003,14 +1003,14 @@
   "pill.cite.fetchingToast": {
     "message": "{style} 인용을 가져오는 중…",
     "source": "Fetching {style} citation…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.cite.noneToast": {
     "message": "이 DOI에 사용할 수 있는 {style} 인용이 없어요",
     "source": "No {style} citation available for this DOI",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1031,7 +1031,7 @@
   "pill.cite.unreachableToast": {
     "message": "Crossref에 연결할 수 없어요. 연결 상태를 확인하고 다시 시도하세요",
     "source": "Couldn't reach Crossref — check your connection and try again",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1045,7 +1045,7 @@
   "pill.doi.copiedToast": {
     "message": "DOI를 복사했어요 — {doi}",
     "source": "DOI copied — {doi}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1095,7 +1095,7 @@
   "pill.marker.concern": {
     "message": "우려 표명.",
     "source": "Expression of concern.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1110,7 +1110,7 @@
   "pill.marker.inProgress": {
     "message": "확인 중이에요.",
     "source": "Checks in progress.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1124,14 +1124,14 @@
   "pill.marker.retracted": {
     "message": "철회됨.",
     "source": "Retracted.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.marker.someUnavailable": {
     "message": "일부 확인 항목을 사용할 수 없어요.",
     "source": "Some checks unavailable.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1146,7 +1146,7 @@
   "pill.notice.concernBanner": {
     "message": "이 논문에는 우려 표명이 있어요.",
     "source": "This article has an expression of concern.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1160,14 +1160,14 @@
   "pill.notice.concernTitle": {
     "message": "우려 표명",
     "source": "Expression of concern",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.notice.retractedBanner": {
     "message": "이 논문은 철회되었어요.",
     "source": "This article has been retracted.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1181,14 +1181,14 @@
   "pill.notice.view": {
     "message": "공지 보기",
     "source": "View notice",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.oa.checkingTooltip": {
     "message": "오픈 액세스 버전을 확인하는 중…",
     "source": "Checking for an open-access version…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1231,7 +1231,7 @@
   "pill.oa.noEmail": {
     "message": "오픈 액세스를 확인하려면 설정에서 이메일을 추가하세요",
     "source": "Add your email in Settings to check open access",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1314,7 +1314,7 @@
   "pill.popover.label": {
     "message": "{doi}의 연구 정보",
     "source": "Open research details for {doi}",
-    "status": "machine",
+    "status": "auto",
     "by": "ai-review",
     "review": 1
   },
@@ -1417,14 +1417,14 @@
   "pill.reps.noneFound": {
     "message": "반복 연구 또는 재현 데이터를 찾지 못함",
     "source": "No replication or reproduction data found",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.reps.noneTitle": {
     "message": "반복 연구 / 재현 데이터",
     "source": "Replication / Reproduction data",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1439,7 +1439,7 @@
   "pill.reps.replicationsTitle": {
     "message": "반복 연구",
     "source": "Replications",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1454,7 +1454,7 @@
   "pill.reps.reproductionsTitle": {
     "message": "재현",
     "source": "Reproductions",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1498,7 +1498,7 @@
   "pill.rr.notListed": {
     "message": "Registered Reports 데이터베이스에 없음",
     "source": "Not in the Registered Reports database",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1534,7 +1534,7 @@
   "pill.rr.stage2Linked": {
     "message": "2단계 보고서 · 1단계 프로토콜 연결됨",
     "source": "Stage 2 report · Stage 1 protocol linked",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1614,7 +1614,7 @@
   "pill.stack.position": {
     "message": "논문 {index}/{total}",
     "source": "Paper {index} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1649,21 +1649,21 @@
   "popup.block.sub": {
     "message": "다시 켤 때까지",
     "source": "Until you turn it back on",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.block.turnOff": {
     "message": "이 사이트에서 끄기",
     "source": "Turn off on this site",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.block.turnOn": {
     "message": "이 사이트에서 켜기",
     "source": "Turn on for this site",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1677,14 +1677,14 @@
   "popup.debug.hintOff": {
     "message": "각 페이지에서 ORE의 진행 상황을 표시하고 문제 신고에 상세 로그를 추가해요.",
     "source": "Shows ORE's progress on each page and adds a detailed log to issue reports.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.debug.hintOn": {
     "message": "켜짐. ORE의 진행 상황을 보고 상세 로그를 기록하려면 페이지를 새로고침하세요.",
     "source": "On. Reload the page to see ORE's progress and record a detailed log.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1727,14 +1727,14 @@
   "popup.findings.articleNone": {
     "message": "반복 연구, 철회, PubPeer 댓글을 찾지 못했어요",
     "source": "No replications, retractions or PubPeer comments found",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.checked": {
     "message": "{count}개 확인함",
     "source": "{count} checked",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1748,35 +1748,35 @@
   "popup.findings.checkingCount": {
     "message": "{count}개 확인 중…",
     "source": "Checking {count}…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.checkingProgress": {
     "message": "확인 중… {total}개 중 {checked}개",
     "source": "Checking… {checked} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.concern": {
     "message": "우려 표명",
     "source": "Expression of concern",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.label": {
     "message": "이 페이지의 확인 결과",
     "source": "Findings on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.none": {
     "message": "확인 결과 없음",
     "source": "no findings",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1791,28 +1791,28 @@
   "popup.findings.othersConcern": {
     "message": "우려 표명 {count}편",
     "source": "{count} with an expression of concern",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.othersPubpeer": {
     "message": "PubPeer에서 논의됨 {count}편",
     "source": "{count} discussed on PubPeer",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.othersReplications": {
     "message": "반복 연구 있음 {count}편",
     "source": "{count} with replication studies",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.othersRetracted": {
     "message": "철회됨 {count}편",
     "source": "{count} retracted",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1851,7 +1851,7 @@
   "popup.findings.retracted": {
     "message": "철회됨",
     "source": "Retracted",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1893,7 +1893,7 @@
   "popup.findings.withFindings": {
     "message": "확인 결과 있음 {count}편",
     "source": "{count} with findings",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1984,28 +1984,28 @@
   "popup.snooze.pausedUntil": {
     "message": "{time}까지 일시 중지됨",
     "source": "Paused until {time}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.snooze.snoozedUntil": {
     "message": "{time}까지 일시 중지됨",
     "source": "Snoozed until {time}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.status.blocked": {
     "message": "{domain} 차단됨",
     "source": "Blocked {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.status.blockedReload": {
     "message": "{domain} 차단됨 — 적용하려면 새로고침하세요",
     "source": "Blocked {domain} — reload to apply",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2019,7 +2019,7 @@
   "popup.status.debugOn": {
     "message": "디버그 모드 켜짐 — ORE의 진행 상황을 보려면 페이지를 새로고침하세요",
     "source": "Debug mode on — reload the page to see ORE's progress",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2033,7 +2033,7 @@
   "popup.status.logNotAttached": {
     "message": "로그를 첨부할 수 없어요. 설정에서 가져오세요",
     "source": "Couldn't attach the log — grab it from Settings",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2048,7 +2048,7 @@
   "popup.status.reportFailed": {
     "message": "이 페이지에서 보고서를 열 수 없어요",
     "source": "Couldn't open the report on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2062,14 +2062,14 @@
   "popup.status.resumed": {
     "message": "{domain}에서 다시 시작됨 — 적용하려면 새로고침하세요",
     "source": "Resumed on {domain} — reload to apply",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.status.sampleFailed": {
     "message": "예시 논문을 열 수 없어요",
     "source": "Couldn't open the sample article",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2092,7 +2092,7 @@
   "popup.status.unblocked": {
     "message": "{domain} 차단 해제됨 — 적용하려면 새로고침하세요",
     "source": "Unblocked {domain} — reload to apply",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2106,7 +2106,7 @@
   "popup.tourHelp.checkingText": {
     "message": "ORE가 확인을 마치면 바로 둘러보기가 시작돼요.",
     "source": "The tour starts as soon as ORE has finished.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2128,7 +2128,7 @@
   "popup.tourHelp.noPillsTitle": {
     "message": "이 페이지에 배지가 없어요",
     "source": "No pills on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2142,14 +2142,14 @@
   "popup.tourHelp.notRunningText": {
     "message": "ORE를 설치하거나 업데이트하기 전에 열린 탭일 수 있어요. 탭을 새로고침하거나 예시 논문을 열어 보세요.",
     "source": "The tab was probably open before ORE was installed or updated. Reload it, or try a sample article.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.tourHelp.notRunningTitle": {
     "message": "이 탭에서 ORE가 실행되고 있지 않아요",
     "source": "ORE isn't running on this tab",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2171,7 +2171,7 @@
   "popup.tourHelp.pausedTitle": {
     "message": "이 페이지에서 ORE가 꺼져 있어요",
     "source": "ORE is off on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2185,21 +2185,21 @@
   "popup.tourHelp.unavailableText": {
     "message": "예시 논문에서 둘러보기를 사용해 보세요(새 탭에서 열려요).",
     "source": "Try the tour on a sample article (opens in a new tab).",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.tourHelp.unavailableTitle": {
     "message": "브라우저 페이지에서는 ORE를 실행할 수 없어요",
     "source": "ORE can't run on browser pages",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.tourPage": {
     "message": "이 페이지 둘러보기",
     "source": "Tour this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2213,7 +2213,7 @@
   "popup.version": {
     "message": "확장 프로그램 버전 {version}",
     "source": "Extension version {version}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2227,21 +2227,21 @@
   "progress.tab.checking": {
     "message": "FORRT ORE가 이 페이지를 확인하는 중이에요",
     "source": "FORRT ORE is checking this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "progress.tab.checkingPercent": {
     "message": "FORRT ORE가 이 페이지를 확인하는 중이에요({percent}% 완료)",
     "source": "FORRT ORE is checking this page, {percent}% done",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "progress.tab.clearAria": {
     "message": "FORRT ORE: {summary}",
     "source": "FORRT ORE: {summary}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2264,7 +2264,7 @@
   "progress.toast.defaultLabel": {
     "message": "ORE가 이 페이지의 논문을 조회하는 중이에요…",
     "source": "ORE is looking up the papers on this page…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2278,7 +2278,7 @@
   "progress.toast.doneIn": {
     "message": "{duration} 만에 완료",
     "source": "Done in {duration}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2299,14 +2299,14 @@
   "pubpeer.comment.authorResponse": {
     "message": "저자 답변",
     "source": "Author response",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pubpeer.comment.editorResponse": {
     "message": "편집자 답변",
     "source": "Editor response",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2336,21 +2336,21 @@
   "report.notice.concern": {
     "message": "이 논문에는 우려 표명이 있어요.",
     "source": "This article has an expression of concern.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.notice.read": {
     "message": "공지 읽기 ↗",
     "source": "Read the notice ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.notice.retracted": {
     "message": "이 논문은 철회되었어요.",
     "source": "This article has been retracted.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2365,21 +2365,21 @@
   "report.pdf.docTitle": {
     "message": "{title} — FORRT ORE 메타 보고서",
     "source": "{title} — FORRT ORE Meta Report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.pdf.pageFooter": {
     "message": "FORRT ORE 메타 보고서 · {pages}쪽 중 {page}쪽",
     "source": "FORRT ORE Meta Report · page {page} of {pages}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.pdf.readNotice": {
     "message": "공지 읽기",
     "source": "Read the notice",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2394,21 +2394,21 @@
   "report.section.originals": {
     "message": "원 논문",
     "source": "Original papers",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.section.replications": {
     "message": "반복 연구",
     "source": "Replications",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "report.section.reproductions": {
     "message": "재현",
     "source": "Reproductions",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2454,7 +2454,7 @@
   "report.tag.inAtlas": {
     "message": "Atlas에 있음",
     "source": "In the Atlas",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2485,7 +2485,7 @@
   "report.tag.retracted": {
     "message": "철회됨",
     "source": "Retracted",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2535,35 +2535,35 @@
   "search.retry.doiMatching": {
     "message": "DOI 일치 검색",
     "source": "DOI matching",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "search.retry.doiMatchingSome": {
     "message": "일부 결과에서 DOI 일치 검색을 사용할 수 없어요.",
     "source": "DOI matching is unavailable for some results.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "search.retry.openAccess": {
     "message": "오픈 액세스",
     "source": "open access",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "search.retry.retractionChecks": {
     "message": "철회 확인",
     "source": "retraction checks",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "search.retry.title": {
     "message": "일부 ORE 확인 항목을 불러오지 못했어요",
     "source": "Some ORE checks didn't load",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2626,28 +2626,28 @@
   "settings.blocklist.add": {
     "message": "사이트에서 끄기",
     "source": "Turn off for site",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.blocklist.already": {
     "message": "{domain}은(는) 이미 차단되어 있어요.",
     "source": "{domain} is already blocked.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.blocklist.blocked": {
     "message": "{domain} 차단됨",
     "source": "Blocked {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.blocklist.empty": {
     "message": "차단된 사이트가 없어요.",
     "source": "No sites blocked.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2661,14 +2661,14 @@
   "settings.blocklist.intro": {
     "message": "ORE는 기본적으로 모든 웹사이트에서 실행돼요. 검사하지 않을 도메인을 여기에 추가하세요.",
     "source": "ORE runs on all websites by default. Add domains here to prevent it from scanning them.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.blocklist.invalid": {
     "message": "도메인 형식이 올바르지 않아요.",
     "source": "Invalid domain format.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2696,7 +2696,7 @@
   "settings.blocklist.unblocked": {
     "message": "{domain} 차단 해제됨",
     "source": "Unblocked {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2710,7 +2710,7 @@
   "settings.cache.hint": {
     "message": "ORE가 이 컴퓨터에 보관하는 조회 데이터의 양",
     "source": "How much lookup data ORE keeps on this computer",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2739,14 +2739,14 @@
   "settings.cache.set": {
     "message": "저장 용량 제한을 {mb} MB로 설정했어요.",
     "source": "Storage limit set to {mb} MB.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.cache.setMinimum": {
     "message": "저장 용량 제한을 {mb} MB(최솟값)로 설정했어요.",
     "source": "Storage limit set to {mb} MB (the minimum).",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2819,7 +2819,7 @@
   "settings.citation.unavailable": {
     "message": "예시를 사용할 수 없어요. Crossref에 연결할 수 없었어요.",
     "source": "Sample unavailable — Crossref could not be reached.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2833,14 +2833,14 @@
   "settings.commenters.already": {
     "message": "{name}은(는) 이미 숨겨져 있어요.",
     "source": "{name} is already muted.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.commenters.empty": {
     "message": "숨긴 작성자가 없어요. 모든 PubPeer 댓글이 표시돼요.",
     "source": "No commenters muted — all PubPeer comments are shown.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2862,42 +2862,42 @@
   "settings.commenters.label": {
     "message": "작성자",
     "source": "Commenter",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.commenters.muted": {
     "message": "{name} 숨김",
     "source": "Muted {name}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.commenters.title": {
     "message": "숨긴 작성자",
     "source": "Muted Commenters",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.commenters.unmuteLabel": {
     "message": "{name} 숨김 해제",
     "source": "Unmute {name}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.commenters.unmuted": {
     "message": "{name} 숨김 해제됨",
     "source": "Unmuted {name}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.bundled": {
     "message": "ORE에 포함됨",
     "source": "bundled with ORE",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2920,21 +2920,21 @@
   "settings.data.failedBoth": {
     "message": "철회 목록과 Registered Reports를 다운로드할 수 없어요. 이전 사본을 계속 사용해요.",
     "source": "Couldn't download retractions or Registered Reports — the previous copy is still in use.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.failedRegisteredReports": {
     "message": "Registered Reports를 다운로드할 수 없어요. 이전 사본을 계속 사용해요.",
     "source": "Couldn't download Registered Reports — the previous copy is still in use.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.failedRetractions": {
     "message": "철회 목록을 다운로드할 수 없어요. 이전 사본을 계속 사용해요.",
     "source": "Couldn't download retractions — the previous copy is still in use.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2985,21 +2985,21 @@
   "settings.data.startupOff": {
     "message": "두 목록 모두 매주 업데이트돼요.",
     "source": "Both lists will be refreshed weekly.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.startupOn": {
     "message": "브라우저를 시작할 때마다 두 목록을 다운로드해요.",
     "source": "Both lists will be downloaded each time the browser starts.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.startupToggle": {
     "message": "브라우저를 열 때마다 자동으로 업데이트",
     "source": "Update automatically every time the browser opens",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3021,14 +3021,14 @@
   "settings.data.upToDate": {
     "message": "철회 목록과 Registered Reports가 최신 상태예요.",
     "source": "Retractions and Registered Reports are up to date.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.updated": {
     "message": "{date} 업데이트됨",
     "source": "updated {date}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3043,7 +3043,7 @@
   "settings.debug.attachFailed": {
     "message": "보고서를 첨부할 수 없어요. 클립보드에 복사되어 있으니 이슈에 붙여 넣으세요.",
     "source": "Couldn't attach the report — it's on your clipboard, paste it into the issue.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3057,14 +3057,14 @@
   "settings.debug.cleared": {
     "message": "디버그 로그를 지웠어요.",
     "source": "Debug log cleared.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.copied": {
     "message": "보고서를 클립보드에 복사했어요.",
     "source": "Report copied to the clipboard.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3078,14 +3078,14 @@
   "settings.debug.copyFailed": {
     "message": "클립보드에 접근할 수 없어요. 아래 보고서를 선택해 직접 복사하세요.",
     "source": "Couldn't reach the clipboard — select the report below and copy it manually.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.detailsSummary": {
     "message": "디버그 모드 및 로그 세부 정보",
     "source": "Debug mode and log details",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3099,7 +3099,7 @@
   "settings.debug.downloaded": {
     "message": "보고서를 다운로드했어요. 이슈에 파일을 첨부하세요.",
     "source": "Report downloaded — attach the file to your issue.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3144,21 +3144,21 @@
   "settings.debug.off": {
     "message": "디버그 모드가 꺼졌어요. 경고와 오류는 계속 기록돼요.",
     "source": "Debug mode off. Warnings and errors are still logged.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.on": {
     "message": "디버그 모드가 켜졌어요. ORE의 진행 알림을 보려면 페이지를 새로고침하세요.",
     "source": "Debug mode on — reload a page to see ORE's progress toast.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.opening": {
     "message": "보고서가 채워진 GitHub 이슈를 여는 중이에요.",
     "source": "Opening a GitHub issue with the report filled in.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3179,14 +3179,14 @@
   "settings.debug.refreshed": {
     "message": "보고서를 새로고침했어요.",
     "source": "Report refreshed.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.report": {
     "message": "이 로그로 문제 신고",
     "source": "Report an issue with this log",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3201,7 +3201,7 @@
   "settings.debug.toggle": {
     "message": "디버그 모드 — 각 페이지에서 ORE의 진행 상황 표시",
     "source": "Debug mode — show ORE's progress on each page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3260,14 +3260,14 @@
   "settings.email.saved": {
     "message": "이메일을 저장했어요. 조회에 사용하려면 열려 있는 탭을 새로고침하세요.",
     "source": "Email saved. Reload open tabs to use it for lookups.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.email.servicesSummary": {
     "message": "이 서비스들이 이메일을 요청하는 이유",
     "source": "Why these services ask for it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3282,7 +3282,7 @@
   "settings.email.title": {
     "message": "FORRT ORE — Open Research Extension",
     "source": "FORRT ORE — Open Research Extension",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3297,7 +3297,7 @@
   "settings.email.whyTitle": {
     "message": "이메일을 요청하는 이유",
     "source": "Why we ask for your email",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3318,14 +3318,14 @@
   "settings.footer.forrt": {
     "message": "FORRT · Framework for Open and Reproducible Research Training",
     "source": "FORRT · Framework for Open and Reproducible Research Training",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.language.auto": {
     "message": "브라우저 기본값({name})",
     "source": "Browser default ({name})",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3339,7 +3339,7 @@
   "settings.language.intro": {
     "message": "ORE 메뉴, 배지, 보고서에 사용할 언어예요. 이미 열려 있는 페이지는 새로고침하면 바뀌어요.",
     "source": "The language of ORE's menus, pills and reports. Pages that are already open switch when you reload them.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3353,7 +3353,7 @@
   "settings.language.saveFailed": {
     "message": "언어를 저장할 수 없어요. 다시 시도하세요.",
     "source": "Couldn't save the language. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3388,7 +3388,7 @@
   "settings.nav.commenters": {
     "message": "댓글 작성자",
     "source": "Commenters",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3446,7 +3446,7 @@
   "settings.saveFailed": {
     "message": "저장하지 못했어요. 다시 시도하세요.",
     "source": "Failed to save — please try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3489,56 +3489,56 @@
   "sites.add.added": {
     "message": "ORE가 {domain}에서 실행돼요.",
     "source": "ORE will run on {domain}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.alreadyListed": {
     "message": "{domain}은(는) 이미 {category}에 있어요.",
     "source": "{domain} is already listed under {category}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.button": {
     "message": "사이트에서 켜기",
     "source": "Turn on for site",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.failed": {
     "message": "{domain}을(를) 추가할 수 없어요. 다시 시도하세요.",
     "source": "Couldn't add {domain}. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.inputLabel": {
     "message": "ORE를 켤 사이트",
     "source": "Site to turn ORE on for",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.invalid": {
     "message": "journals.example.org와 같은 도메인을 입력하세요.",
     "source": "Enter a domain such as journals.example.org.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.add.placeholder": {
     "message": "켤 사이트(예: journals.example.org)",
     "source": "Site to turn on, e.g. journals.example.org",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.count": {
     "message": "{on}/{total}",
     "source": "{on} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3587,7 +3587,7 @@
   "sites.category.publishers": {
     "message": "주요 출판사 및 대학 출판부",
     "source": "Major publishers & university presses",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3637,21 +3637,21 @@
   "sites.category.toggleLabel": {
     "message": "{category} 사이트에서 ORE 실행",
     "source": "Run ORE on {category} sites",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.turnedOff": {
     "message": "{category}에서 ORE를 껐어요.",
     "source": "ORE turned off for {category}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.turnedOn": {
     "message": "{category}에서 ORE를 켰어요.",
     "source": "ORE turned on for {category}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3672,49 +3672,49 @@
   "sites.removeFailed": {
     "message": "{domain}을(를) 삭제할 수 없어요. 다시 시도하세요.",
     "source": "Couldn't remove {domain}. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.removed": {
     "message": "{domain}을(를) 삭제했어요.",
     "source": "Removed {domain}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.saveFailed": {
     "message": "사이트 선택 사항을 저장할 수 없어요. 다시 시도하세요.",
     "source": "Couldn't save your site choices. Try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.site.aliases": {
     "message": "{domain} 외 {count}개",
     "source": "{domain} + {count} more",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.site.removeLabel": {
     "message": "{domain} 삭제",
     "source": "Remove {domain}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.site.turnedOff": {
     "message": "{domain}에서 ORE를 껐어요.",
     "source": "ORE turned off on {domain}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.site.turnedOn": {
     "message": "{domain}에서 ORE를 켰어요.",
     "source": "ORE turned on on {domain}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3749,21 +3749,21 @@
   "toolbar.title.active": {
     "message": "FORRT ORE — 이 페이지에서 작동 중",
     "source": "FORRT ORE — active on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "toolbar.title.blocked": {
     "message": "FORRT ORE — 이 도메인에서 꺼짐",
     "source": "FORRT ORE — turned off on this domain",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "toolbar.title.checking": {
     "message": "FORRT ORE — 이 페이지를 확인하는 중…",
     "source": "FORRT ORE — checking this page…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3786,7 +3786,7 @@
   "toolbar.title.error": {
     "message": "FORRT ORE — 문제가 발생했어요. 클릭하여 버그를 신고하세요",
     "source": "FORRT ORE — something went wrong. Click to report a bug",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3801,14 +3801,14 @@
   "toolbar.title.inactive": {
     "message": "FORRT ORE — 이 페이지에서 작동 안 함",
     "source": "FORRT ORE — inactive on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "toolbar.title.snoozed": {
     "message": "FORRT ORE — 이 사이트에서 {time}까지 일시 중지됨",
     "source": "FORRT ORE — snoozed here until {time}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3829,7 +3829,7 @@
   "tour.foot": {
     "message": "브라우저 툴바의 ORE 버튼에서 언제든지 다시 볼 수 있어요.",
     "source": "See this again any time from the ORE button in your browser toolbar.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3851,7 +3851,7 @@
   "tour.notice.concernTitle": {
     "message": "이 논문에는 우려 표명이 있어요",
     "source": "This paper has an expression of concern",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3866,35 +3866,35 @@
   "tour.notice.retractedTitle": {
     "message": "이 논문은 철회되었어요",
     "source": "This paper has been retracted",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.pill.alsoBoth": {
     "message": "ORE는 참고문헌 목록의 각 논문과 본문에 언급된 각 DOI에도 같은 배지를 추가해요.",
     "source": "ORE adds the same pill to each paper in the reference list and each DOI mentioned in the text.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.pill.alsoLoose": {
     "message": "ORE는 본문에 언급된 각 DOI에도 같은 배지를 추가해요.",
     "source": "ORE adds the same pill to each DOI mentioned in the text.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.pill.alsoReferences": {
     "message": "ORE는 참고문헌 목록의 각 논문에도 같은 배지를 추가해요.",
     "source": "ORE adds the same pill to each paper in the reference list.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.pill.articleTitle": {
     "message": "이 논문에 대한 확인 결과",
     "source": "Findings for this article",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3917,14 +3917,14 @@
   "tour.pill.pointAt": {
     "message": "마우스를 올리면 ORE가 찾은 내용을 볼 수 있어요.",
     "source": "Point at it to see what ORE found.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.pill.recognisedTitle": {
     "message": "배지는 ORE가 인식한 논문을 표시해요",
     "source": "A pill marks a paper ORE recognised",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3947,7 +3947,7 @@
   "tour.popover.title": {
     "message": "배지에 마우스를 올려 세부 정보 보기",
     "source": "Point at a pill to see the details",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3970,14 +3970,14 @@
   "tour.search.panelTitle": {
     "message": "ORE는 각 결과에 이 패널을 추가해요",
     "source": "ORE adds this panel to each result",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.search.pillTitle": {
     "message": "ORE는 각 결과에 이 배지를 추가해요",
     "source": "ORE adds this pill to each result",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3999,14 +3999,14 @@
   "tour.stepCount": {
     "message": "{current}/{total}",
     "source": "{current} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.tab.text": {
     "message": "이 탭을 열면 논문과 참고문헌에 대한 전체 보고서를 볼 수 있어요.",
     "source": "This tab opens the full report on the article and its references.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4044,7 +4044,7 @@
   "walkthrough.article.recognised.title": {
     "message": "배지는 ORE가 논문을 인식했다는 뜻이에요",
     "source": "A pill means ORE recognised the paper",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4059,28 +4059,28 @@
   "walkthrough.article.title": {
     "message": "논문 페이지에는 두 가지가 나타나요",
     "source": "On an article page, two things appear",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.article.turnOff.text": {
     "message": "브라우저 툴바의 ORE 버튼을 클릭하면 이 페이지에서 숨기거나, 이 사이트에서 일시 중지하거나, 사이트에서 완전히 끌 수 있어요.",
     "source": "Click the ORE button in your browser toolbar to hide it on this page, snooze it on this site, or turn it off for the site entirely.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.article.turnOff.title": {
     "message": "원하지 않는 곳에서는 끌 수 있어요",
     "source": "Turn it off where you don't want it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.demo.scanning": {
     "message": "ORE가 이 페이지의 논문을 조회하는 중이에요…",
     "source": "ORE is looking up the papers on this page…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4109,28 +4109,28 @@
   "walkthrough.dots.article": {
     "message": "배지와 측면 탭",
     "source": "The pill and the side tab",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.dots.notices": {
     "message": "철회 및 우려 표명",
     "source": "Retractions and concerns",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.dots.pill": {
     "message": "배지 읽는 법",
     "source": "Reading the pill",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.dots.ready": {
     "message": "준비 완료",
     "source": "You're ready",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4201,7 +4201,7 @@
   "walkthrough.notices.board.concern": {
     "message": "우려 표명",
     "source": "Expression of concern",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4216,7 +4216,7 @@
   "walkthrough.notices.board.retracted": {
     "message": "철회됨",
     "source": "Retracted",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4239,7 +4239,7 @@
   "walkthrough.notices.local.title": {
     "message": "내 컴퓨터에서 확인",
     "source": "Checked on your computer",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4254,7 +4254,7 @@
   "walkthrough.notices.title": {
     "message": "철회되었거나 문제가 제기된 논문",
     "source": "Retracted, or under question",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4269,21 +4269,21 @@
   "walkthrough.pageTitle": {
     "message": "FORRT ORE — 작동 방식",
     "source": "FORRT ORE — How it Works",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.pill.board.closed": {
     "message": "닫힘",
     "source": "Closed",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.pill.board.closedText": {
     "message": "이 논문에 대해 찾은 모든 내용을 한눈에",
     "source": "Everything found for this paper, at a glance",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4305,7 +4305,7 @@
   "walkthrough.pill.board.open": {
     "message": "열림",
     "source": "Open",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4320,14 +4320,14 @@
   "walkthrough.pill.doi.text": {
     "message": "DOI나 서식이 적용된 참고문헌을 복사하거나 논문을 열 수 있어요. 점선 밑줄은 제목으로 일치시켰다는 뜻이에요.",
     "source": "Copy the DOI or a formatted reference, or open the paper. A dotted underline means it was matched by title.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.pill.doi.title": {
     "message": "DOI — 어떤 논문인지",
     "source": "DOI — which paper this is",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4342,7 +4342,7 @@
   "walkthrough.pill.oa.title": {
     "message": "OA — 오픈 액세스 버전이 있어요",
     "source": "OA — an open-access version exists",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4373,7 +4373,7 @@
   "walkthrough.pill.pubpeer.title": {
     "message": "PubPeer — 연구자들이 논의하고 있어요",
     "source": "PubPeer — researchers are discussing it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4396,14 +4396,14 @@
   "walkthrough.pill.title": {
     "message": "배지 읽는 법",
     "source": "Reading the pill",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.ready.automatic": {
     "message": "ORE는 웹을 탐색하는 동안 알아서 작동해요. 페이지를 확인하는 동안 모서리에 작은 알림이 나타났다가 사라져요.",
     "source": "ORE works by itself as you browse. While it checks a page, a small note shows in the corner, then goes away.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4425,28 +4425,28 @@
   "walkthrough.ready.sampleError": {
     "message": "예시 논문을 열 수 없어요. 다시 시도하세요.",
     "source": "Couldn't open the sample article. Please try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.ready.title": {
     "message": "준비가 끝났어요",
     "source": "You're ready",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.ready.toolbar": {
     "message": "페이지의 논문에 알릴 내용이 있으면 브라우저 툴바의 ORE 버튼에 숫자가 표시돼요. 버튼을 클릭하면 사이트에서 ORE를 일시 중지하거나 끌 수 있어요.",
     "source": "The ORE button in your browser toolbar shows a number when papers on the page have something to report. Click it to pause or turn off ORE on a site.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.ready.tryText": {
     "message": "짧은 안내 둘러보기와 함께 실제 논문에서 ORE를 확인해 보세요.",
     "source": "See ORE on a real paper, with a short guided tour.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4508,14 +4508,14 @@
   "walkthrough.report.title": {
     "message": "메타 보고서: 모든 정보를 한곳에서",
     "source": "The Meta Report: everything in one place",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.search.copy.text": {
     "message": "인용 부호 아이콘을 누르면 선택한 인용 스타일로 서식까지 포함해 참고문헌이 복사되어, Word나 Google Docs에 바로 붙여 넣을 수 있어요.",
     "source": "The quote icon copies the reference in your chosen citation style, formatting included, ready to paste into Word or Google Docs.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4537,7 +4537,7 @@
   "walkthrough.search.dotted.title": {
     "message": "점선 DOI는 신뢰하기 전에 확인하세요",
     "source": "Check a dotted DOI before you rely on it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4552,7 +4552,7 @@
   "walkthrough.search.title": {
     "message": "열기 전에 결과 판단하기",
     "source": "Judge a result before you open it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4567,7 +4567,7 @@
   "walkthrough.setup.citation.help": {
     "message": "복사 버튼에 사용할 형식이에요. APA, Vancouver, BibTeX 외 8가지가 있어요.",
     "source": "The format the copy button uses: APA, Vancouver, BibTeX and eight more.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4581,7 +4581,7 @@
   "walkthrough.setup.citation.saved": {
     "message": "인용 스타일을 {style}(으)로 설정했어요.",
     "source": "Citation style set to {style}.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4596,7 +4596,7 @@
   "walkthrough.setup.email.invalid": {
     "message": "올바른 이메일 주소가 아닌 것 같아요.",
     "source": "That doesn't look like an email address.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4610,35 +4610,35 @@
   "walkthrough.setup.email.placeholder": {
     "message": "you@university.edu",
     "source": "you@university.edu",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.setup.email.removed": {
     "message": "이메일을 삭제했어요. 제목 일치 검색과 오픈 액세스 조회에는 이메일이 필요하지만, 다른 확인은 계속 작동해요.",
     "source": "Email removed. Title matching and open-access lookups need an email; other checks still work.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.setup.email.saved": {
     "message": "이메일을 저장했어요. 조회에 사용하려면 열려 있는 탭을 새로고침하세요.",
     "source": "Email saved. Reload open tabs to use it for lookups.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.setup.intro": {
     "message": "선택 사항은 바로 저장되며, 설정에서 언제든지 바꿀 수 있어요.",
     "source": "Your choices are saved as soon as you make them, and you can change them any time in Settings.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.setup.saveFailed": {
     "message": "저장할 수 없어요. 다시 시도하세요.",
     "source": "Couldn't save. Please try again.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4653,7 +4653,7 @@
   "walkthrough.setup.sites.title": {
     "message": "ORE를 어디에서 실행할까요?",
     "source": "Where should ORE run?",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4675,14 +4675,14 @@
   "walkthrough.sheets.docs.text": {
     "message": "DOI가 있는 각 참고문헌에 작은 표시가 붙어요. 표시를 열면 배지와 같은 세부 정보를 볼 수 있어요.",
     "source": "Each reference with a DOI gets a small marker. Open it for the same details as a pill.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.sheets.docs.title": {
     "message": "Google Docs나 Word Online에서 글을 쓰고 있나요?",
     "source": "Writing in Google Docs or Word Online?",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4712,28 +4712,28 @@
   "walkthrough.sheets.tabs.text": {
     "message": "시트 탭은 각각 따로 확인돼요. 한 탭에서 팝업을 닫아도 다른 탭에는 영향이 없어요.",
     "source": "Each sheet tab is checked on its own. Closing the popup on one tab leaves the others alone.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.sheets.tabs.title": {
     "message": "한 번에 탭 하나씩",
     "source": "One tab at a time",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.sheets.title": {
     "message": "논문 목록을 한꺼번에 확인",
     "source": "Check a whole list of papers at once",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.stepCount": {
     "message": "{current}/{total}",
     "source": "{current} of {total}",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4763,7 +4763,7 @@
   "walkthrough.tag.pill": {
     "message": "배지 읽는 법",
     "source": "Reading the pill",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4792,7 +4792,7 @@
   "walkthrough.welcome.articles.text": {
     "message": "논문 자체, 참고문헌 목록의 모든 논문, 그리고 페이지의 다른 곳에 언급된 모든 DOI.",
     "source": "The article, every paper in its reference list, and any DOI mentioned elsewhere on a page.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4822,7 +4822,7 @@
   "walkthrough.welcome.intro": {
     "message": "ORE는 페이지의 각 논문에 대해 반복 연구, 철회, PubPeer 논의, 오픈 액세스 버전을 확인해요.",
     "source": "ORE checks each paper on a page for replications, retractions, PubPeer discussion and open-access versions.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4836,7 +4836,7 @@
   "walkthrough.welcome.search.text": {
     "message": "Google Scholar, PubMed, Europe PMC, OpenAlex, Semantic Scholar, Scopus, EBSCO: 각 결과에 패널이 추가돼요.",
     "source": "Google Scholar, PubMed, Europe PMC, OpenAlex, Semantic Scholar, Scopus and EBSCO: each result gets a panel.",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4872,7 +4872,7 @@
   "walkthrough.welcome.title": {
     "message": "읽는 동안 논문에 대해 알려진 내용 확인하기",
     "source": "See what is known about a paper while you read",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   }
