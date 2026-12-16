@@ -4,8 +4,9 @@
  *   npm run i18n -- extract          collect t() calls and data-i18n into src/locales/en.json
  *   npm run i18n -- lint [path]      report extraction errors without writing anything
  *   npm run i18n -- check            fail on out-of-date en.json or broken translations
- *   npm run i18n -- status [lang]    count missing, stale, machine and reviewed messages
+ *   npm run i18n -- status [lang]    count missing, stale, machine, auto-accepted and reviewed messages
  *   npm run i18n -- translate de     machine-translate missing and stale messages (OpenRouter)
+ *   npm run i18n -- accept [lang]    accept the labels in auto-accept.json that are rated quick check
  *   npm run i18n -- classify de      rate how much review each draft needs (also runs after translate)
  *   npm run i18n -- import <file>    apply a review file downloaded from the review page
  *   npm run i18n -- build            write dist/locales/*.json and the review page data
@@ -15,7 +16,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { SUPPORTED_LOCALES } from "../../src/shared/i18n";
 import {
-  EN_FILE, GLOSSARY_FILE, ROOT, STYLE_FILE, US_SPELLING_FILE, extract, styleWarnings, usEnglishCatalog, forTranslation, translationProblems, localeFile, readJson, shippableCatalog, writeIfChanged, writeSortedJson,
+  AUTO_ACCEPT_FILE, EN_FILE, GLOSSARY_FILE, ROOT, STYLE_FILE, US_SPELLING_FILE, applyAutoAccept, extract, styleWarnings, usEnglishCatalog, forTranslation, translationProblems, localeFile, readJson, shippableCatalog, writeIfChanged, writeSortedJson,
   type LanguageStyle, type SourceCatalog, type TranslationCatalog, type TranslationEntry,
 } from "./catalog";
 import { translateMissing } from "./translate";
@@ -31,16 +32,17 @@ function loadEn(): SourceCatalog {
 
 export function status(all: SourceCatalog, tr: TranslationCatalog) {
   const en = forTranslation(all);
-  let missing = 0, stale = 0, machine = 0, reviewed = 0;
+  let missing = 0, stale = 0, machine = 0, auto = 0, reviewed = 0;
   for (const [id, src] of Object.entries(en)) {
     const entry = tr[id];
     if (!entry) missing++;
     else if (entry.source !== src.message) stale++;
     else if (entry.status === "reviewed") reviewed++;
+    else if (entry.status === "auto") auto++;
     else machine++;
   }
   const obsolete = Object.keys(tr).filter((id) => !en[id]).length;
-  return { total: Object.keys(en).length, missing, stale, machine, reviewed, obsolete };
+  return { total: Object.keys(en).length, missing, stale, machine, auto, reviewed, obsolete };
 }
 
 function cmdExtract(checkOnly: boolean): number {
@@ -74,7 +76,7 @@ function cmdCheck(): number {
     if (problems.length) failed = 1;
     for (const w of styleWarnings(tr, styles[lang])) console.warn(`warning: ${lang}: ${w}`);
     const s = status(en, tr);
-    console.log(`${lang}: ${s.reviewed} reviewed, ${s.machine} machine, ${s.stale} stale, ${s.missing} missing, ${s.obsolete} obsolete`);
+    console.log(`${lang}: ${s.reviewed} reviewed, ${s.auto} auto-accepted, ${s.machine} machine, ${s.stale} stale, ${s.missing} missing, ${s.obsolete} obsolete`);
   }
   const waiting = TARGETS.filter((l) => !existsSync(localeFile(l)));
   if (waiting.length) console.log(`no draft yet: ${waiting.join(", ")} (npm run i18n -- translate <lang>)`);
@@ -102,7 +104,7 @@ function cmdBuild(): number {
   writeFileSync(join(ROOT, "dist/locales/available.json"), JSON.stringify(shipped));
   const styles = stylesOf();
   const languages: Record<string, {
-    name: string; nativeName: string; rules: string[]; avoid: LanguageStyle["avoid"]; draft: boolean; reviewed: number; total: number;
+    name: string; nativeName: string; rules: string[]; avoid: LanguageStyle["avoid"]; draft: boolean; reviewed: number; auto: number; total: number;
   }> = {};
   for (const [lang, style] of Object.entries(styles)) {
     const draft = existsSync(localeFile(lang));
@@ -110,7 +112,7 @@ function cmdBuild(): number {
     if (draft) writeFileSync(join(reviewData, `${lang}.json`), `${JSON.stringify(tr)}\n`);
     const s = status(en, tr);
     languages[lang] = {
-      name: style.name, nativeName: style.nativeName, rules: style.rules, avoid: style.avoid ?? [], draft, reviewed: s.reviewed, total: s.total,
+      name: style.name, nativeName: style.nativeName, rules: style.rules, avoid: style.avoid ?? [], draft, reviewed: s.reviewed, auto: s.auto, total: s.total,
     };
   }
   writeFileSync(join(reviewData, "languages.json"), `${JSON.stringify(languages)}\n`);
@@ -149,6 +151,7 @@ function cmdImport(file: string | undefined): number {
     tr[id] = candidate;
     applied++;
   }
+  applyAutoAccept(en, tr, readJson(AUTO_ACCEPT_FILE, {}));
   writeSortedJson(path, tr);
   console.log(`${review.locale}: applied ${applied}, skipped ${outdated} outdated, ${rejected} with errors`);
   // Non-zero so a partly applied review is noticed; outdated entries are expected after English edits.
@@ -170,6 +173,18 @@ async function main(): Promise<number> {
     case "check": return cmdCheck();
     case "build": return cmdBuild();
     case "import": return cmdImport(arg);
+    case "accept": {
+      const en = loadEn();
+      const labels = readJson<Record<string, string>>(AUTO_ACCEPT_FILE, {});
+      for (const lang of arg ? [arg] : drafted()) {
+        if (!drafted().includes(lang)) { console.error(`error: no draft for ${lang}`); return 2; }
+        const tr = readJson<TranslationCatalog>(localeFile(lang), {});
+        const accepted = applyAutoAccept(en, tr, labels);
+        writeSortedJson(localeFile(lang), tr);
+        console.log(`${lang}: ${accepted} accepted automatically`);
+      }
+      return 0;
+    }
     case "status": {
       const en = loadEn();
       for (const lang of arg ? [arg] : TARGETS) console.log(lang, status(en, readJson<TranslationCatalog>(localeFile(lang), {})));
@@ -188,7 +203,7 @@ async function main(): Promise<number> {
       return translateMissing(arg, { model: opt("--model"), limit, dryRun: rest.includes("--dry-run") });
     }
     default:
-      console.error("usage: npm run i18n -- extract|lint|check|status|translate|classify|import|build");
+      console.error("usage: npm run i18n -- extract|lint|check|status|translate|classify|accept|import|build");
       return 2;
   }
 }

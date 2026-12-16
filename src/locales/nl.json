@@ -17,14 +17,14 @@
   "editor.title.googleDocFallback": {
     "message": "Google-document",
     "source": "Google document",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "editor.title.wordDocFallback": {
     "message": "Word-document",
     "source": "Word document",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -53,28 +53,28 @@
   "notice.error.report": {
     "message": "Melden",
     "source": "Report it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "notice.feedback.accept": {
     "message": "Feedback geven",
     "source": "Give feedback",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "notice.feedback.close": {
     "message": "Sluiten",
     "source": "Close",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "notice.feedback.decline": {
     "message": "Nee, bedankt",
     "source": "No thanks",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -103,7 +103,7 @@
   "notice.updated.reload": {
     "message": "Opnieuw laden",
     "source": "Reload",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -118,7 +118,7 @@
   "page.comments.heading": {
     "message": "Reacties",
     "source": "Comments",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -132,7 +132,7 @@
   "page.comments.loading": {
     "message": "Reacties laden…",
     "source": "Loading comments…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -146,7 +146,7 @@
   "page.comments.noneTitle": {
     "message": "Nog geen PubPeer-reacties",
     "source": "No PubPeer comments yet",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -160,7 +160,7 @@
   "page.comments.reply": {
     "message": "Reageren op PubPeer ↗",
     "source": "Reply on PubPeer ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -181,7 +181,7 @@
   "page.comments.unavailableTitle": {
     "message": "PubPeer niet beschikbaar",
     "source": "PubPeer unavailable",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -195,21 +195,21 @@
   "page.common.close": {
     "message": "Sluiten",
     "source": "Close",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.common.openInAtlas": {
     "message": "Openen in FLoRA Atlas",
     "source": "Open in FLoRA Atlas",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.common.retry": {
     "message": "Opnieuw proberen",
     "source": "Retry",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -254,28 +254,28 @@
   "page.panel.articleFallback": {
     "message": "Artikel",
     "source": "Article",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.close": {
     "message": "Paneel sluiten",
     "source": "Close panel",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.closeTab": {
     "message": "FLoRA-paneel sluiten",
     "source": "Close FLoRA panel",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.copyLink": {
     "message": "Link kopiëren",
     "source": "Copy link",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -289,7 +289,7 @@
   "page.panel.download": {
     "message": "Downloaden",
     "source": "Download",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -331,7 +331,7 @@
   "page.panel.heading": {
     "message": "Metarapport",
     "source": "Meta Report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -353,7 +353,7 @@
   "page.panel.linkCopyFailed": {
     "message": "De link kon niet worden gekopieerd",
     "source": "Couldn't copy the link",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -384,7 +384,7 @@
   "page.panel.openInFlora": {
     "message": "Openen in FLoRA",
     "source": "Open in FLoRA",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -406,7 +406,7 @@
   "page.panel.pdfFailed": {
     "message": "De pdf kon niet worden gemaakt",
     "source": "Couldn't create the PDF",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -429,7 +429,7 @@
   "page.panel.untitled": {
     "message": "Onbekend",
     "source": "Unknown",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -460,14 +460,14 @@
   "page.progress.generatingReport": {
     "message": "Rapport genereren…",
     "source": "Generating report…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.progress.lookingUpArticle": {
     "message": "Dit artikel opzoeken…",
     "source": "Looking up this article…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -568,7 +568,7 @@
   "page.refs.matchedByPmc": {
     "message": "Gekoppeld via PMC-ID",
     "source": "Matched by PMC ID",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -591,7 +591,7 @@
   "page.refs.showFewer": {
     "message": "Minder literatuurverwijzingen tonen",
     "source": "Show fewer references",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -606,14 +606,14 @@
   "page.refs.viewInAtlas": {
     "message": "Bekijken in Atlas",
     "source": "View in Atlas",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.refs.viewOnPubPeer": {
     "message": "Bekijken op PubPeer",
     "source": "View on PubPeer",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -634,7 +634,7 @@
   "page.rr.tag": {
     "message": "Registered Report",
     "source": "Registered Report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -657,7 +657,7 @@
   "page.setup.openSettings": {
     "message": "Instellingen openen",
     "source": "Open settings",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -680,7 +680,7 @@
   "page.setup.remindLater": {
     "message": "Later herinneren",
     "source": "Remind me later",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -740,7 +740,7 @@
   "page.sheets.hide": {
     "message": "Verbergen voor dit werkblad",
     "source": "Hide for this sheet",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -902,14 +902,14 @@
   "pill.action.retry": {
     "message": "Opnieuw proberen",
     "source": "Retry",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.action.settings": {
     "message": "Instellingen",
     "source": "Settings",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -955,21 +955,21 @@
   "pill.cite.copy": {
     "message": "Bronvermelding kopiëren",
     "source": "Copy citation",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.cite.copyFailed": {
     "message": "Kopiëren mislukt",
     "source": "Copy failed",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.cite.copyFailedToast": {
     "message": "De bronvermelding kon niet worden gekopieerd",
     "source": "Couldn't copy the citation",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -992,14 +992,14 @@
   "pill.cite.fetchFailedToast": {
     "message": "De bronvermelding kon niet worden opgehaald",
     "source": "Couldn't fetch the citation",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.cite.fetching": {
     "message": "Ophalen…",
     "source": "Fetching…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1020,14 +1020,14 @@
   "pill.cite.unavailable": {
     "message": "Bronvermelding niet beschikbaar",
     "source": "Citation unavailable",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.cite.unreachable": {
     "message": "Crossref is niet bereikbaar",
     "source": "Couldn't reach Crossref",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1041,7 +1041,7 @@
   "pill.copied": {
     "message": "Gekopieerd",
     "source": "Copied",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1055,35 +1055,35 @@
   "pill.doi.copy": {
     "message": "DOI kopiëren",
     "source": "Copy DOI",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.doi.copyFailedToast": {
     "message": "De DOI kon niet worden gekopieerd",
     "source": "Couldn't copy the DOI",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.doi.openOnDoiOrg": {
     "message": "Openen op doi.org",
     "source": "Open on doi.org",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.forrt.checking": {
     "message": "FORRT controleren…",
     "source": "Checking FORRT…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.forrt.unavailable": {
     "message": "FORRT niet beschikbaar",
     "source": "FORRT unavailable",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1120,7 +1120,7 @@
   "pill.marker.openDetails": {
     "message": "Details van het artikel openen",
     "source": "Open paper details",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1208,7 +1208,7 @@
   "pill.oa.free": {
     "message": "Gratis volledige tekst beschikbaar",
     "source": "Free full text available",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1222,14 +1222,14 @@
   "pill.oa.location.fallback": {
     "message": "Open-accessversie",
     "source": "Open-access version",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.oa.location.publisher": {
     "message": "Uitgever",
     "source": "Publisher",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1251,21 +1251,21 @@
   "pill.oa.notIndexed": {
     "message": "Niet geïndexeerd door Unpaywall",
     "source": "Not indexed by Unpaywall",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.oa.notIndexedShort": {
     "message": "Niet geïndexeerd",
     "source": "Not indexed",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.oa.title": {
     "message": "Open access",
     "source": "Open Access",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1310,7 +1310,7 @@
   "pill.oa.viewPdf": {
     "message": "Pdf bekijken",
     "source": "View PDF",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1332,7 +1332,7 @@
   "pill.provenance.page": {
     "message": "Gevonden op deze pagina",
     "source": "Found on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1347,7 +1347,7 @@
   "pill.pubpeer.checkingTooltip": {
     "message": "PubPeer controleren…",
     "source": "Checking PubPeer…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1370,21 +1370,21 @@
   "pill.pubpeer.none": {
     "message": "Geen discussie gevonden",
     "source": "No discussion found",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.pubpeer.noneTooltip": {
     "message": "Geen PubPeer-discussie gevonden",
     "source": "No PubPeer discussion found",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.pubpeer.notCheckedTooltip": {
     "message": "PubPeer niet gecontroleerd",
     "source": "PubPeer not checked",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1407,14 +1407,14 @@
   "pill.pubpeer.unavailableTooltip": {
     "message": "PubPeer-status niet beschikbaar",
     "source": "PubPeer status unavailable",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.pubpeer.viewThread": {
     "message": "Discussie bekijken",
     "source": "View thread",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1465,7 +1465,7 @@
   "pill.reps.viewInAtlas": {
     "message": "Bekijken in Atlas",
     "source": "View in Atlas",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1479,7 +1479,7 @@
   "pill.row.view": {
     "message": "Bekijken",
     "source": "View",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1525,14 +1525,14 @@
   "pill.rr.stage1Short": {
     "message": "Fase 1",
     "source": "Stage 1",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.rr.stage2": {
     "message": "Rapport fase 2",
     "source": "Stage 2 report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1546,35 +1546,35 @@
   "pill.rr.stage2Short": {
     "message": "Fase 2",
     "source": "Stage 2",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.rr.title": {
     "message": "Registered Report",
     "source": "Registered Report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.rr.viewEntry": {
     "message": "Vermelding bekijken",
     "source": "View entry",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.rr.viewProtocol": {
     "message": "Protocol bekijken",
     "source": "View protocol",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.rr.viewReport": {
     "message": "Rapport bekijken",
     "source": "View report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1604,7 +1604,7 @@
   "pill.stack.next": {
     "message": "Volgend artikel",
     "source": "Next paper",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1626,28 +1626,28 @@
   "pill.stack.previous": {
     "message": "Vorig artikel",
     "source": "Previous paper",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.status.checking": {
     "message": "Controleren…",
     "source": "Checking…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.status.notChecked": {
     "message": "Niet gecontroleerd",
     "source": "Not checked",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.status.unavailable": {
     "message": "Niet beschikbaar",
     "source": "Unavailable",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1675,7 +1675,7 @@
   "popup.debug.chip": {
     "message": "Debug aan",
     "source": "Debug on",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1704,28 +1704,28 @@
   "popup.debug.toggle": {
     "message": "Debugmodus",
     "source": "Debug mode",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.domain.internal": {
     "message": "Interne pagina",
     "source": "Internal page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.domain.none": {
     "message": "Geen actieve pagina",
     "source": "No active page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.domain.unreadable": {
     "message": "Dit tabblad kon niet worden gelezen",
     "source": "Couldn't read this tab",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1746,7 +1746,7 @@
   "popup.findings.checking": {
     "message": "Controleren…",
     "source": "Checking…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1862,35 +1862,35 @@
   "popup.findings.scopeArticle": {
     "message": "Dit artikel",
     "source": "This article",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.scopePage": {
     "message": "Op deze pagina",
     "source": "On this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.scopeReferences": {
     "message": "Literatuurverwijzingen",
     "source": "References",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.scopeSearch": {
     "message": "Zoekresultaten",
     "source": "Search results",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.someUnavailable": {
     "message": "sommige controles niet beschikbaar",
     "source": "some checks unavailable",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1904,77 +1904,77 @@
   "popup.footerLabel": {
     "message": "Meer",
     "source": "More",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.hide.hide": {
     "message": "Verbergen op deze pagina",
     "source": "Hide on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.hide.show": {
     "message": "Tonen op deze pagina",
     "source": "Show on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.hide.sub": {
     "message": "Tot de pagina opnieuw wordt geladen",
     "source": "Until you reload it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.howItWorks": {
     "message": "Hoe het werkt",
     "source": "How it works",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.openReport": {
     "message": "Rapport openen",
     "source": "Open report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.reportIssue": {
     "message": "Probleem melden",
     "source": "Report an issue",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.resume": {
     "message": "Nu hervatten",
     "source": "Resume now",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.screenshot": {
     "message": "Schermafbeelding toevoegen",
     "source": "Include a screenshot",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.settings": {
     "message": "Instellingen",
     "source": "Settings",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.snooze.button": {
     "message": "Pauzeren op deze website",
     "source": "Snooze on this site",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2017,7 +2017,7 @@
   "popup.status.debugOff": {
     "message": "Debugmodus uit",
     "source": "Debug mode off",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2031,7 +2031,7 @@
   "popup.status.hidden": {
     "message": "Verborgen tot de pagina wordt vernieuwd",
     "source": "Hidden until page refresh",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2060,7 +2060,7 @@
   "popup.status.restored": {
     "message": "ORE hersteld",
     "source": "ORE restored",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2103,7 +2103,7 @@
   "popup.subtitle": {
     "message": "Open Research Extension",
     "source": "Open Research Extension",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2117,7 +2117,7 @@
   "popup.tourHelp.checkingTitle": {
     "message": "Deze pagina wordt nog gecontroleerd",
     "source": "Still checking this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2139,7 +2139,7 @@
   "popup.tourHelp.notNow": {
     "message": "Niet nu",
     "source": "Not now",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2160,7 +2160,7 @@
   "popup.tourHelp.openSample": {
     "message": "Een voorbeeldartikel openen",
     "source": "Open a sample article",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2181,7 +2181,7 @@
   "popup.tourHelp.reload": {
     "message": "Deze pagina opnieuw laden",
     "source": "Reload this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2210,7 +2210,7 @@
   "popup.troubleshooting": {
     "message": "Probleemoplossing",
     "source": "Troubleshooting",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2224,7 +2224,7 @@
   "popup.versionLabel": {
     "message": "Extensieversie",
     "source": "Extension version",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2275,7 +2275,7 @@
   "progress.toast.dismiss": {
     "message": "Sluiten",
     "source": "Dismiss",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2289,14 +2289,14 @@
   "progress.toast.settling": {
     "message": "Bezig met afronden…",
     "source": "Finishing up…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pubpeer.comment.anonymous": {
     "message": "Anoniem",
     "source": "Anonymous",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2317,7 +2317,7 @@
   "pubpeer.comments.listLabel": {
     "message": "PubPeer-reacties",
     "source": "PubPeer comments",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2497,21 +2497,21 @@
   "report.title": {
     "message": "Metarapport",
     "source": "Meta Report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "search.item.lookupFailed": {
     "message": "opzoeken mislukt",
     "source": "lookup failed",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "search.item.noDoiFound": {
     "message": "geen DOI gevonden",
     "source": "no DOI found",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2534,7 +2534,7 @@
   "search.retry.action": {
     "message": "Opnieuw proberen",
     "source": "Retry",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2661,7 +2661,7 @@
   "settings.blocklist.eyebrow": {
     "message": "Geblokkeerde domeinen",
     "source": "Blocked Domains",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2682,21 +2682,21 @@
   "settings.blocklist.label": {
     "message": "Domein",
     "source": "Domain",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.blocklist.title": {
     "message": "Geblokkeerde websites",
     "source": "Site Blocklist",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.blocklist.unblock": {
     "message": "Deblokkeren",
     "source": "Unblock",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2710,7 +2710,7 @@
   "settings.cache.eyebrow": {
     "message": "Prestaties",
     "source": "Performance",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2732,14 +2732,14 @@
   "settings.cache.label": {
     "message": "Limiet (MB)",
     "source": "Limit (MB)",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.cache.save": {
     "message": "Opslaan",
     "source": "Save",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2760,7 +2760,7 @@
   "settings.cache.title": {
     "message": "Opslaglimiet van de cache",
     "source": "Cache Storage Limit",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2774,7 +2774,7 @@
   "settings.citation.eyebrow": {
     "message": "Bronvermelding kopiëren",
     "source": "Copy Citation",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2789,21 +2789,21 @@
   "settings.citation.label": {
     "message": "Stijl",
     "source": "Style",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.citation.rendering": {
     "message": "Voorbeeld opmaken…",
     "source": "Rendering a sample…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.citation.sourceSummary": {
     "message": "Waar bronvermeldingen vandaan komen",
     "source": "Where citations come from",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2833,7 +2833,7 @@
   "settings.commenters.add": {
     "message": "Dempen",
     "source": "Mute",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2855,7 +2855,7 @@
   "settings.commenters.eyebrow": {
     "message": "PubPeer-reacties",
     "source": "PubPeer Comments",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2959,28 +2959,28 @@
   "settings.data.loading": {
     "message": "Laden…",
     "source": "Loading…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.refresh": {
     "message": "Nu vernieuwen",
     "source": "Refresh now",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.refreshing": {
     "message": "Vernieuwen…",
     "source": "Refreshing…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.registeredReports": {
     "message": "Registered Reports",
     "source": "Registered Reports",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3022,7 +3022,7 @@
   "settings.data.unavailable": {
     "message": "Niet beschikbaar",
     "source": "Unavailable",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3059,7 +3059,7 @@
   "settings.debug.clear": {
     "message": "Logboek wissen",
     "source": "Clear log",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3080,7 +3080,7 @@
   "settings.debug.copy": {
     "message": "Rapport kopiëren",
     "source": "Copy report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3101,7 +3101,7 @@
   "settings.debug.download": {
     "message": "Downloaden",
     "source": "Download",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3115,7 +3115,7 @@
   "settings.debug.eyebrow": {
     "message": "Probleemoplossing",
     "source": "Troubleshooting",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3146,7 +3146,7 @@
   "settings.debug.logTitle": {
     "message": "Wat het logboek bevat",
     "source": "What the log contains",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3175,14 +3175,14 @@
   "settings.debug.previewLabel": {
     "message": "Voorbeeld van het debugrapport",
     "source": "Debug report preview",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.refresh": {
     "message": "Vernieuwen",
     "source": "Refresh",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3234,7 +3234,7 @@
   "settings.email.label": {
     "message": "E-mailadres",
     "source": "Email",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3265,7 +3265,7 @@
   "settings.email.saveShort": {
     "message": "Opslaan",
     "source": "Save",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3316,14 +3316,14 @@
   "settings.footer.about": {
     "message": "Over",
     "source": "About",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.footer.contact": {
     "message": "Contact",
     "source": "Contact",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3344,7 +3344,7 @@
   "settings.language.eyebrow": {
     "message": "Interface",
     "source": "Interface",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3358,7 +3358,7 @@
   "settings.language.label": {
     "message": "Taal",
     "source": "Language",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3372,28 +3372,28 @@
   "settings.language.title": {
     "message": "Taal",
     "source": "Language",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.nav.blocklist": {
     "message": "Blokkeerlijst",
     "source": "Blocklist",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.nav.cache": {
     "message": "Cache",
     "source": "Cache",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.nav.citations": {
     "message": "Bronvermeldingen",
     "source": "Citations",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3416,42 +3416,42 @@
   "settings.nav.debug": {
     "message": "Probleemoplossing",
     "source": "Troubleshooting",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.nav.email": {
     "message": "E-mailadres",
     "source": "Email",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.nav.label": {
     "message": "Onderdelen van Instellingen",
     "source": "Settings sections",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.nav.language": {
     "message": "Taal",
     "source": "Language",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.nav.sites": {
     "message": "Websites",
     "source": "Sites",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.pageTitle": {
     "message": "FORRT ORE – Instellen",
     "source": "FORRT ORE — Setup",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3465,7 +3465,7 @@
   "settings.sites.eyebrow": {
     "message": "Waar ORE werkt",
     "source": "Where ORE Runs",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3480,21 +3480,21 @@
   "settings.sites.title": {
     "message": "Websites per categorie",
     "source": "Sites by Category",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.subtitle": {
     "message": "Open Research Extension",
     "source": "Open Research Extension",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.topbar.about": {
     "message": "Over",
     "source": "About",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3558,21 +3558,21 @@
   "sites.category.custom": {
     "message": "Eigen websites",
     "source": "Your sites",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.documents": {
     "message": "Documenten en spreadsheets",
     "source": "Documents & spreadsheets",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.medicine": {
     "message": "Tijdschriften over geneeskunde en gezondheid",
     "source": "Medicine & health journals",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3587,14 +3587,14 @@
   "sites.category.news": {
     "message": "Nieuws",
     "source": "News",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.openAccess": {
     "message": "Open-accessuitgevers",
     "source": "Open-access publishers",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3608,7 +3608,7 @@
   "sites.category.regional": {
     "message": "Regionale en universitaire tijdschriften",
     "source": "Regional & university journals",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3623,28 +3623,28 @@
   "sites.category.searchDiscovery": {
     "message": "Wetenschappelijk zoeken en ontdekken",
     "source": "Scholarly search & discovery",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.shopping": {
     "message": "Winkelen",
     "source": "Shopping",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.social": {
     "message": "Sociale netwerken",
     "source": "Social networking",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.societies": {
     "message": "Wetenschappelijke genootschappen en verenigingen",
     "source": "Scientific societies & associations",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3673,14 +3673,14 @@
   "sites.category.video": {
     "message": "Video en streaming",
     "source": "Video & streaming",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.webSearch": {
     "message": "Zoekmachines",
     "source": "Web search",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3737,21 +3737,21 @@
   "snooze.choice.15min": {
     "message": "15 minuten",
     "source": "15 minutes",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "snooze.choice.1hour": {
     "message": "1 uur",
     "source": "1 hour",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "snooze.choice.tomorrow": {
     "message": "Tot morgen",
     "source": "Until tomorrow",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3831,14 +3831,14 @@
   "tour.back": {
     "message": "Vorige",
     "source": "Back",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.done": {
     "message": "Klaar",
     "source": "Done",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3852,7 +3852,7 @@
   "tour.next": {
     "message": "Volgende",
     "source": "Next",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4009,7 +4009,7 @@
   "tour.skip": {
     "message": "Rondleiding overslaan",
     "source": "Skip tour",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4030,7 +4030,7 @@
   "tour.tab.title": {
     "message": "Alles op één plek",
     "source": "Everything in one place",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4104,7 +4104,7 @@
   "walkthrough.done.close": {
     "message": "Dit tabblad sluiten",
     "source": "Close this tab",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4155,56 +4155,56 @@
   "walkthrough.dots.report": {
     "message": "Het metarapport",
     "source": "The Meta Report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.dots.search": {
     "message": "Zoekresultaten",
     "source": "Search results",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.dots.setup": {
     "message": "Instellen",
     "source": "Setup",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.dots.sheets": {
     "message": "Spreadsheets en documenten",
     "source": "Spreadsheets and documents",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.dots.welcome": {
     "message": "Welkom",
     "source": "Welcome",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.nav.back": {
     "message": "← Vorige",
     "source": "← Back",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.nav.finish": {
     "message": "Voltooien",
     "source": "Finish",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.nav.next": {
     "message": "Volgende →",
     "source": "Next →",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4309,7 +4309,7 @@
   "walkthrough.pill.board.nothing": {
     "message": "Niets gevonden",
     "source": "Nothing found",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4437,7 +4437,7 @@
   "walkthrough.ready.openSample": {
     "message": "Een voorbeeldartikel openen",
     "source": "Open a sample article",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4449,11 +4449,12 @@
     "review": 1
   },
   "walkthrough.ready.title": {
-    "message": "U bent klaar",
+    "message": "U kunt aan de slag",
     "source": "You're ready",
     "status": "machine",
-    "by": "claude-opus-5.5 (Claude Code)",
-    "review": 1
+    "by": "ai-review",
+    "review": 2,
+    "reviewReason": "Replaced 'U bent klaar', which can read as 'you're finished'; please check."
   },
   "walkthrough.ready.toolbar": {
     "message": "De ORE-knop in de werkbalk van uw browser toont een getal wanneer ORE iets te melden heeft over artikelen op de pagina. Klik erop om ORE op een website te pauzeren of uit te schakelen.",
@@ -4521,7 +4522,7 @@
   "walkthrough.report.share.title": {
     "message": "Downloaden of delen",
     "source": "Download or share it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4543,7 +4544,7 @@
   "walkthrough.search.copy.title": {
     "message": "Een kant-en-klare literatuurverwijzing kopiëren",
     "source": "Copy a ready-made reference",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4597,7 +4598,7 @@
   "walkthrough.setup.citation.label": {
     "message": "Uw citatiestijl",
     "source": "Your citation style",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4626,7 +4627,7 @@
   "walkthrough.setup.email.label": {
     "message": "Uw e-mailadres (optioneel)",
     "source": "Your email (optional)",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4685,7 +4686,7 @@
   "walkthrough.setup.title": {
     "message": "ORE instellen",
     "source": "Set up ORE",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4722,7 +4723,7 @@
   "walkthrough.sheets.hide.title": {
     "message": "Verbergen of pauzeren",
     "source": "Hide or snooze",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4766,14 +4767,14 @@
   "walkthrough.subtitle": {
     "message": "Open Research Extension",
     "source": "Open Research Extension",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.tag.articles": {
     "message": "Artikelen en andere pagina’s",
     "source": "Articles &amp; other pages",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4795,21 +4796,21 @@
   "walkthrough.tag.search": {
     "message": "Zoekresultaten",
     "source": "Search results",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.tag.sheets": {
     "message": "Spreadsheets en documenten",
     "source": "Spreadsheets &amp; documents",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.welcome.articles.screens": {
     "message": "Schermen 3–6",
     "source": "Screens 3–6",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4823,7 +4824,7 @@
   "walkthrough.welcome.articles.title": {
     "message": "Artikelen en andere pagina’s",
     "source": "Articles and other pages",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4853,7 +4854,7 @@
   "walkthrough.welcome.search.screens": {
     "message": "Scherm 2",
     "source": "Screen 2",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4867,14 +4868,14 @@
   "walkthrough.welcome.search.title": {
     "message": "Zoekresultaten",
     "source": "Search results",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.welcome.sheets.screens": {
     "message": "Scherm 7",
     "source": "Screen 7",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4888,7 +4889,7 @@
   "walkthrough.welcome.sheets.title": {
     "message": "Spreadsheets en documenten",
     "source": "Spreadsheets and documents",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },

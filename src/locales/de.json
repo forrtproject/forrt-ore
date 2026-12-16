@@ -17,14 +17,14 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Google-Dokument",
     "source": "Google document",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "editor.title.wordDocFallback": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Word-Dokument",
     "source": "Word document",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "notice.error.message": {
@@ -56,21 +56,21 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Feedback geben",
     "source": "Give feedback",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "notice.feedback.close": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Schließen",
     "source": "Close",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "notice.feedback.decline": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Nein, danke",
     "source": "No thanks",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "notice.feedback.message": {
@@ -112,7 +112,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Kommentare",
     "source": "Comments",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.comments.loadFailed": {
@@ -126,7 +126,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Kommentare werden geladen…",
     "source": "Loading comments…",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.comments.noneText": {
@@ -140,7 +140,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Noch keine PubPeer-Kommentare",
     "source": "No PubPeer comments yet",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.comments.onlyOnPubPeer": {
@@ -154,7 +154,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Auf PubPeer antworten ↗",
     "source": "Reply on PubPeer ↗",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.comments.startDiscussion": {
@@ -174,7 +174,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "PubPeer nicht verfügbar",
     "source": "PubPeer unavailable",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.comments.viewOnPubPeer": {
@@ -188,28 +188,28 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Schließen",
     "source": "Close",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.common.openInAtlas": {
     "by": "codex-review",
     "message": "Im FLoRA Atlas öffnen",
     "source": "Open in FLoRA Atlas",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.common.retry": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Erneut versuchen",
     "source": "Retry",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.common.retrying": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Neuer Versuch läuft…",
     "source": "Retrying…",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.excel.visibleOnly": {
@@ -245,7 +245,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Artikel",
     "source": "Article",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.panel.close": {
@@ -343,7 +343,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Der Link konnte nicht kopiert werden",
     "source": "Couldn't copy the link",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.panel.moreOriginals": {
@@ -374,7 +374,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "In FLoRA öffnen",
     "source": "Open in FLoRA",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.panel.openTab": {
@@ -395,7 +395,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Das PDF konnte nicht erstellt werden",
     "source": "Couldn't create the PDF",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.panel.replicationsHeading": {
@@ -418,7 +418,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Unbekannt",
     "source": "Unknown",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.progress.augmentingRefs": {
@@ -433,7 +433,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Dieses Tabellenblatt wird exportiert…",
     "source": "Exporting this sheet tab…",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.progress.foundDois": {
@@ -448,7 +448,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Bericht wird erstellt…",
     "source": "Generating report…",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.progress.lookingUpArticle": {
@@ -552,7 +552,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Über PMC-ID zugeordnet",
     "source": "Matched by PMC ID",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.refs.replicationsTag": {
@@ -571,7 +571,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Weniger Literaturangaben anzeigen",
     "source": "Show fewer references",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.refs.showMore": {
@@ -586,14 +586,14 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Im Atlas anzeigen",
     "source": "View in Atlas",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.refs.viewOnPubPeer": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Auf PubPeer anzeigen",
     "source": "View on PubPeer",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.rr.action": {
@@ -614,7 +614,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Registered Report",
     "source": "Registered Report",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.rr.tagStage": {
@@ -635,7 +635,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Einstellungen öffnen",
     "source": "Open settings",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.setup.remindDays": {
@@ -658,7 +658,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Später erinnern",
     "source": "Remind me later",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.setup.remindMinutes": {
@@ -713,7 +713,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Für dieses Tabellenblatt ausblenden",
     "source": "Hide for this sheet",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "page.sheets.noDois": {
@@ -866,14 +866,14 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Erneut versuchen",
     "source": "Retry",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.action.settings": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Einstellungen",
     "source": "Settings",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.aria.noFlags": {
@@ -911,21 +911,21 @@
     "by": "codex-review",
     "message": "Literaturangabe kopieren",
     "source": "Copy citation",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.cite.copyFailed": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Kopieren fehlgeschlagen",
     "source": "Copy failed",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.cite.copyFailedToast": {
     "by": "codex-review",
     "message": "Die Literaturangabe konnte nicht kopiert werden",
     "source": "Couldn't copy the citation",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.cite.copyFormatted": {
@@ -948,14 +948,14 @@
     "by": "codex-review",
     "message": "Die Literaturangabe konnte nicht abgerufen werden",
     "source": "Couldn't fetch the citation",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.cite.fetching": {
     "by": "codex-review",
     "message": "Wird abgerufen…",
     "source": "Fetching…",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.cite.fetchingToast": {
@@ -976,14 +976,14 @@
     "by": "codex-review",
     "message": "Literaturangabe nicht verfügbar",
     "source": "Citation unavailable",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.cite.unreachable": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Crossref nicht erreichbar",
     "source": "Couldn't reach Crossref",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.cite.unreachableToast": {
@@ -997,7 +997,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Kopiert",
     "source": "Copied",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.doi.copiedToast": {
@@ -1011,21 +1011,21 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "DOI kopieren",
     "source": "Copy DOI",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.doi.copyFailedToast": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Die DOI konnte nicht kopiert werden",
     "source": "Couldn't copy the DOI",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.doi.openOnDoiOrg": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Auf doi.org öffnen",
     "source": "Open on doi.org",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.forrt.checking": {
@@ -1040,7 +1040,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "FORRT nicht verfügbar",
     "source": "FORRT unavailable",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.marker.comments": {
@@ -1074,7 +1074,7 @@
     "by": "codex-review",
     "message": "Details zum Artikel öffnen",
     "source": "Open paper details",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.marker.retracted": {
@@ -1155,7 +1155,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Kostenloser Volltext verfügbar",
     "source": "Free full text available",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.oa.freeShort": {
@@ -1168,14 +1168,14 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Open-Access-Version",
     "source": "Open-access version",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.oa.location.publisher": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Verlag",
     "source": "Publisher",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.oa.noEmail": {
@@ -1195,7 +1195,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Nicht in Unpaywall indexiert",
     "source": "Not indexed by Unpaywall",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.oa.notIndexedShort": {
@@ -1208,7 +1208,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Open Access",
     "source": "Open Access",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.oa.version.accepted": {
@@ -1247,7 +1247,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "PDF anzeigen",
     "source": "View PDF",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.popover.label": {
@@ -1266,7 +1266,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Auf dieser Seite gefunden",
     "source": "Found on this page",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.provenance.search": {
@@ -1279,7 +1279,7 @@
     "by": "ai-review",
     "message": "PubPeer wird abgefragt…",
     "source": "Checking PubPeer…",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.pubpeer.comments": {
@@ -1302,21 +1302,21 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Keine Diskussion gefunden",
     "source": "No discussion found",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.pubpeer.noneTooltip": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Keine PubPeer-Diskussion gefunden",
     "source": "No PubPeer discussion found",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.pubpeer.notCheckedTooltip": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "PubPeer nicht geprüft",
     "source": "PubPeer not checked",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.pubpeer.rateLimited": {
@@ -1335,14 +1335,14 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "PubPeer-Status nicht verfügbar",
     "source": "PubPeer status unavailable",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.pubpeer.viewThread": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Diskussion anzeigen",
     "source": "View thread",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.reps.noneFound": {
@@ -1390,7 +1390,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Im Atlas anzeigen",
     "source": "View in Atlas",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.row.noneShort": {
@@ -1403,7 +1403,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Ansehen",
     "source": "View",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.rr.listed": {
@@ -1475,28 +1475,28 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Registered Report",
     "source": "Registered Report",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.rr.viewEntry": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Eintrag ansehen",
     "source": "View entry",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.rr.viewProtocol": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Protokoll ansehen",
     "source": "View protocol",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.rr.viewReport": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Bericht ansehen",
     "source": "View report",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.segment.oa": {
@@ -1521,7 +1521,7 @@
     "by": "codex-review",
     "message": "Nächster Artikel",
     "source": "Next paper",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.stack.popoverLabel": {
@@ -1541,14 +1541,14 @@
     "by": "codex-review",
     "message": "Vorheriger Artikel",
     "source": "Previous paper",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.status.checking": {
     "by": "codex-review",
     "message": "Wird geprüft…",
     "source": "Checking…",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pill.status.notChecked": {
@@ -1616,28 +1616,28 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Debug-Modus",
     "source": "Debug mode",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.domain.internal": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Interne Seite",
     "source": "Internal page",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.domain.none": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Keine aktive Seite",
     "source": "No active page",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.domain.unreadable": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Dieser Tab konnte nicht gelesen werden",
     "source": "Couldn't read this tab",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.findings.articleNone": {
@@ -1657,7 +1657,7 @@
     "by": "codex-review",
     "message": "Wird geprüft…",
     "source": "Checking…",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.findings.checkingCount": {
@@ -1764,14 +1764,14 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Dieser Artikel",
     "source": "This article",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.findings.scopePage": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Auf dieser Seite",
     "source": "On this page",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.findings.scopeReferences": {
@@ -1786,14 +1786,14 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Suchergebnisse",
     "source": "Search results",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.findings.someUnavailable": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "einige Prüfungen nicht verfügbar",
     "source": "some checks unavailable",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.findings.withFindings": {
@@ -1806,28 +1806,28 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Mehr",
     "source": "More",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.hide.hide": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Auf dieser Seite ausblenden",
     "source": "Hide on this page",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.hide.show": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Auf dieser Seite einblenden",
     "source": "Show on this page",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.hide.sub": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Bis zum erneuten Laden",
     "source": "Until you reload it",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.howItWorks": {
@@ -1842,49 +1842,49 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Bericht öffnen",
     "source": "Open report",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.reportIssue": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Problem melden",
     "source": "Report an issue",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.resume": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Jetzt fortsetzen",
     "source": "Resume now",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.screenshot": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Screenshot beifügen",
     "source": "Include a screenshot",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.settings": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Einstellungen",
     "source": "Settings",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.snooze.button": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Auf dieser Website pausieren",
     "source": "Snooze on this site",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.snooze.choicesLabel": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Pausendauer",
     "source": "Snooze for how long",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.snooze.pausedUntil": {
@@ -1918,7 +1918,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Debug-Modus aus",
     "source": "Debug mode off",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.status.debugOn": {
@@ -1931,7 +1931,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Ausgeblendet bis zum Neuladen der Seite",
     "source": "Hidden until page refresh",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.status.logNotAttached": {
@@ -1959,7 +1959,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "ORE wiederhergestellt",
     "source": "ORE restored",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.status.resumed": {
@@ -1997,7 +1997,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Open Research Extension",
     "source": "Open Research Extension",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.tourHelp.checkingText": {
@@ -2010,7 +2010,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Diese Seite wird noch geprüft",
     "source": "Still checking this page",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.tourHelp.noPillsText": {
@@ -2030,7 +2030,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Jetzt nicht",
     "source": "Not now",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.tourHelp.notRunningText": {
@@ -2050,7 +2050,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Beispielartikel öffnen",
     "source": "Open a sample article",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.tourHelp.pausedText": {
@@ -2070,7 +2070,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Diese Seite neu laden",
     "source": "Reload this page",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.tourHelp.unavailableText": {
@@ -2097,7 +2097,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Fehlerbehebung",
     "source": "Troubleshooting",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "popup.version": {
@@ -2111,7 +2111,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Erweiterungsversion",
     "source": "Extension version",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "progress.tab.checking": {
@@ -2157,7 +2157,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Schließen",
     "source": "Dismiss",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "progress.toast.doneIn": {
@@ -2170,14 +2170,14 @@
     "by": "codex-review",
     "message": "Wird abgeschlossen…",
     "source": "Finishing up…",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pubpeer.comment.anonymous": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Anonym",
     "source": "Anonymous",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "pubpeer.comment.authorResponse": {
@@ -2199,7 +2199,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "PubPeer-Kommentare",
     "source": "PubPeer comments",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "report.colophon.caveat": {
@@ -2383,21 +2383,21 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Abfrage fehlgeschlagen",
     "source": "lookup failed",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "search.item.noDoiFound": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "keine DOI gefunden",
     "source": "no DOI found",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "search.item.noDoiOnRecord": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "keine DOI hinterlegt",
     "source": "no DOI on record",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "search.provenance.siteRecord": {
@@ -2412,7 +2412,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Erneut versuchen",
     "source": "Retry",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "search.retry.doiMatching": {
@@ -2533,7 +2533,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Blockierte Domains",
     "source": "Blocked Domains",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.blocklist.intro": {
@@ -2553,21 +2553,21 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Domain",
     "source": "Domain",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.blocklist.title": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Website-Sperrliste",
     "source": "Site Blocklist",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.blocklist.unblock": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Entsperren",
     "source": "Unblock",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.blocklist.unblocked": {
@@ -2601,14 +2601,14 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Limit (MB)",
     "source": "Limit (MB)",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.cache.save": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Speichern",
     "source": "Save",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.cache.set": {
@@ -2629,7 +2629,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Speicherlimit für den Cache",
     "source": "Cache Storage Limit",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.cache.unlimited": {
@@ -2643,7 +2643,7 @@
     "by": "codex-review",
     "message": "Literaturangabe kopieren",
     "source": "Copy Citation",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.citation.intro": {
@@ -2658,21 +2658,21 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Stil",
     "source": "Style",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.citation.rendering": {
     "by": "codex-review",
     "message": "Beispiel wird erstellt…",
     "source": "Rendering a sample…",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.citation.sourceSummary": {
     "by": "codex-review",
     "message": "Woher die Literaturangaben stammen",
     "source": "Where citations come from",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.citation.sourceText": {
@@ -2685,7 +2685,7 @@
     "by": "codex-review",
     "message": "Zitierstil",
     "source": "Citation Style",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.citation.unavailable": {
@@ -2699,7 +2699,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Stummschalten",
     "source": "Mute",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.commenters.already": {
@@ -2720,7 +2720,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "PubPeer-Kommentare",
     "source": "PubPeer Comments",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.commenters.intro": {
@@ -2785,7 +2785,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Referenzdaten aktualisieren",
     "source": "Update Reference Data",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.data.failedBoth": {
@@ -2816,28 +2816,28 @@
     "by": "codex-review",
     "message": "Wird geladen…",
     "source": "Loading…",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.data.refresh": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Jetzt aktualisieren",
     "source": "Refresh now",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.data.refreshing": {
     "by": "codex-review",
     "message": "Wird aktualisiert…",
     "source": "Refreshing…",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.data.registeredReports": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Registered Reports",
     "source": "Registered Reports",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.data.retractions": {
@@ -2881,7 +2881,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Nicht verfügbar",
     "source": "Unavailable",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.data.upToDate": {
@@ -2917,7 +2917,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Protokoll löschen",
     "source": "Clear log",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.debug.cleared": {
@@ -2938,7 +2938,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Bericht kopieren",
     "source": "Copy report",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.debug.copyFailed": {
@@ -2960,7 +2960,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Herunterladen",
     "source": "Download",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.debug.downloaded": {
@@ -2975,7 +2975,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Fehlerbehebung",
     "source": "Troubleshooting",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.debug.intro": {
@@ -3006,7 +3006,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Was das Protokoll enthält",
     "source": "What the log contains",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.debug.off": {
@@ -3037,14 +3037,14 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Vorschau des Debug-Berichts",
     "source": "Debug report preview",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.debug.refresh": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Aktualisieren",
     "source": "Refresh",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.debug.refreshed": {
@@ -3081,7 +3081,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Einrichtung der Erweiterung",
     "source": "Extension Setup",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.email.intro": {
@@ -3096,7 +3096,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "E-Mail",
     "source": "Email",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.email.privacy": {
@@ -3119,14 +3119,14 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Kontakt-E-Mail speichern",
     "source": "Save contact email",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.email.saveShort": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Speichern",
     "source": "Save",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.email.saved": {
@@ -3178,14 +3178,14 @@
     "by": "codex-review",
     "message": "Über ORE",
     "source": "About",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.footer.contact": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Kontakt",
     "source": "Contact",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.footer.forrt": {
@@ -3206,7 +3206,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Oberfläche",
     "source": "Interface",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.language.intro": {
@@ -3221,7 +3221,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Sprache",
     "source": "Language",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.language.saveFailed": {
@@ -3235,21 +3235,21 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Sprache",
     "source": "Language",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.nav.blocklist": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Sperrliste",
     "source": "Blocklist",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.nav.cache": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Cache",
     "source": "Cache",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.nav.citations": {
@@ -3271,49 +3271,49 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Referenzdaten",
     "source": "Reference data",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.nav.debug": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Fehlerbehebung",
     "source": "Troubleshooting",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.nav.email": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "E-Mail",
     "source": "Email",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.nav.label": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Bereiche der Einstellungen",
     "source": "Settings sections",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.nav.language": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Sprache",
     "source": "Language",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.nav.sites": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Websites",
     "source": "Sites",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.pageTitle": {
     "by": "codex-review",
     "message": "FORRT ORE – Einrichtung",
     "source": "FORRT ORE — Setup",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.saveFailed": {
@@ -3327,7 +3327,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Wo ORE aktiv ist",
     "source": "Where ORE Runs",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.sites.intro": {
@@ -3342,21 +3342,21 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Websites nach Kategorie",
     "source": "Sites by Category",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.subtitle": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Open Research Extension",
     "source": "Open Research Extension",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "settings.topbar.about": {
     "by": "codex-review",
     "message": "Über ORE",
     "source": "About",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "sites.add.added": {
@@ -3421,7 +3421,7 @@
     "by": "codex-review",
     "message": "Eigene Websites",
     "source": "Your sites",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "sites.category.documents": {
@@ -3436,28 +3436,28 @@
     "by": "ai-review",
     "message": "Zeitschriften für Medizin und Gesundheit",
     "source": "Medicine & health journals",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "sites.category.messaging": {
     "by": "ai-review",
     "message": "E-Mail und Messaging",
     "source": "Email & messaging",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "sites.category.news": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Nachrichten",
     "source": "News",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "sites.category.openAccess": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Open-Access-Verlage",
     "source": "Open-access publishers",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "sites.category.publishers": {
@@ -3495,21 +3495,21 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Online-Shopping",
     "source": "Shopping",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "sites.category.social": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Soziale Netzwerke",
     "source": "Social networking",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "sites.category.societies": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Wissenschaftliche Gesellschaften und Verbände",
     "source": "Scientific societies & associations",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "sites.category.toggleLabel": {
@@ -3537,14 +3537,14 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Video und Streaming",
     "source": "Video & streaming",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "sites.category.webSearch": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Websuche",
     "source": "Web search",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "sites.removeFailed": {
@@ -3698,14 +3698,14 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Zurück",
     "source": "Back",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "tour.done": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Fertig",
     "source": "Done",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "tour.foot": {
@@ -3720,7 +3720,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Weiter",
     "source": "Next",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "tour.notice.concernText": {
@@ -3884,7 +3884,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Tour überspringen",
     "source": "Skip tour",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "tour.stepCount": {
@@ -3906,7 +3906,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Alles an einem Ort",
     "source": "Everything in one place",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.article.demoNote": {
@@ -3983,7 +3983,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Diesen Tab schließen",
     "source": "Close this tab",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.done.text": {
@@ -3998,7 +3998,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Alles bereit",
     "source": "You're all set",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.dots.article": {
@@ -4043,14 +4043,14 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Suchergebnisse",
     "source": "Search results",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.dots.setup": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Einrichtung",
     "source": "Setup",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.dots.sheets": {
@@ -4065,35 +4065,35 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Willkommen",
     "source": "Welcome",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.nav.back": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "← Zurück",
     "source": "← Back",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.nav.finish": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Fertig",
     "source": "Finish",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.nav.next": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Weiter →",
     "source": "Next →",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.nav.skipToSetup": {
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Zur Einrichtung springen",
     "source": "Skip to setup",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.notices.board.concern": {
@@ -4194,7 +4194,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Nichts gefunden",
     "source": "Nothing found",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.pill.board.nothingText": {
@@ -4325,7 +4325,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Beispielartikel öffnen",
     "source": "Open a sample article",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.ready.sampleError": {
@@ -4409,7 +4409,7 @@
   "walkthrough.report.share.title": {
     "message": "Herunterladen oder teilen",
     "source": "Download or share it",
-    "status": "machine",
+    "status": "auto",
     "by": "anthropic/claude-sonnet-5.5",
     "review": 1
   },
@@ -4433,7 +4433,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Fertige Literaturangabe kopieren",
     "source": "Copy a ready-made reference",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.search.dotted.text": {
@@ -4486,7 +4486,7 @@
     "by": "codex-review",
     "message": "Zitierstil",
     "source": "Your citation style",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.setup.citation.saved": {
@@ -4515,7 +4515,7 @@
     "by": "codex-review",
     "message": "E-Mail-Adresse (optional)",
     "source": "Your email (optional)",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.setup.email.placeholder": {
@@ -4575,7 +4575,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "ORE einrichten",
     "source": "Set up ORE",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.sheets.check": {
@@ -4613,7 +4613,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Ausblenden oder pausieren",
     "source": "Hide or snooze",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.sheets.retracted": {
@@ -4658,14 +4658,14 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Open Research Extension",
     "source": "Open Research Extension",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.tag.articles": {
     "by": "ai-review",
     "message": "Artikel und andere Seiten",
     "source": "Articles &amp; other pages",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.tag.notices": {
@@ -4687,14 +4687,14 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Suchergebnisse",
     "source": "Search results",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.tag.sheets": {
     "by": "ai-review",
     "message": "Tabellen und Dokumente",
     "source": "Spreadsheets &amp; documents",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.welcome.articles.screens": {
@@ -4717,7 +4717,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Artikel und andere Seiten",
     "source": "Articles and other pages",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.welcome.doi": {
@@ -4764,7 +4764,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Suchergebnisse",
     "source": "Search results",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.welcome.sheets.screens": {
@@ -4787,7 +4787,7 @@
     "by": "anthropic/claude-sonnet-5.5",
     "message": "Tabellen und Dokumente",
     "source": "Spreadsheets and documents",
-    "status": "machine",
+    "status": "auto",
     "review": 1
   },
   "walkthrough.welcome.title": {

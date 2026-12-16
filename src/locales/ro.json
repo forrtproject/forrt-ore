@@ -18,14 +18,14 @@
   "editor.title.googleDocFallback": {
     "message": "Document Google",
     "source": "Google document",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "editor.title.wordDocFallback": {
     "message": "Document Word",
     "source": "Word document",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -55,28 +55,28 @@
   "notice.error.report": {
     "message": "Raportați",
     "source": "Report it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "notice.feedback.accept": {
     "message": "Trimiteți feedback",
     "source": "Give feedback",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "notice.feedback.close": {
     "message": "Închideți",
     "source": "Close",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "notice.feedback.decline": {
     "message": "Nu, mulțumesc",
     "source": "No thanks",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -107,7 +107,7 @@
   "notice.updated.reload": {
     "message": "Reîncărcați",
     "source": "Reload",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -122,7 +122,7 @@
   "page.comments.heading": {
     "message": "Comentarii",
     "source": "Comments",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -136,7 +136,7 @@
   "page.comments.loading": {
     "message": "Se încarcă comentariile…",
     "source": "Loading comments…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -150,7 +150,7 @@
   "page.comments.noneTitle": {
     "message": "Niciun comentariu PubPeer deocamdată",
     "source": "No PubPeer comments yet",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -164,7 +164,7 @@
   "page.comments.reply": {
     "message": "Răspundeți pe PubPeer ↗",
     "source": "Reply on PubPeer ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -186,7 +186,7 @@
   "page.comments.unavailableTitle": {
     "message": "PubPeer indisponibil",
     "source": "PubPeer unavailable",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -200,28 +200,28 @@
   "page.common.close": {
     "message": "Închideți",
     "source": "Close",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.common.openInAtlas": {
     "message": "Deschideți în FLoRA Atlas",
     "source": "Open in FLoRA Atlas",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.common.retry": {
     "message": "Reîncercați",
     "source": "Retry",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.common.retrying": {
     "message": "Se reîncearcă…",
     "source": "Retrying…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -259,28 +259,28 @@
   "page.panel.articleFallback": {
     "message": "Articol",
     "source": "Article",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.close": {
     "message": "Închideți panoul",
     "source": "Close panel",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.closeTab": {
     "message": "Închideți panoul FLoRA",
     "source": "Close FLoRA panel",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.copyLink": {
     "message": "Copiați linkul",
     "source": "Copy link",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -294,7 +294,7 @@
   "page.panel.download": {
     "message": "Descărcați",
     "source": "Download",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -336,7 +336,7 @@
   "page.panel.heading": {
     "message": "Metaraport",
     "source": "Meta Report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -358,7 +358,7 @@
   "page.panel.linkCopyFailed": {
     "message": "Linkul nu a putut fi copiat",
     "source": "Couldn't copy the link",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -389,7 +389,7 @@
   "page.panel.openInFlora": {
     "message": "Deschideți în FLoRA",
     "source": "Open in FLoRA",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -411,7 +411,7 @@
   "page.panel.pdfFailed": {
     "message": "PDF-ul nu a putut fi creat",
     "source": "Couldn't create the PDF",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -466,14 +466,14 @@
   "page.progress.generatingReport": {
     "message": "Se generează raportul…",
     "source": "Generating report…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.progress.lookingUpArticle": {
     "message": "Se caută acest articol…",
     "source": "Looking up this article…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -575,7 +575,7 @@
   "page.refs.matchedByPmc": {
     "message": "Identificat după PMC ID",
     "source": "Matched by PMC ID",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -598,7 +598,7 @@
   "page.refs.showFewer": {
     "message": "Afișați mai puține referințe",
     "source": "Show fewer references",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -613,14 +613,14 @@
   "page.refs.viewInAtlas": {
     "message": "Vedeți în Atlas",
     "source": "View in Atlas",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.refs.viewOnPubPeer": {
     "message": "Vedeți pe PubPeer",
     "source": "View on PubPeer",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -641,7 +641,7 @@
   "page.rr.tag": {
     "message": "Registered Report",
     "source": "Registered Report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -663,7 +663,7 @@
   "page.setup.openSettings": {
     "message": "Deschideți Setările",
     "source": "Open settings",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -686,7 +686,7 @@
   "page.setup.remindLater": {
     "message": "Amintiți-mi mai târziu",
     "source": "Remind me later",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -708,7 +708,7 @@
   "page.setup.title": {
     "message": "Configurare opțională a adresei de e-mail",
     "source": "Optional email setup",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -746,7 +746,7 @@
   "page.sheets.hide": {
     "message": "Ascundeți pentru această foaie",
     "source": "Hide for this sheet",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -911,14 +911,14 @@
   "pill.action.retry": {
     "message": "Reîncercați",
     "source": "Retry",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.action.settings": {
     "message": "Setări",
     "source": "Settings",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -964,21 +964,21 @@
   "pill.cite.copy": {
     "message": "Copiați citarea",
     "source": "Copy citation",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.cite.copyFailed": {
     "message": "Copierea a eșuat",
     "source": "Copy failed",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.cite.copyFailedToast": {
     "message": "Citarea nu a putut fi copiată",
     "source": "Couldn't copy the citation",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1001,7 +1001,7 @@
   "pill.cite.fetchFailedToast": {
     "message": "Citarea nu a putut fi obținută",
     "source": "Couldn't fetch the citation",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1030,14 +1030,14 @@
   "pill.cite.unavailable": {
     "message": "Citare indisponibilă",
     "source": "Citation unavailable",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.cite.unreachable": {
     "message": "Crossref nu a putut fi contactat",
     "source": "Couldn't reach Crossref",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1051,7 +1051,7 @@
   "pill.copied": {
     "message": "Copiat",
     "source": "Copied",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1065,35 +1065,35 @@
   "pill.doi.copy": {
     "message": "Copiați DOI-ul",
     "source": "Copy DOI",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.doi.copyFailedToast": {
     "message": "DOI-ul nu a putut fi copiat",
     "source": "Couldn't copy the DOI",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.doi.openOnDoiOrg": {
     "message": "Deschideți pe doi.org",
     "source": "Open on doi.org",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.forrt.checking": {
     "message": "Se verifică FORRT…",
     "source": "Checking FORRT…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.forrt.unavailable": {
     "message": "FORRT indisponibil",
     "source": "FORRT unavailable",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1131,7 +1131,7 @@
   "pill.marker.openDetails": {
     "message": "Deschideți detaliile lucrării",
     "source": "Open paper details",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1222,7 +1222,7 @@
   "pill.oa.free": {
     "message": "Text integral disponibil gratuit",
     "source": "Free full text available",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1237,7 +1237,7 @@
   "pill.oa.location.fallback": {
     "message": "Versiune în acces deschis",
     "source": "Open-access version",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1267,21 +1267,21 @@
   "pill.oa.notIndexed": {
     "message": "Neindexat de Unpaywall",
     "source": "Not indexed by Unpaywall",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.oa.notIndexedShort": {
     "message": "Neindexat",
     "source": "Not indexed",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.oa.title": {
     "message": "Acces deschis",
     "source": "Open Access",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1328,7 +1328,7 @@
   "pill.oa.viewPdf": {
     "message": "Vedeți PDF-ul",
     "source": "View PDF",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1350,7 +1350,7 @@
   "pill.provenance.page": {
     "message": "Găsit pe această pagină",
     "source": "Found on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1365,7 +1365,7 @@
   "pill.pubpeer.checkingTooltip": {
     "message": "Se verifică PubPeer…",
     "source": "Checking PubPeer…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1388,21 +1388,21 @@
   "pill.pubpeer.none": {
     "message": "Nicio discuție găsită",
     "source": "No discussion found",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.pubpeer.noneTooltip": {
     "message": "Nu a fost găsită nicio discuție pe PubPeer",
     "source": "No PubPeer discussion found",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.pubpeer.notCheckedTooltip": {
     "message": "PubPeer neverificat",
     "source": "PubPeer not checked",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1425,14 +1425,14 @@
   "pill.pubpeer.unavailableTooltip": {
     "message": "Starea PubPeer nu este disponibilă",
     "source": "PubPeer status unavailable",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.pubpeer.viewThread": {
     "message": "Vedeți discuția",
     "source": "View thread",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1484,7 +1484,7 @@
   "pill.reps.viewInAtlas": {
     "message": "Vedeți în Atlas",
     "source": "View in Atlas",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1499,7 +1499,7 @@
   "pill.row.view": {
     "message": "Vedeți",
     "source": "View",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1545,7 +1545,7 @@
   "pill.rr.stage1Short": {
     "message": "Etapa 1",
     "source": "Stage 1",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1568,35 +1568,35 @@
   "pill.rr.stage2Short": {
     "message": "Etapa 2",
     "source": "Stage 2",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.rr.title": {
     "message": "Registered Report",
     "source": "Registered Report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.rr.viewEntry": {
     "message": "Vedeți intrarea",
     "source": "View entry",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.rr.viewProtocol": {
     "message": "Vedeți protocolul",
     "source": "View protocol",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.rr.viewReport": {
     "message": "Vedeți raportul",
     "source": "View report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1626,7 +1626,7 @@
   "pill.stack.next": {
     "message": "Lucrarea următoare",
     "source": "Next paper",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1648,14 +1648,14 @@
   "pill.stack.previous": {
     "message": "Lucrarea anterioară",
     "source": "Previous paper",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.status.checking": {
     "message": "Se verifică…",
     "source": "Checking…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1699,7 +1699,7 @@
   "popup.debug.chip": {
     "message": "Depanare activă",
     "source": "Debug on",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1728,28 +1728,28 @@
   "popup.debug.toggle": {
     "message": "Mod de depanare",
     "source": "Debug mode",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.domain.internal": {
     "message": "Pagină internă",
     "source": "Internal page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.domain.none": {
     "message": "Nicio pagină activă",
     "source": "No active page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.domain.unreadable": {
     "message": "Această filă nu a putut fi citită",
     "source": "Couldn't read this tab",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1772,7 +1772,7 @@
   "popup.findings.checking": {
     "message": "Se verifică…",
     "source": "Checking…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1895,35 +1895,35 @@
   "popup.findings.scopeArticle": {
     "message": "Acest articol",
     "source": "This article",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.scopePage": {
     "message": "Pe această pagină",
     "source": "On this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.scopeReferences": {
     "message": "Referințe",
     "source": "References",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.scopeSearch": {
     "message": "Rezultatele căutării",
     "source": "Search results",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.someUnavailable": {
     "message": "unele verificări nu sunt disponibile",
     "source": "some checks unavailable",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1938,77 +1938,77 @@
   "popup.footerLabel": {
     "message": "Mai multe",
     "source": "More",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.hide.hide": {
     "message": "Ascundeți pe această pagină",
     "source": "Hide on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.hide.show": {
     "message": "Afișați pe această pagină",
     "source": "Show on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.hide.sub": {
     "message": "Până la reîncărcarea paginii",
     "source": "Until you reload it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.howItWorks": {
     "message": "Cum funcționează",
     "source": "How it works",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.openReport": {
     "message": "Deschideți raportul",
     "source": "Open report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.reportIssue": {
     "message": "Raportați o problemă",
     "source": "Report an issue",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.resume": {
     "message": "Reluați acum",
     "source": "Resume now",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.screenshot": {
     "message": "Includeți o captură de ecran",
     "source": "Include a screenshot",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.settings": {
     "message": "Setări",
     "source": "Settings",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.snooze.button": {
     "message": "Întrerupeți temporar pe acest site",
     "source": "Snooze on this site",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2052,7 +2052,7 @@
   "popup.status.debugOff": {
     "message": "Modul de depanare este dezactivat",
     "source": "Debug mode off",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2066,7 +2066,7 @@
   "popup.status.hidden": {
     "message": "Ascuns până la reîmprospătarea paginii",
     "source": "Hidden until page refresh",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2095,7 +2095,7 @@
   "popup.status.restored": {
     "message": "ORE a fost restaurat",
     "source": "ORE restored",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2139,7 +2139,7 @@
   "popup.subtitle": {
     "message": "Open Research Extension",
     "source": "Open Research Extension",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2153,7 +2153,7 @@
   "popup.tourHelp.checkingTitle": {
     "message": "Pagina este încă în curs de verificare",
     "source": "Still checking this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2174,7 +2174,7 @@
   "popup.tourHelp.notNow": {
     "message": "Nu acum",
     "source": "Not now",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2195,7 +2195,7 @@
   "popup.tourHelp.openSample": {
     "message": "Deschideți un articol exemplu",
     "source": "Open a sample article",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2216,7 +2216,7 @@
   "popup.tourHelp.reload": {
     "message": "Reîncărcați această pagină",
     "source": "Reload this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2245,7 +2245,7 @@
   "popup.troubleshooting": {
     "message": "Depanare",
     "source": "Troubleshooting",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2259,7 +2259,7 @@
   "popup.versionLabel": {
     "message": "Versiunea extensiei",
     "source": "Extension version",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2310,7 +2310,7 @@
   "progress.toast.dismiss": {
     "message": "Închideți",
     "source": "Dismiss",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2324,14 +2324,14 @@
   "progress.toast.settling": {
     "message": "Se finalizează…",
     "source": "Finishing up…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pubpeer.comment.anonymous": {
     "message": "Anonim",
     "source": "Anonymous",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2352,7 +2352,7 @@
   "pubpeer.comments.listLabel": {
     "message": "Comentarii PubPeer",
     "source": "PubPeer comments",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2534,28 +2534,28 @@
   "report.title": {
     "message": "Metaraport",
     "source": "Meta Report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "search.item.lookupFailed": {
     "message": "căutare eșuată",
     "source": "lookup failed",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "search.item.noDoiFound": {
     "message": "niciun DOI găsit",
     "source": "no DOI found",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "search.item.noDoiOnRecord": {
     "message": "fără DOI înregistrat",
     "source": "no DOI on record",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2570,7 +2570,7 @@
   "search.retry.action": {
     "message": "Reîncercați",
     "source": "Retry",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2699,7 +2699,7 @@
   "settings.blocklist.eyebrow": {
     "message": "Domenii blocate",
     "source": "Blocked Domains",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2720,21 +2720,21 @@
   "settings.blocklist.label": {
     "message": "Domeniu",
     "source": "Domain",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.blocklist.title": {
     "message": "Listă de site-uri blocate",
     "source": "Site Blocklist",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.blocklist.unblock": {
     "message": "Deblocați",
     "source": "Unblock",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2748,7 +2748,7 @@
   "settings.cache.eyebrow": {
     "message": "Performanță",
     "source": "Performance",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2770,14 +2770,14 @@
   "settings.cache.label": {
     "message": "Limită (MB)",
     "source": "Limit (MB)",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.cache.save": {
     "message": "Salvați",
     "source": "Save",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2798,7 +2798,7 @@
   "settings.cache.title": {
     "message": "Limita de stocare a memoriei cache",
     "source": "Cache Storage Limit",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2812,7 +2812,7 @@
   "settings.citation.eyebrow": {
     "message": "Copierea citării",
     "source": "Copy Citation",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2827,21 +2827,21 @@
   "settings.citation.label": {
     "message": "Stil",
     "source": "Style",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.citation.rendering": {
     "message": "Se generează un exemplu…",
     "source": "Rendering a sample…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.citation.sourceSummary": {
     "message": "De unde provin citările",
     "source": "Where citations come from",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2856,7 +2856,7 @@
   "settings.citation.title": {
     "message": "Stil de citare",
     "source": "Citation Style",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2892,7 +2892,7 @@
   "settings.commenters.eyebrow": {
     "message": "Comentarii PubPeer",
     "source": "PubPeer Comments",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2958,7 +2958,7 @@
   "settings.data.eyebrow": {
     "message": "Actualizarea datelor de referință",
     "source": "Update Reference Data",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2994,28 +2994,28 @@
   "settings.data.loading": {
     "message": "Se încarcă…",
     "source": "Loading…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.refresh": {
     "message": "Actualizați acum",
     "source": "Refresh now",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.refreshing": {
     "message": "Se actualizează…",
     "source": "Refreshing…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.registeredReports": {
     "message": "Registered Reports",
     "source": "Registered Reports",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3095,7 +3095,7 @@
   "settings.debug.clear": {
     "message": "Ștergeți jurnalul",
     "source": "Clear log",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3116,7 +3116,7 @@
   "settings.debug.copy": {
     "message": "Copiați raportul",
     "source": "Copy report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3137,7 +3137,7 @@
   "settings.debug.download": {
     "message": "Descărcați",
     "source": "Download",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3151,7 +3151,7 @@
   "settings.debug.eyebrow": {
     "message": "Depanare",
     "source": "Troubleshooting",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3182,7 +3182,7 @@
   "settings.debug.logTitle": {
     "message": "Ce conține jurnalul",
     "source": "What the log contains",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3210,14 +3210,14 @@
   "settings.debug.previewLabel": {
     "message": "Previzualizarea raportului de depanare",
     "source": "Debug report preview",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.refresh": {
     "message": "Reîmprospătați",
     "source": "Refresh",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3252,7 +3252,7 @@
   "settings.email.eyebrow": {
     "message": "Configurarea extensiei",
     "source": "Extension Setup",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3267,7 +3267,7 @@
   "settings.email.label": {
     "message": "E-mail",
     "source": "Email",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3289,14 +3289,14 @@
   "settings.email.save": {
     "message": "Salvați adresa de contact",
     "source": "Save contact email",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.email.saveShort": {
     "message": "Salvați",
     "source": "Save",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3347,14 +3347,14 @@
   "settings.footer.about": {
     "message": "Despre",
     "source": "About",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.footer.contact": {
     "message": "Contact",
     "source": "Contact",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3375,7 +3375,7 @@
   "settings.language.eyebrow": {
     "message": "Interfață",
     "source": "Interface",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3389,7 +3389,7 @@
   "settings.language.label": {
     "message": "Limbă",
     "source": "Language",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3403,28 +3403,28 @@
   "settings.language.title": {
     "message": "Limbă",
     "source": "Language",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.nav.blocklist": {
     "message": "Site-uri blocate",
     "source": "Blocklist",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.nav.cache": {
     "message": "Cache",
     "source": "Cache",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.nav.citations": {
     "message": "Citări",
     "source": "Citations",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3438,49 +3438,49 @@
   "settings.nav.data": {
     "message": "Date de referință",
     "source": "Reference data",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.nav.debug": {
     "message": "Depanare",
     "source": "Troubleshooting",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.nav.email": {
     "message": "E-mail",
     "source": "Email",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.nav.label": {
     "message": "Secțiunile setărilor",
     "source": "Settings sections",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.nav.language": {
     "message": "Limbă",
     "source": "Language",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.nav.sites": {
     "message": "Site-uri",
     "source": "Sites",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.pageTitle": {
     "message": "FORRT ORE: Configurare",
     "source": "FORRT ORE — Setup",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3494,7 +3494,7 @@
   "settings.sites.eyebrow": {
     "message": "Unde rulează ORE",
     "source": "Where ORE Runs",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3509,21 +3509,21 @@
   "settings.sites.title": {
     "message": "Site-uri pe categorii",
     "source": "Sites by Category",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.subtitle": {
     "message": "Open Research Extension",
     "source": "Open Research Extension",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.topbar.about": {
     "message": "Despre",
     "source": "About",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3587,42 +3587,42 @@
   "sites.category.custom": {
     "message": "Site-urile dumneavoastră",
     "source": "Your sites",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.documents": {
     "message": "Documente și foi de calcul",
     "source": "Documents & spreadsheets",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.medicine": {
     "message": "Reviste de medicină și sănătate",
     "source": "Medicine & health journals",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.messaging": {
     "message": "E-mail și mesagerie",
     "source": "Email & messaging",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.news": {
     "message": "Știri",
     "source": "News",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.openAccess": {
     "message": "Edituri cu acces deschis",
     "source": "Open-access publishers",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3636,42 +3636,42 @@
   "sites.category.regional": {
     "message": "Reviste regionale și universitare",
     "source": "Regional & university journals",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.repositories": {
     "message": "Preprinturi, depozite și indexuri",
     "source": "Preprints, repositories & indexes",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.searchDiscovery": {
     "message": "Căutare și descoperire academică",
     "source": "Scholarly search & discovery",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.shopping": {
     "message": "Cumpărături",
     "source": "Shopping",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.social": {
     "message": "Rețele sociale",
     "source": "Social networking",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.societies": {
     "message": "Societăți și asociații științifice",
     "source": "Scientific societies & associations",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3699,14 +3699,14 @@
   "sites.category.video": {
     "message": "Video și streaming",
     "source": "Video & streaming",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.webSearch": {
     "message": "Căutare web",
     "source": "Web search",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3763,21 +3763,21 @@
   "snooze.choice.15min": {
     "message": "15 minute",
     "source": "15 minutes",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "snooze.choice.1hour": {
     "message": "1 oră",
     "source": "1 hour",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "snooze.choice.tomorrow": {
     "message": "Până mâine",
     "source": "Until tomorrow",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3857,14 +3857,14 @@
   "tour.back": {
     "message": "Înapoi",
     "source": "Back",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.done": {
     "message": "Gata",
     "source": "Done",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3878,7 +3878,7 @@
   "tour.next": {
     "message": "Înainte",
     "source": "Next",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4034,7 +4034,7 @@
   "tour.skip": {
     "message": "Omiteți turul ghidat",
     "source": "Skip tour",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4055,7 +4055,7 @@
   "tour.tab.title": {
     "message": "Totul într-un singur loc",
     "source": "Everything in one place",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4128,7 +4128,7 @@
   "walkthrough.done.close": {
     "message": "Închideți această filă",
     "source": "Close this tab",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4142,7 +4142,7 @@
   "walkthrough.done.title": {
     "message": "Totul este pregătit",
     "source": "You're all set",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4178,63 +4178,63 @@
   "walkthrough.dots.report": {
     "message": "Metaraportul",
     "source": "The Meta Report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.dots.search": {
     "message": "Rezultatele căutării",
     "source": "Search results",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.dots.setup": {
     "message": "Configurare",
     "source": "Setup",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.dots.sheets": {
     "message": "Foi de calcul și documente",
     "source": "Spreadsheets and documents",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.dots.welcome": {
     "message": "Bun venit",
     "source": "Welcome",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.nav.back": {
     "message": "← Înapoi",
     "source": "← Back",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.nav.finish": {
     "message": "Finalizați",
     "source": "Finish",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.nav.next": {
     "message": "Înainte →",
     "source": "Next →",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.nav.skipToSetup": {
     "message": "Treceți la configurare",
     "source": "Skip to setup",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4463,7 +4463,7 @@
   "walkthrough.ready.openSample": {
     "message": "Deschideți un articol exemplu",
     "source": "Open a sample article",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4547,7 +4547,7 @@
   "walkthrough.report.share.title": {
     "message": "Descărcați-l sau partajați-l",
     "source": "Download or share it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4568,7 +4568,7 @@
   "walkthrough.search.copy.title": {
     "message": "Copiați o referință gata formatată",
     "source": "Copy a ready-made reference",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4620,7 +4620,7 @@
   "walkthrough.setup.citation.label": {
     "message": "Stilul de citare",
     "source": "Your citation style",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4649,7 +4649,7 @@
   "walkthrough.setup.email.label": {
     "message": "Adresa de e-mail (opțional)",
     "source": "Your email (optional)",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4707,7 +4707,7 @@
   "walkthrough.setup.title": {
     "message": "Configurați ORE",
     "source": "Set up ORE",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4744,7 +4744,7 @@
   "walkthrough.sheets.hide.title": {
     "message": "Ascundeți sau întrerupeți temporar",
     "source": "Hide or snooze",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4787,14 +4787,14 @@
   "walkthrough.subtitle": {
     "message": "Open Research Extension",
     "source": "Open Research Extension",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.tag.articles": {
     "message": "Articole și alte pagini",
     "source": "Articles &amp; other pages",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4816,21 +4816,21 @@
   "walkthrough.tag.search": {
     "message": "Rezultatele căutării",
     "source": "Search results",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.tag.sheets": {
     "message": "Foi de calcul și documente",
     "source": "Spreadsheets &amp; documents",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.welcome.articles.screens": {
     "message": "Ecranele 3–6",
     "source": "Screens 3–6",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4844,7 +4844,7 @@
   "walkthrough.welcome.articles.title": {
     "message": "Articole și alte pagini",
     "source": "Articles and other pages",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4874,7 +4874,7 @@
   "walkthrough.welcome.search.screens": {
     "message": "Ecranul 2",
     "source": "Screen 2",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4888,14 +4888,14 @@
   "walkthrough.welcome.search.title": {
     "message": "Rezultatele căutării",
     "source": "Search results",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.welcome.sheets.screens": {
     "message": "Ecranul 7",
     "source": "Screen 7",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4909,7 +4909,7 @@
   "walkthrough.welcome.sheets.title": {
     "message": "Foi de calcul și documente",
     "source": "Spreadsheets and documents",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },

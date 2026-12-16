@@ -13,14 +13,14 @@ import { EMAIL, messageDraft, openSend, rememberEmail, savedEmail } from "./rela
 
 interface SourceEntry { message: string; context?: string; where: string[]; html?: boolean }
 interface TranslationEntry {
-  message: string; source: string; status: "machine" | "reviewed"; by?: string; note?: string;
+  message: string; source: string; status: "machine" | "auto" | "reviewed"; by?: string; note?: string;
   review?: 1 | 2 | 3; reviewReason?: string;
 }
 interface LocalEntry { message: string; source: string; approved: boolean; note?: string }
 interface LocalState { reviewer: string; entries: Record<string, LocalEntry>; sent?: Record<string, string> }
 type Glossary = Record<string, Record<string, string>>;
 interface LanguageInfo {
-  name: string; nativeName: string; rules: string[]; avoid?: StyleRule[]; draft: boolean; reviewed?: number; total?: number;
+  name: string; nativeName: string; rules: string[]; avoid?: StyleRule[]; draft: boolean; reviewed?: number; auto?: number; total?: number;
 }
 
 const LANGUAGES: Record<string, string> = { de: "Deutsch (German)" };
@@ -119,13 +119,19 @@ async function fetchJson<T>(path: string): Promise<T> {
   return (await res.json()) as T;
 }
 
-type Status = "missing" | "stale" | "machine" | "reviewed";
+type Status = "missing" | "stale" | "machine" | "auto" | "reviewed";
 function statusOf(id: string): Status {
   const entry = tr[id];
   if (!entry) return "missing";
   if (entry.source !== en[id].message) return "stale";
   return entry.status;
 }
+
+const isOpen = (id: string): boolean => {
+  const local = localOf(id);
+  const st = statusOf(id);
+  return local ? !local.approved : st !== "reviewed" && st !== "auto";
+};
 
 /** Local work that still applies to the current English. */
 function localOf(id: string): LocalEntry | undefined {
@@ -223,10 +229,11 @@ function matchesFilter(id: string): boolean {
   const st = statusOf(id);
   const local = localOf(id);
   // An unapproved edit reopens a reviewed message.
-  const open = local ? !local.approved : st !== "reviewed";
+  const open = isOpen(id);
   if (filter === "todo" && !open) return false;
   if (filter === "reviewed" && (st !== "reviewed" || (local && !local.approved))) return false;
   if ((filter === "level3" || filter === "level2" || filter === "level1") && (!open || levelOf(id) !== Number(filter.slice(-1)))) return false;
+  if (filter === "auto" && st !== "auto") return false;
   if (filter === "stale" && st !== "stale" && st !== "missing") return false;
   if (filter === "mine" && !local) return false;
   if (areaSelect.value && area(id) !== areaSelect.value) return false;
@@ -242,6 +249,7 @@ const STATUS_LABEL: Record<Status, string> = {
   missing: "Not translated",
   stale: "English changed",
   machine: "Machine translation",
+  auto: "Accepted automatically",
   reviewed: "Reviewed",
 };
 
@@ -478,7 +486,7 @@ function renderQuickRow(id: string): HTMLElement {
 }
 
 function filterCounts(): void {
-  const open = Object.keys(en).filter((id) => { const l = localOf(id); return l ? !l.approved : statusOf(id) !== "reviewed"; });
+  const open = Object.keys(en).filter(isOpen);
   const n = (l: Level) => open.filter((id) => levelOf(id) === l).length;
   const labels: Record<string, string> = {
     todo: `Still to review, careful first (${open.length})`,
@@ -529,10 +537,12 @@ function render(): void {
 
 function updateProgress(): void {
   const ids = Object.keys(en);
-  const done = ids.filter((id) => { const l = localOf(id); return l ? l.approved : statusOf(id) === "reviewed"; }).length;
+  const auto = ids.filter((id) => statusOf(id) === "auto" && !localOf(id)).length;
+  const total = ids.length - auto;
+  const done = total - ids.filter(isOpen).length;
   const mine = Object.keys(state.entries).filter((id) => en[id] && localOf(id)).length;
   const unsent = unsentIds().length;
-  progressEl.textContent = `${done} of ${ids.length} reviewed · ${mine} change${mine === 1 ? "" : "s"} by you`
+  progressEl.textContent = `${done} of ${total} reviewed${auto ? ` · ${auto} simple labels accepted automatically` : ""} · ${mine} change${mine === 1 ? "" : "s"} by you`
     + (mine ? ` (${unsent ? `${unsent} not yet sent` : "all sent"})` : "");
   filterCounts();
 }
@@ -719,15 +729,16 @@ function showLanding(): void {
     if (info.nativeName && info.nativeName !== tileName(code)) tile.append(el("span", "lang-english", tileName(code)));
     if (info.draft && info.total) {
       const done = info.reviewed ?? 0;
+      const total = info.total - (info.auto ?? 0);
       const progress = el("span", "lang-progress");
       const bar = el("span", "lang-bar");
       const fill = el("i");
-      fill.style.width = `${Math.round((done / info.total) * 100)}%`;
+      fill.style.width = `${Math.round((done / total) * 100)}%`;
       bar.append(fill);
-      const label = done >= info.total ? "Fully reviewed ✓" : done ? `${done.toLocaleString()} of ${info.total.toLocaleString()} reviewed` : "Needs reviewers";
+      const label = done >= total ? "Fully reviewed ✓" : done ? `${done.toLocaleString()} of ${total.toLocaleString()} reviewed` : "Needs reviewers";
       progress.append(bar, el("span", "lang-progress-text", label));
-      progress.title = `${done} of ${info.total} texts checked by a native speaker`;
-      tile.classList.toggle("is-complete", done >= info.total);
+      progress.title = `${done} of ${total} texts checked by a native speaker`;
+      tile.classList.toggle("is-complete", done >= total);
       tile.append(progress);
     } else if (!info.draft) {
       tile.append(el("span", "lang-progress-text", "Style guide only"));

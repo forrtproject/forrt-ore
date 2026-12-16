@@ -18,14 +18,14 @@
   "editor.title.googleDocFallback": {
     "message": "Google-dokumentum",
     "source": "Google document",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "editor.title.wordDocFallback": {
     "message": "Word-dokumentum",
     "source": "Word document",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -54,28 +54,28 @@
   "notice.error.report": {
     "message": "Bejelentés",
     "source": "Report it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "notice.feedback.accept": {
     "message": "Visszajelzés küldése",
     "source": "Give feedback",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "notice.feedback.close": {
     "message": "Bezárás",
     "source": "Close",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "notice.feedback.decline": {
     "message": "Köszönöm, nem",
     "source": "No thanks",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -106,7 +106,7 @@
   "notice.updated.reload": {
     "message": "Újratöltés",
     "source": "Reload",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -121,7 +121,7 @@
   "page.comments.heading": {
     "message": "Hozzászólások",
     "source": "Comments",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -135,7 +135,7 @@
   "page.comments.loading": {
     "message": "Hozzászólások betöltése…",
     "source": "Loading comments…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -150,7 +150,7 @@
   "page.comments.noneTitle": {
     "message": "Még nincs PubPeer-hozzászólás",
     "source": "No PubPeer comments yet",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -164,7 +164,7 @@
   "page.comments.reply": {
     "message": "Válasz a PubPeeren ↗",
     "source": "Reply on PubPeer ↗",
-    "status": "machine",
+    "status": "auto",
     "by": "ai-review",
     "review": 1
   },
@@ -186,7 +186,7 @@
   "page.comments.unavailableTitle": {
     "message": "A PubPeer nem érhető el",
     "source": "PubPeer unavailable",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -200,7 +200,7 @@
   "page.common.close": {
     "message": "Bezárás",
     "source": "Close",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -223,7 +223,7 @@
   "page.common.retrying": {
     "message": "Újrapróbálkozás…",
     "source": "Retrying…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -260,14 +260,14 @@
   "page.panel.articleFallback": {
     "message": "Cikk",
     "source": "Article",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.panel.close": {
     "message": "Panel bezárása",
     "source": "Close panel",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -282,7 +282,7 @@
   "page.panel.copyLink": {
     "message": "Link másolása",
     "source": "Copy link",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -296,7 +296,7 @@
   "page.panel.download": {
     "message": "Letöltés",
     "source": "Download",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -342,7 +342,7 @@
   "page.panel.heading": {
     "message": "Metajelentés",
     "source": "Meta Report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -364,7 +364,7 @@
   "page.panel.linkCopyFailed": {
     "message": "A link nem másolható",
     "source": "Couldn't copy the link",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -395,7 +395,7 @@
   "page.panel.openInFlora": {
     "message": "Megnyitás a FLoRA-ban",
     "source": "Open in FLoRA",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -418,7 +418,7 @@
   "page.panel.pdfFailed": {
     "message": "A PDF nem hozható létre",
     "source": "Couldn't create the PDF",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -441,7 +441,7 @@
   "page.panel.untitled": {
     "message": "Ismeretlen",
     "source": "Unknown",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -456,7 +456,7 @@
   "page.progress.exportingSheet": {
     "message": "A munkalap exportálása…",
     "source": "Exporting this sheet tab…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -471,14 +471,14 @@
   "page.progress.generatingReport": {
     "message": "Jelentés készítése…",
     "source": "Generating report…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "page.progress.lookingUpArticle": {
     "message": "A cikk keresése…",
     "source": "Looking up this article…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -580,7 +580,7 @@
   "page.refs.matchedByPmc": {
     "message": "Egyezés PMC-azonosító alapján",
     "source": "Matched by PMC ID",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -627,7 +627,7 @@
   "page.refs.viewOnPubPeer": {
     "message": "Megtekintés a PubPeeren",
     "source": "View on PubPeer",
-    "status": "machine",
+    "status": "auto",
     "by": "ai-review",
     "review": 1
   },
@@ -648,7 +648,7 @@
   "page.rr.tag": {
     "message": "Registered Report",
     "source": "Registered Report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -671,7 +671,7 @@
   "page.setup.openSettings": {
     "message": "Beállítások megnyitása",
     "source": "Open settings",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -694,7 +694,7 @@
   "page.setup.remindLater": {
     "message": "Emlékeztessen később",
     "source": "Remind me later",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -716,7 +716,7 @@
   "page.setup.title": {
     "message": "Opcionális e-mail-beállítás",
     "source": "Optional email setup",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -754,7 +754,7 @@
   "page.sheets.hide": {
     "message": "Elrejtés ezen a munkalapon",
     "source": "Hide for this sheet",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -927,7 +927,7 @@
   "pill.action.settings": {
     "message": "Beállítások",
     "source": "Settings",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -974,21 +974,21 @@
   "pill.cite.copy": {
     "message": "Hivatkozás másolása",
     "source": "Copy citation",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.cite.copyFailed": {
     "message": "A másolás nem sikerült",
     "source": "Copy failed",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.cite.copyFailedToast": {
     "message": "A hivatkozás nem másolható",
     "source": "Couldn't copy the citation",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1011,14 +1011,14 @@
   "pill.cite.fetchFailedToast": {
     "message": "A hivatkozás nem kérhető le",
     "source": "Couldn't fetch the citation",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.cite.fetching": {
     "message": "Lekérés…",
     "source": "Fetching…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1041,14 +1041,14 @@
   "pill.cite.unavailable": {
     "message": "A hivatkozás nem érhető el",
     "source": "Citation unavailable",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.cite.unreachable": {
     "message": "A Crossref nem érhető el",
     "source": "Couldn't reach Crossref",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1062,7 +1062,7 @@
   "pill.copied": {
     "message": "Másolva",
     "source": "Copied",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1076,21 +1076,21 @@
   "pill.doi.copy": {
     "message": "DOI másolása",
     "source": "Copy DOI",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.doi.copyFailedToast": {
     "message": "A DOI nem másolható",
     "source": "Couldn't copy the DOI",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.doi.openOnDoiOrg": {
     "message": "Megnyitás a doi.org-on",
     "source": "Open on doi.org",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1105,7 +1105,7 @@
   "pill.forrt.unavailable": {
     "message": "A FORRT nem érhető el",
     "source": "FORRT unavailable",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1143,7 +1143,7 @@
   "pill.marker.openDetails": {
     "message": "A tanulmány részleteinek megnyitása",
     "source": "Open paper details",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1233,7 +1233,7 @@
   "pill.oa.free": {
     "message": "Ingyenes teljes szöveg érhető el",
     "source": "Free full text available",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1247,14 +1247,14 @@
   "pill.oa.location.fallback": {
     "message": "Nyílt hozzáférésű változat",
     "source": "Open-access version",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.oa.location.publisher": {
     "message": "Kiadó",
     "source": "Publisher",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1277,21 +1277,21 @@
   "pill.oa.notIndexed": {
     "message": "Az Unpaywall nem indexeli",
     "source": "Not indexed by Unpaywall",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.oa.notIndexedShort": {
     "message": "Nem indexelt",
     "source": "Not indexed",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.oa.title": {
     "message": "Nyílt hozzáférés",
     "source": "Open Access",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1338,7 +1338,7 @@
   "pill.oa.viewPdf": {
     "message": "PDF megtekintése",
     "source": "View PDF",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1360,7 +1360,7 @@
   "pill.provenance.page": {
     "message": "Ezen az oldalon található",
     "source": "Found on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1375,7 +1375,7 @@
   "pill.pubpeer.checkingTooltip": {
     "message": "PubPeer ellenőrzése…",
     "source": "Checking PubPeer…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1398,14 +1398,14 @@
   "pill.pubpeer.none": {
     "message": "Nem található beszélgetés",
     "source": "No discussion found",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.pubpeer.noneTooltip": {
     "message": "Nem található PubPeer-beszélgetés",
     "source": "No PubPeer discussion found",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1435,14 +1435,14 @@
   "pill.pubpeer.unavailableTooltip": {
     "message": "A PubPeer állapota nem érhető el",
     "source": "PubPeer status unavailable",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.pubpeer.viewThread": {
     "message": "Beszélgetés megtekintése",
     "source": "View thread",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1509,7 +1509,7 @@
   "pill.row.view": {
     "message": "Megtekintés",
     "source": "View",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1540,7 +1540,7 @@
   "pill.rr.stage1": {
     "message": "1. szakaszú protokoll",
     "source": "Stage 1 protocol",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1555,14 +1555,14 @@
   "pill.rr.stage1Short": {
     "message": "1. szakasz",
     "source": "Stage 1",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.rr.stage2": {
     "message": "2. szakaszú jelentés",
     "source": "Stage 2 report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1577,35 +1577,35 @@
   "pill.rr.stage2Short": {
     "message": "2. szakasz",
     "source": "Stage 2",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.rr.title": {
     "message": "Registered Report",
     "source": "Registered Report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.rr.viewEntry": {
     "message": "Bejegyzés megtekintése",
     "source": "View entry",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.rr.viewProtocol": {
     "message": "Protokoll megtekintése",
     "source": "View protocol",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.rr.viewReport": {
     "message": "Jelentés megtekintése",
     "source": "View report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1635,7 +1635,7 @@
   "pill.stack.next": {
     "message": "Következő tanulmány",
     "source": "Next paper",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1658,28 +1658,28 @@
   "pill.stack.previous": {
     "message": "Előző tanulmány",
     "source": "Previous paper",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.status.checking": {
     "message": "Ellenőrzés…",
     "source": "Checking…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.status.notChecked": {
     "message": "Nincs ellenőrizve",
     "source": "Not checked",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pill.status.unavailable": {
     "message": "Nem érhető el",
     "source": "Unavailable",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1739,28 +1739,28 @@
   "popup.debug.toggle": {
     "message": "Hibakeresési mód",
     "source": "Debug mode",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.domain.internal": {
     "message": "Belső oldal",
     "source": "Internal page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.domain.none": {
     "message": "Nincs aktív oldal",
     "source": "No active page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.domain.unreadable": {
     "message": "Ez a lap nem olvasható",
     "source": "Couldn't read this tab",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1783,7 +1783,7 @@
   "popup.findings.checking": {
     "message": "Ellenőrzés…",
     "source": "Checking…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1904,35 +1904,35 @@
   "popup.findings.scopeArticle": {
     "message": "Ez a cikk",
     "source": "This article",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.scopePage": {
     "message": "Ezen az oldalon",
     "source": "On this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.scopeReferences": {
     "message": "Hivatkozások",
     "source": "References",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.scopeSearch": {
     "message": "Találatok",
     "source": "Search results",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.findings.someUnavailable": {
     "message": "egyes ellenőrzések nem érhetők el",
     "source": "some checks unavailable",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -1947,84 +1947,84 @@
   "popup.footerLabel": {
     "message": "Továbbiak",
     "source": "More",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.hide.hide": {
     "message": "Elrejtés ezen az oldalon",
     "source": "Hide on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.hide.show": {
     "message": "Megjelenítés ezen az oldalon",
     "source": "Show on this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.hide.sub": {
     "message": "Az oldal újratöltéséig",
     "source": "Until you reload it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.howItWorks": {
     "message": "Hogyan működik?",
     "source": "How it works",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.openReport": {
     "message": "Jelentés megnyitása",
     "source": "Open report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.reportIssue": {
     "message": "Hiba bejelentése",
     "source": "Report an issue",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.resume": {
     "message": "Folytatás most",
     "source": "Resume now",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.screenshot": {
     "message": "Képernyőkép csatolása",
     "source": "Include a screenshot",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.settings": {
     "message": "Beállítások",
     "source": "Settings",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.snooze.button": {
     "message": "Szüneteltetés ezen a webhelyen",
     "source": "Snooze on this site",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "popup.snooze.choicesLabel": {
     "message": "A szüneteltetés időtartama",
     "source": "Snooze for how long",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2061,7 +2061,7 @@
   "popup.status.debugOff": {
     "message": "Hibakeresési mód kikapcsolva",
     "source": "Debug mode off",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2076,7 +2076,7 @@
   "popup.status.hidden": {
     "message": "Elrejtve az oldal frissítéséig",
     "source": "Hidden until page refresh",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2106,7 +2106,7 @@
   "popup.status.restored": {
     "message": "Az ORE visszaállítva",
     "source": "ORE restored",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2152,7 +2152,7 @@
   "popup.subtitle": {
     "message": "Open Research Extension",
     "source": "Open Research Extension",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2166,7 +2166,7 @@
   "popup.tourHelp.checkingTitle": {
     "message": "Az oldal ellenőrzése még folyamatban van",
     "source": "Still checking this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2188,7 +2188,7 @@
   "popup.tourHelp.notNow": {
     "message": "Most nem",
     "source": "Not now",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2210,7 +2210,7 @@
   "popup.tourHelp.openSample": {
     "message": "Mintacikk megnyitása",
     "source": "Open a sample article",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2232,7 +2232,7 @@
   "popup.tourHelp.reload": {
     "message": "Az oldal újratöltése",
     "source": "Reload this page",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2261,7 +2261,7 @@
   "popup.troubleshooting": {
     "message": "Hibaelhárítás",
     "source": "Troubleshooting",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2275,7 +2275,7 @@
   "popup.versionLabel": {
     "message": "Bővítmény verziója",
     "source": "Extension version",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2342,14 +2342,14 @@
   "progress.toast.settling": {
     "message": "Befejezés…",
     "source": "Finishing up…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "pubpeer.comment.anonymous": {
     "message": "Névtelen",
     "source": "Anonymous",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2370,7 +2370,7 @@
   "pubpeer.comments.listLabel": {
     "message": "PubPeer-hozzászólások",
     "source": "PubPeer comments",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2552,21 +2552,21 @@
   "report.title": {
     "message": "Metajelentés",
     "source": "Meta Report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "search.item.lookupFailed": {
     "message": "sikertelen keresés",
     "source": "lookup failed",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "search.item.noDoiFound": {
     "message": "nem található DOI",
     "source": "no DOI found",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2719,7 +2719,7 @@
   "settings.blocklist.eyebrow": {
     "message": "Letiltott domainek",
     "source": "Blocked Domains",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2741,21 +2741,21 @@
   "settings.blocklist.label": {
     "message": "Domain",
     "source": "Domain",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.blocklist.title": {
     "message": "Letiltott webhelyek",
     "source": "Site Blocklist",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.blocklist.unblock": {
     "message": "Tiltás feloldása",
     "source": "Unblock",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2769,7 +2769,7 @@
   "settings.cache.eyebrow": {
     "message": "Teljesítmény",
     "source": "Performance",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2791,14 +2791,14 @@
   "settings.cache.label": {
     "message": "Korlát (MB)",
     "source": "Limit (MB)",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.cache.save": {
     "message": "Mentés",
     "source": "Save",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2835,7 +2835,7 @@
   "settings.citation.eyebrow": {
     "message": "Hivatkozás másolása",
     "source": "Copy Citation",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2850,21 +2850,21 @@
   "settings.citation.label": {
     "message": "Stílus",
     "source": "Style",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.citation.rendering": {
     "message": "Minta készítése…",
     "source": "Rendering a sample…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.citation.sourceSummary": {
     "message": "A hivatkozások forrása",
     "source": "Where citations come from",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2879,7 +2879,7 @@
   "settings.citation.title": {
     "message": "Hivatkozási stílus",
     "source": "Citation Style",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2894,7 +2894,7 @@
   "settings.commenters.add": {
     "message": "Némítás",
     "source": "Mute",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -2915,7 +2915,7 @@
   "settings.commenters.eyebrow": {
     "message": "PubPeer-hozzászólások",
     "source": "PubPeer Comments",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3020,28 +3020,28 @@
   "settings.data.loading": {
     "message": "Betöltés…",
     "source": "Loading…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.refresh": {
     "message": "Frissítés most",
     "source": "Refresh now",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.refreshing": {
     "message": "Frissítés…",
     "source": "Refreshing…",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.data.registeredReports": {
     "message": "Registered Reports",
     "source": "Registered Reports",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3084,7 +3084,7 @@
   "settings.data.unavailable": {
     "message": "Nem érhető el",
     "source": "Unavailable",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3122,7 +3122,7 @@
   "settings.debug.clear": {
     "message": "Napló törlése",
     "source": "Clear log",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3143,7 +3143,7 @@
   "settings.debug.copy": {
     "message": "Jelentés másolása",
     "source": "Copy report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3165,7 +3165,7 @@
   "settings.debug.download": {
     "message": "Letöltés",
     "source": "Download",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3179,7 +3179,7 @@
   "settings.debug.eyebrow": {
     "message": "Hibaelhárítás",
     "source": "Troubleshooting",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3210,7 +3210,7 @@
   "settings.debug.logTitle": {
     "message": "Mit tartalmaz a napló",
     "source": "What the log contains",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3240,14 +3240,14 @@
   "settings.debug.previewLabel": {
     "message": "A hibakeresési jelentés előnézete",
     "source": "Debug report preview",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.debug.refresh": {
     "message": "Frissítés",
     "source": "Refresh",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3282,7 +3282,7 @@
   "settings.email.eyebrow": {
     "message": "A bővítmény beállítása",
     "source": "Extension Setup",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3297,7 +3297,7 @@
   "settings.email.label": {
     "message": "E-mail-cím",
     "source": "Email",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3320,14 +3320,14 @@
   "settings.email.save": {
     "message": "Kapcsolattartási e-mail-cím mentése",
     "source": "Save contact email",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.email.saveShort": {
     "message": "Mentés",
     "source": "Save",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3379,14 +3379,14 @@
   "settings.footer.about": {
     "message": "Névjegy",
     "source": "About",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.footer.contact": {
     "message": "Kapcsolat",
     "source": "Contact",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3407,7 +3407,7 @@
   "settings.language.eyebrow": {
     "message": "Felület",
     "source": "Interface",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3422,7 +3422,7 @@
   "settings.language.label": {
     "message": "Nyelv",
     "source": "Language",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3436,28 +3436,28 @@
   "settings.language.title": {
     "message": "Nyelv",
     "source": "Language",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.nav.blocklist": {
     "message": "Tiltólista",
     "source": "Blocklist",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.nav.cache": {
     "message": "Gyorsítótár",
     "source": "Cache",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.nav.citations": {
     "message": "Hivatkozások",
     "source": "Citations",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3479,42 +3479,42 @@
   "settings.nav.debug": {
     "message": "Hibaelhárítás",
     "source": "Troubleshooting",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.nav.email": {
     "message": "E-mail",
     "source": "Email",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.nav.label": {
     "message": "Beállítási szakaszok",
     "source": "Settings sections",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.nav.language": {
     "message": "Nyelv",
     "source": "Language",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.nav.sites": {
     "message": "Webhelyek",
     "source": "Sites",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.pageTitle": {
     "message": "FORRT ORE – Beállítás",
     "source": "FORRT ORE — Setup",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3528,7 +3528,7 @@
   "settings.sites.eyebrow": {
     "message": "Hol fut az ORE",
     "source": "Where ORE Runs",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3543,21 +3543,21 @@
   "settings.sites.title": {
     "message": "Webhelyek kategóriák szerint",
     "source": "Sites by Category",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.subtitle": {
     "message": "Open Research Extension",
     "source": "Open Research Extension",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "settings.topbar.about": {
     "message": "Névjegy",
     "source": "About",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3621,42 +3621,42 @@
   "sites.category.custom": {
     "message": "Saját webhelyek",
     "source": "Your sites",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.documents": {
     "message": "Dokumentumok és táblázatok",
     "source": "Documents & spreadsheets",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.medicine": {
     "message": "Orvosi és egészségügyi folyóiratok",
     "source": "Medicine & health journals",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.messaging": {
     "message": "E-mail és üzenetküldés",
     "source": "Email & messaging",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.news": {
     "message": "Hírek",
     "source": "News",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.openAccess": {
     "message": "Nyílt hozzáférésű kiadók",
     "source": "Open-access publishers",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3671,14 +3671,14 @@
   "sites.category.regional": {
     "message": "Regionális és egyetemi folyóiratok",
     "source": "Regional & university journals",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.repositories": {
     "message": "Preprintek, repozitóriumok és indexek",
     "source": "Preprints, repositories & indexes",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3693,21 +3693,21 @@
   "sites.category.shopping": {
     "message": "Vásárlás",
     "source": "Shopping",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.social": {
     "message": "Közösségi hálózatok",
     "source": "Social networking",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.societies": {
     "message": "Tudományos társaságok és egyesületek",
     "source": "Scientific societies & associations",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3735,14 +3735,14 @@
   "sites.category.video": {
     "message": "Videó és streaming",
     "source": "Video & streaming",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "sites.category.webSearch": {
     "message": "Webes keresés",
     "source": "Web search",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3799,21 +3799,21 @@
   "snooze.choice.15min": {
     "message": "15 perc",
     "source": "15 minutes",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "snooze.choice.1hour": {
     "message": "1 óra",
     "source": "1 hour",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "snooze.choice.tomorrow": {
     "message": "Holnapig",
     "source": "Until tomorrow",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3894,14 +3894,14 @@
   "tour.back": {
     "message": "Vissza",
     "source": "Back",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "tour.done": {
     "message": "Kész",
     "source": "Done",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -3916,7 +3916,7 @@
   "tour.next": {
     "message": "Tovább",
     "source": "Next",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4074,7 +4074,7 @@
   "tour.skip": {
     "message": "Bemutató kihagyása",
     "source": "Skip tour",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4095,7 +4095,7 @@
   "tour.tab.title": {
     "message": "Minden egy helyen",
     "source": "Everything in one place",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4171,7 +4171,7 @@
   "walkthrough.done.close": {
     "message": "A lap bezárása",
     "source": "Close this tab",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4186,7 +4186,7 @@
   "walkthrough.done.title": {
     "message": "Minden készen áll",
     "source": "You're all set",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4223,63 +4223,63 @@
   "walkthrough.dots.report": {
     "message": "A metajelentés",
     "source": "The Meta Report",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.dots.search": {
     "message": "Találatok",
     "source": "Search results",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.dots.setup": {
     "message": "Beállítás",
     "source": "Setup",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.dots.sheets": {
     "message": "Táblázatok és dokumentumok",
     "source": "Spreadsheets and documents",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.dots.welcome": {
     "message": "Üdvözöljük",
     "source": "Welcome",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.nav.back": {
     "message": "← Vissza",
     "source": "← Back",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.nav.finish": {
     "message": "Befejezés",
     "source": "Finish",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.nav.next": {
     "message": "Tovább →",
     "source": "Next →",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.nav.skipToSetup": {
     "message": "Ugrás a beállításhoz",
     "source": "Skip to setup",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4377,7 +4377,7 @@
   "walkthrough.pill.board.nothing": {
     "message": "Nincs találat",
     "source": "Nothing found",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4507,7 +4507,7 @@
   "walkthrough.ready.openSample": {
     "message": "Mintacikk megnyitása",
     "source": "Open a sample article",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4592,7 +4592,7 @@
   "walkthrough.report.share.title": {
     "message": "Letöltés vagy megosztás",
     "source": "Download or share it",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4614,7 +4614,7 @@
   "walkthrough.search.copy.title": {
     "message": "Kész hivatkozás másolása",
     "source": "Copy a ready-made reference",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4668,7 +4668,7 @@
   "walkthrough.setup.citation.label": {
     "message": "Hivatkozási stílus",
     "source": "Your citation style",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4697,7 +4697,7 @@
   "walkthrough.setup.email.label": {
     "message": "E-mail-cím (nem kötelező)",
     "source": "Your email (optional)",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4758,7 +4758,7 @@
   "walkthrough.setup.title": {
     "message": "Az ORE beállítása",
     "source": "Set up ORE",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4796,7 +4796,7 @@
   "walkthrough.sheets.hide.title": {
     "message": "Elrejtés vagy szüneteltetés",
     "source": "Hide or snooze",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4840,14 +4840,14 @@
   "walkthrough.subtitle": {
     "message": "Open Research Extension",
     "source": "Open Research Extension",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.tag.articles": {
     "message": "Cikkek és más oldalak",
     "source": "Articles &amp; other pages",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4869,21 +4869,21 @@
   "walkthrough.tag.search": {
     "message": "Találatok",
     "source": "Search results",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.tag.sheets": {
     "message": "Táblázatok és dokumentumok",
     "source": "Spreadsheets &amp; documents",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.welcome.articles.screens": {
     "message": "3–6. képernyő",
     "source": "Screens 3–6",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4897,7 +4897,7 @@
   "walkthrough.welcome.articles.title": {
     "message": "Cikkek és más oldalak",
     "source": "Articles and other pages",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4927,7 +4927,7 @@
   "walkthrough.welcome.search.screens": {
     "message": "2. képernyő",
     "source": "Screen 2",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4941,14 +4941,14 @@
   "walkthrough.welcome.search.title": {
     "message": "Találatok",
     "source": "Search results",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
   "walkthrough.welcome.sheets.screens": {
     "message": "7. képernyő",
     "source": "Screen 7",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },
@@ -4963,7 +4963,7 @@
   "walkthrough.welcome.sheets.title": {
     "message": "Táblázatok és dokumentumok",
     "source": "Spreadsheets and documents",
-    "status": "machine",
+    "status": "auto",
     "by": "claude-opus-5.5 (Claude Code)",
     "review": 1
   },

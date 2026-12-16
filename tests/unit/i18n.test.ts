@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { formatMessage, messageArguments, messageTags, styleIssues } from "../../src/shared/i18n-format";
 import { SUPPORTED_LOCALES, intlLocale, localizeDocument, resolveLocale, setLocaleForTesting, t, tHtml } from "../../src/shared/i18n";
 import {
-  EN_FILE, STYLE_FILE, US_SPELLING_FILE, extract, localeFile, readJson, translationProblems, usEnglishCatalog,
+  AUTO_ACCEPT_FILE, EN_FILE, STYLE_FILE, US_SPELLING_FILE, applyAutoAccept, extract, localeFile, readJson, translationProblems, usEnglishCatalog,
   type LanguageStyle, type SourceCatalog, type TranslationCatalog,
 } from "../../scripts/i18n/catalog";
 
@@ -154,6 +154,32 @@ describe("catalogs", () => {
     }
     expect(styleIssues("Bitte die Seite neu laden. Sie zeigt dann alles.", styles.de.avoid)).toEqual([]);
     expect(styleIssues("Seite neu laden, um Prüfungen auszuführen.", styles.de.avoid)).toEqual([]);
+  });
+
+  it("accepts only listed, unchanged, quick-check labels without comments", () => {
+    const en: SourceCatalog = Object.fromEntries(["ok", "unlisted", "read", "noted", "stale", "reworded", "human"].map((id) => [id, { message: "Close", where: [] }]));
+    const entry = { message: "Schließen", source: "Close", status: "machine" as const, review: 1 as const };
+    const tr: TranslationCatalog = {
+      ok: { ...entry }, unlisted: { ...entry }, read: { ...entry, review: 2 }, noted: { ...entry, status: "auto", note: "Wrong word" },
+      stale: { ...entry, status: "auto", source: "Shut" }, reworded: { ...entry, status: "auto" }, human: { ...entry, status: "reviewed", by: "Ada" },
+    };
+    const labels = { ok: "Close", read: "Close", noted: "Close", stale: "Close", reworded: "Shut", human: "Close" };
+    expect(applyAutoAccept(en, tr, labels)).toBe(1);
+    expect(Object.fromEntries(Object.entries(tr).map(([id, e]) => [id, e.status]))).toEqual({
+      ok: "auto", unlisted: "machine", read: "machine", noted: "machine", stale: "machine", reworded: "machine", human: "reviewed",
+    });
+  });
+
+  it("stored statuses match the auto-accept list (run `npm run i18n -- accept`)", () => {
+    const en = readJson<SourceCatalog>(EN_FILE, {});
+    const labels = readJson<Record<string, string>>(AUTO_ACCEPT_FILE, {});
+    expect(Object.keys(labels).filter((id) => en[id]?.message !== labels[id])).toEqual([]);
+    for (const lang of SUPPORTED_LOCALES.filter((l) => existsSync(localeFile(l)) && l !== "en")) {
+      const tr = readJson<TranslationCatalog>(localeFile(lang), {});
+      const before = structuredClone(tr);
+      applyAutoAccept(en, tr, labels);
+      expect(tr, lang).toEqual(before);
+    }
   });
 
   it("every translation catalog keeps placeholders and markup", () => {

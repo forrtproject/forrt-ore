@@ -9,7 +9,7 @@
 
 import { hasChoices } from "../../src/shared/i18n-format";
 import {
-  EN_FILE, GLOSSARY_FILE, STYLE_FILE, forTranslation, localeFile, readJson, writeSortedJson,
+  AUTO_ACCEPT_FILE, EN_FILE, GLOSSARY_FILE, STYLE_FILE, applyAutoAccept, forTranslation, localeFile, readJson, writeSortedJson,
   type LanguageStyle, type SourceCatalog, type TranslationCatalog,
 } from "./catalog";
 import { callModel, parseReply } from "./translate";
@@ -81,7 +81,9 @@ export async function classifyEntries(lang: string, opts: { all: boolean; model?
     writeSortedJson(path, tr);
     console.log(`  ${Math.min(i + BATCH, todo.length)}/${todo.length}, spend so far $${cost.toFixed(3)}`);
   }
+  const accepted = applyAutoAccept(en, tr, readJson(AUTO_ACCEPT_FILE, {}));
+  writeSortedJson(path, tr);
   const counts = [1, 2, 3].map((l) => Object.values(tr).filter((t) => t.review === l).length);
-  console.log(`${lang}: quick check ${counts[0]}, read ${counts[1]}, careful ${counts[2]}; ${missed} unrated; OpenRouter cost $${cost.toFixed(3)}`);
+  console.log(`${lang}: quick check ${counts[0]}, read ${counts[1]}, careful ${counts[2]}; ${accepted} accepted automatically; ${missed} unrated; OpenRouter cost $${cost.toFixed(3)}`);
   return missed ? 1 : 0;
 }

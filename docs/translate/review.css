@@ -73,6 +73,7 @@ kbd { border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4p
 .badge { font-size: 0.75rem; font-weight: 600; border-radius: 999px; padding: 0.05rem 0.5rem; }
 .badge-machine, .badge-missing { background: var(--warn-tint); color: var(--warn); }
 .badge-stale { background: #fde8e8; color: var(--bad); }
+.badge-auto { background: #eef0f2; color: #4a5560; }
 .badge-reviewed { background: var(--ok-tint); color: var(--ok); }
 .badge-mine { background: var(--maroon-tint); color: var(--maroon); }
 .badge-mine[hidden] { display: none; }

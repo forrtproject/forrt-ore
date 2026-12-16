@@ -13,6 +13,7 @@ export const EN_FILE = join(ROOT, "src/locales/en.json");
 export const localeFile = (lang: string): string => join(ROOT, `src/locales/${lang}.json`);
 export const GLOSSARY_FILE = join(ROOT, "src/locales/glossary.json");
 export const STYLE_FILE = join(ROOT, "src/locales/style.json");
+export const AUTO_ACCEPT_FILE = join(ROOT, "src/locales/auto-accept.json");
 export const US_SPELLING_FILE = join(ROOT, "src/locales/en-US-spelling.json");
 
 /** US English catalog: only the messages whose British spelling changes. */
@@ -59,7 +60,7 @@ export interface TranslationEntry {
   message: string;
   /** The English message this translation was made from; differs from en.json when stale. */
   source: string;
-  status: "machine" | "reviewed";
+  status: "machine" | "auto" | "reviewed";
   /** Engine id for machine translations, reviewer name for reviewed ones. */
   by?: string;
   /** Note from the translator or reviewer. */
@@ -92,6 +93,17 @@ export function readJson<T>(file: string, fallback: T): T {
 export function writeSortedJson(file: string, data: Record<string, unknown>): void {
   const sorted = Object.fromEntries(Object.keys(data).sort().map((k) => [k, data[k]]));
   writeFileSync(file, `${JSON.stringify(sorted, null, 2)}\n`);
+}
+
+export function applyAutoAccept(en: SourceCatalog, tr: TranslationCatalog, labels: Record<string, string>): number {
+  let accepted = 0;
+  for (const [id, entry] of Object.entries(tr)) {
+    if (entry.status === "reviewed") continue;
+    const eligible = en[id] != null && labels[id] === en[id].message && entry.source === en[id].message && entry.review === 1 && !entry.note;
+    entry.status = eligible ? "auto" : "machine";
+    if (eligible) accepted++;
+  }
+  return accepted;
 }
 
 /** Translations that still match the current English, flattened for shipping. */
