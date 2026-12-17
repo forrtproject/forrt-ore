@@ -6,7 +6,7 @@ import {cancelWorkerRequest, runWorkerRequest, fetchWithDeadline} from "@shared/
 import {LocalCache, MONTH_MS} from "@shared/cache";
 import {installCacheBudget} from "@shared/cache-budget";
 import {createDoiSet, lookupDOIs} from "@shared/flora-api";
-import {RET_COUNT_KEY, RET_MAP_KEY, RET_SYNC_TIME_KEY, RR_MAP_KEY, RR_SYNC_TIME_KEY, registeredReportsSync, retractionEntryCount, validRegisteredReportMap, storageSync, type RetractionMaps} from "@shared/data-extract";
+import {RET_COUNT_KEY, RET_MAP_KEY, RET_SYNC_TIME_KEY, RR_MAP_KEY, RR_SYNC_TIME_KEY, latestRefreshTime, registeredReportsSync, retractionEntryCount, validRegisteredReportMap, storageSync, type RetractionMaps} from "@shared/data-extract";
 import {getSettings} from "@shared/settings";
 import type {DoiString, ReplicationResult, RetractionResponse} from "@shared/types";
 import type {RegisteredReport, RegisteredReportMap} from "@shared/registered-reports";
@@ -234,18 +234,17 @@ chrome.runtime.onInstalled.addListener((details) => {
 chrome.runtime.onUpdateAvailable.addListener(() => chrome.runtime.reload());
 
 chrome.runtime.onStartup.addListener(() => {
-    getSettings()
-        .then(({refreshDataOnStartup}) => refreshDataOnStartup
-            ? refreshReferenceData().then(() => {})
-            : Promise.all([syncRetractionsInfo(), syncRegisteredReports()]).then(() => {}))
-        .catch((err) => debugError("Reference data: startup sync failed —", err));
+    syncRetractionsInfo().catch((err) => debugError("Retractions: startup sync failed —", err));
+    syncRegisteredReports().catch((err) => debugError("Registered Reports: startup sync failed —", err));
 });
 
 const RETRACTION_SYNC_ALARM = "flora-retraction-sync";
+const SYNC_CHECK_MINUTES = 30;
 
 async function ensureRetractionSyncAlarm(): Promise<void> {
     const existing = await chrome.alarms.get(RETRACTION_SYNC_ALARM);
-    if (!existing) chrome.alarms.create(RETRACTION_SYNC_ALARM, {periodInMinutes: 60 * 24});
+    if (existing?.periodInMinutes === SYNC_CHECK_MINUTES) return;
+    chrome.alarms.create(RETRACTION_SYNC_ALARM, {periodInMinutes: SYNC_CHECK_MINUTES});
 }
 
 chrome.alarms.onAlarm.addListener((alarm) => {
@@ -256,7 +255,7 @@ chrome.alarms.onAlarm.addListener((alarm) => {
 });
 
 ensureRetractionSyncAlarm().catch((err) => {
-    debugWarn("Retractions: could not schedule the daily refresh alarm —", err);
+    debugWarn("Retractions: could not schedule the refresh alarm —", err);
 });
 
 
@@ -956,19 +955,17 @@ async function storedRetractionCount(recorded: unknown): Promise<number> {
 }
 
 async function runRetractionSync(missingReported: boolean): Promise<void> {
-    const minInterval = 1000 * 60 * 60 * 24 * 7; // weekly
     const currentTime = Date.now();
     const mapMissing = missingReported && retractionEntryCount(
         (await chrome.storage.local.get(RET_MAP_KEY))[RET_MAP_KEY] as RetractionMaps | undefined) === 0;
     const previous = await chrome.storage.local.get([RET_SYNC_TIME_KEY, RET_COUNT_KEY, SYNC_ATTEMPT_KEY]);
     const lastSync = previous[RET_SYNC_TIME_KEY] || 0;
-    const nextUpdate = lastSync + minInterval;
     if (mapMissing && previous[RET_COUNT_KEY] !== 0) {
         await chrome.storage.local.set({[RET_COUNT_KEY]: 0})
             .catch(err => debugWarn("Retraction sync: entry count not reset —", err));
     }
     const isEmpty = mapMissing || await storedRetractionCount(previous[RET_COUNT_KEY]) === 0;
-    if (!isEmpty && currentTime <= nextUpdate) return;
+    if (!isEmpty && lastSync >= latestRefreshTime(currentTime)) return;
     const storedAttempt = typeof previous[SYNC_ATTEMPT_KEY] === "number" ? previous[SYNC_ATTEMPT_KEY] as number : 0;
     const lastAttempt = Math.max(storedAttempt, lastSyncAttemptAt);
     if (currentTime - lastAttempt < RETRY_INTERVAL) return;
@@ -1027,7 +1024,6 @@ async function handleRegisteredReportCheck(dois: DoiString[]): Promise<Registere
     return {type: "FLORA_RR_CHECK_RESULT", results};
 }
 
-const RR_SYNC_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000;
 let rrSyncInFlight: Promise<boolean> | null = null;
 let rrForcedSyncInFlight: Promise<boolean> | null = null;
 
@@ -1039,7 +1035,7 @@ function syncRegisteredReports(force = false): Promise<boolean> {
         await previous?.catch(() => {});
         if (!force) {
             const last = (await chrome.storage.local.get(RR_SYNC_TIME_KEY))[RR_SYNC_TIME_KEY];
-            if (typeof last === "number" && Date.now() - last < RR_SYNC_INTERVAL_MS) return true;
+            if (typeof last === "number" && last >= latestRefreshTime(Date.now())) return true;
         }
         return withKeepAlive(registeredReportsSync());
     })().finally(() => {

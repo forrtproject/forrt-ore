@@ -9,7 +9,6 @@ const FULL_SETTINGS = {
   citationStyle: "apa",
   cacheQuotaMb: 50,
   offerLogCopyAfterPass: false,
-  refreshDataOnStartup: false,
   attachScreenshot: false,
   reviewLinks: true,
 };

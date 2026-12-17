@@ -6,6 +6,15 @@ export const RET_MAP_KEY = "RetractionLookupLocal";
 export const RET_COUNT_KEY = "flora_retraction_count";
 export const RET_SYNC_TIME_KEY = "synctime";
 
+const REFRESH_HOUR = 6;
+
+export function latestRefreshTime(now: number): number {
+    const time = new Date(now);
+    time.setHours(REFRESH_HOUR, 0, 0, 0);
+    if (time.getTime() > now) time.setDate(time.getDate() - 1);
+    return time.getTime();
+}
+
 export function retractionEntryCount(map: RetractionMaps | undefined): number {
     return map ? Object.keys(map.retractions || {}).length + Object.keys(map.concerns || {}).length : 0;
 }

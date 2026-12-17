@@ -677,11 +677,11 @@ describe("service-worker", () => {
     });
 
     describe("scheduled retraction refresh", () => {
-        it("creates a daily alarm when none exists", async () => {
+        it("creates a half-hourly check when none exists", async () => {
             await vi.waitFor(() =>
                 expect(chrome.alarms.create).toHaveBeenCalledWith(
                     "flora-retraction-sync",
-                    {periodInMinutes: 60 * 24}
+                    {periodInMinutes: 30}
                 )
             );
         });
@@ -689,6 +689,7 @@ describe("service-worker", () => {
         it("does not recreate an existing alarm", async () => {
             (chrome.alarms.get as ReturnType<typeof vi.fn>).mockResolvedValue({
                 name: "flora-retraction-sync",
+                periodInMinutes: 30,
             });
             (chrome.alarms.create as ReturnType<typeof vi.fn>).mockClear();
 
@@ -697,6 +698,20 @@ describe("service-worker", () => {
 
             await vi.waitFor(() => expect(chrome.alarms.get).toHaveBeenCalled());
             expect(chrome.alarms.create).not.toHaveBeenCalled();
+        });
+
+        it("replaces the 24-hour alarm left by earlier versions", async () => {
+            vi.mocked(chrome.alarms.get).mockResolvedValue({
+                name: "flora-retraction-sync",
+                periodInMinutes: 60 * 24,
+            } as never);
+            vi.mocked(chrome.alarms.create).mockClear();
+
+            vi.resetModules();
+            await import("../../src/background/service-worker");
+
+            await vi.waitFor(() => expect(chrome.alarms.create).toHaveBeenCalledWith(
+                "flora-retraction-sync", {periodInMinutes: 30}));
         });
 
         it("syncs retraction data when the alarm fires", async () => {

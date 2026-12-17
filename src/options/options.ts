@@ -174,7 +174,6 @@ const dataRetractions = document.getElementById("data-retractions")!;
 const dataRegisteredReports = document.getElementById("data-registered-reports")!;
 const dataRefreshBtn = document.getElementById("data-refresh-btn") as HTMLButtonElement;
 const dataRefreshLabel = document.getElementById("data-refresh-label")!;
-const dataStartupToggle = document.getElementById("data-startup-toggle") as HTMLInputElement;
 const dataStatusMsg = document.getElementById("data-status-msg") as HTMLParagraphElement;
 
 function describeDataSet(set: ReferenceDataSetStatus): string {
@@ -205,28 +204,6 @@ const DATA_SET_NAMES: Record<keyof ReferenceDataStatus, string> = {
 safeSendMessage<ReferenceDataResponse>({ type: "FLORA_DATA_STATUS" }).catch(() => undefined).then((response) => {
   if (response?.status) showReferenceData(response.status);
   else dataRetractions.textContent = dataRegisteredReports.textContent = "Unavailable";
-});
-
-getSettings().then(({ refreshDataOnStartup }) => {
-  dataStartupToggle.checked = refreshDataOnStartup;
-});
-
-dataStartupToggle.addEventListener("change", async () => {
-  const refreshDataOnStartup = dataStartupToggle.checked;
-  try {
-    await saveSettings({ refreshDataOnStartup });
-  } catch (err) {
-    debugError("Settings: startup refresh save failed —", err);
-    dataStartupToggle.checked = !refreshDataOnStartup;
-    showDataStatus("Failed to save — please try again.", "error");
-    return;
-  }
-  showDataStatus(
-    refreshDataOnStartup
-      ? "Both lists will be downloaded each time the browser starts."
-      : "Both lists will be refreshed weekly.",
-    "success"
-  );
 });
 
 dataRefreshBtn.addEventListener("click", async () => {
