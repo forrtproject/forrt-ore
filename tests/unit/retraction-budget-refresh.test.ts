@@ -7,7 +7,7 @@ vi.mock("../../src/shared/settings", async importOriginal => ({
     getSettings: async () => ({cacheQuotaMb: 0}),
 }));
 
-const WEEK = 7 * 24 * 60 * 60 * 1000;
+const DAY = 24 * 60 * 60 * 1000;
 const NOW = 1_800_000_000_000;
 const map = {retractions: {"10.1000/paper": "10.1000/notice"}, concerns: {}};
 let store: Record<string, unknown>;
@@ -56,7 +56,7 @@ async function checkRetraction(): Promise<unknown> {
 }
 
 describe("retraction map and the cache budget", () => {
-    it("keeps the map through an over-budget sweep and refreshes on the weekly schedule", async () => {
+    it("keeps the map through an over-budget sweep and refreshes the next day", async () => {
         const {syncRetractionsInfo} = await import("../../src/background/service-worker");
         const {enforceCacheBudget} = await import("../../src/shared/cache-budget");
         store.flora_oa_blob = {doi: {v: "x".repeat(500), t: NOW}};
@@ -70,7 +70,7 @@ describe("retraction map and the cache budget", () => {
             await syncRetractionsInfo();
         }
         expect(remoteRequests).toBe(1);
-        vi.setSystemTime(NOW + WEEK + 1);
+        vi.setSystemTime(NOW + DAY);
         await syncRetractionsInfo();
         expect(remoteRequests).toBe(2);
     });
